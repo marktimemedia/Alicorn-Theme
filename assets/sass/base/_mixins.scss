@@ -94,3 +94,18 @@
 	color: var(--wp--preset--color--foreground);
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
 }
+
+// More contrast, from the device or from Display settings.
+@mixin more-contrast {
+
+	:root[data-contrast="more"] & {
+		@content;
+	}
+
+	@media (prefers-contrast: more) {
+
+		:root:not([data-contrast]) & {
+			@content;
+		}
+	}
+}

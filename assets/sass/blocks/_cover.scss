@@ -1,3 +1,5 @@
+@use "../base/mixins" as *;
+
 // Cover
 :where(.wp-block-cover-image:not(.has-text-color)), :where(.wp-block-cover:not(.has-text-color)) {
 	color: var(--wp--preset--color--background);
@@ -11,8 +13,27 @@
 	color-scheme: light;
 }
 
-:root[data-contrast="more"] .is-style-cover-photo > .wp-block-cover__background {
-	opacity: 0.8;
+// A gradient fades out, so it gets a flat layer too. Long titles stay readable on pale photos.
+.is-style-cover-photo > .has-background-gradient::before {
+	background-color: #000;
+	content: "";
+	inset: 0;
+	opacity: 0.45;
+	position: absolute;
+
+	@include more-contrast {
+		opacity: 0.8;
+	}
+}
+
+// Without a photo it's a plain band.
+.is-style-cover-photo:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background, > .components-placeholder)) {
+	background-color: var(--wp--preset--color--primary-darkest);
+	min-height: 0 !important; // The block's height is inline.
+
+	> .wp-block-cover__background {
+		display: none;
+	}
 }
 
 // Cover Hero Patterns
