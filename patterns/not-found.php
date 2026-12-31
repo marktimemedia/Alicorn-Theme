@@ -11,7 +11,8 @@
 
 ?>
 <!-- wp:group {"metadata":{"name":"Not found"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":1,"fontSize":"display"} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading {"level":1,"fontSize":"display"} -->
 <h1 class="wp-block-heading has-display-font-size"><?php esc_html_e( 'We can’t find that page', 'alicorn' ); ?></h1>
 <!-- /wp:heading -->
 
@@ -29,6 +30,7 @@ echo wp_kses_post( sprintf( __( 'Or start again from the <a href="%s">home page<
 ?>
 </p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"alicorn/related-posts"} /-->
