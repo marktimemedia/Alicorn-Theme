@@ -249,6 +249,11 @@
 		width: 100%;
 	}
 
+	// Browsers give plain buttons a gray background.
+	.open-on-click > .wp-block-navigation-submenu__toggle.wp-block-navigation-submenu__toggle {
+		background-color: transparent;
+	}
+
 	.open-on-click > .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
 		margin-inline-start: -44px;
 		place-items: center;
