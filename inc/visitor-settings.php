@@ -9,13 +9,16 @@
  * Apply saved choices before the page paints, so dark pages don't flash white.
  */
 function alicorn_print_visitor_settings() {
+	$level = alicorn_motion_level();
 	wp_print_inline_script_tag(
 		"(function(r){var s={};try{s=JSON.parse(localStorage.getItem('alicorn-display'))||{}}catch(e){}"
 		. "var q=matchMedia('(prefers-reduced-motion: reduce)'),d=r.dataset;"
 		. 'window.alicornDisplay=function(n){if(n)s=n;'
 		. 's.appearance?d.appearance=s.appearance:delete d.appearance;'
 		. 's.contrast?d.contrast=s.contrast:delete d.contrast;'
-		. "d.motion=s.motion||(q.matches?'reduced':'full');return s};"
+		. ( 'none' === $level ? "d.motion='reduced';" : "d.motion=s.motion||(q.matches?'reduced':'full');" )
+		. ( 'all' === $level ? '' : "d.entrances='off';" )
+		. 'return s};'
 		. "q.addEventListener('change',function(){window.alicornDisplay()});window.alicornDisplay()})(document.documentElement)",
 		array( 'id' => 'alicorn-visitor-settings' )
 	);

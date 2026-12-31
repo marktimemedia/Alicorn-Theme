@@ -32,6 +32,14 @@ Menus switch to mobile at 960px. That number is in `theme.json` (`settings.viewp
 
 Gravity Forms and WooCommerce styles only load on sites that use them.
 
+## Motion
+
+Buttons, links, cards, menus, tabs and accordions respond the same way everywhere, using the timings in `settings.custom.motion`. Sections don't animate in until someone picks an entrance in the block's Animation panel. The editor stays still unless previews are on in its preview menu.
+
+`settings.custom.motion.show` sets the limit for the whole site: `all`, `small` (no entrances or page transitions) or `none`. Visitors who ask for reduced motion always get the still version.
+
+Link a button to `#copy-link` to make it copy the page's address.
+
 ## Releasing
 
 Set the version in `style.css` and `package.json`, run `npm run check`, then `npm run zip`.

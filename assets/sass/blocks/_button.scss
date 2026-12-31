@@ -47,3 +47,35 @@
 p.wp-block-post-excerpt__more-text .wp-block-post-excerpt__more-link {
 	@include button;
 }
+
+// Arrow link: the arrow nudges forward on hover.
+.is-style-button-arrow .wp-block-button__link {
+	padding-inline: 0;
+
+	&::after {
+		content: "\2192" / "";
+		display: inline-block;
+		margin-inline-start: 0.5em;
+
+		[dir="rtl"] & {
+			content: "\2190" / "";
+		}
+
+		@include motion-ok {
+			transition: translate var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing);
+		}
+	}
+
+	&:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+
+		@include motion-ok {
+			translate: none;
+
+			&::after {
+				translate: calc(0.25em * var(--alicorn-side)) 0;
+			}
+		}
+	}
+}

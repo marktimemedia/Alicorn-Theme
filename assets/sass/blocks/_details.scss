@@ -1,3 +1,5 @@
+@use "../base/mixins" as *;
+
 // The summary tints whatever is behind it, so it works on any background.
 .wp-block-details {
 	margin-block-end: var(--wp--custom--gap--baseline);
@@ -23,6 +25,10 @@
 			mask: url(../svg/add.svg) center / contain no-repeat;
 			position: absolute;
 			width: 1.5em;
+
+			@include motion-ok {
+				transition: rotate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+			}
 		}
 
 		&:hover {
@@ -32,6 +38,24 @@
 
 	&[open] > summary::after {
 		mask-image: url(../svg/remove.svg);
+		rotate: 180deg;
+	}
+
+	// Opens and closes at its real height.
+	@include motion-ok {
+		interpolate-size: allow-keywords;
+
+		&::details-content {
+			height: 0;
+			overflow: clip;
+			transition:
+				height var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+				content-visibility var(--wp--custom--motion--duration--medium) allow-discrete;
+		}
+
+		&[open]::details-content {
+			height: auto;
+		}
 	}
 
 	> :not(summary) {

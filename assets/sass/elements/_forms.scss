@@ -36,6 +36,10 @@ input[type="radio"] {
 	padding: 0.5em 1em;
 }
 
+:where(input, select, textarea) {
+	transition: border-color var(--wp--custom--motion--duration--fast) linear;
+}
+
 textarea {
 	vertical-align: top;
 	width: 100%;

@@ -1,41 +1,95 @@
 /**
  * Entrances. Blocks already on screen are left alone, so nothing visible ever hides.
  */
-const blocks = [
-	...document.querySelectorAll(
-		'[class*="has-reveal-"]:not([class*="has-reveal-children-"])'
-	),
-];
+import { countUp } from './count';
 
-document
-	.querySelectorAll( '[class*="has-reveal-children-"]' )
-	.forEach( ( parent ) =>
-		[ ...parent.children ].forEach( ( child, index ) => {
-			child.style.setProperty( '--alicorn-index', index );
-			blocks.push( child );
-		} )
+const root = document.documentElement;
+const targets = [];
+
+document.querySelectorAll( '[class*="has-reveal-"]' ).forEach( ( block ) => {
+	const isParent = block.matches( '[class*="has-reveal-children-"]' );
+	const replays = block.classList.contains( 'has-reveal-replay' );
+	const counts = block.classList.contains( 'has-reveal-count' );
+
+	( isParent ? [ ...block.children ] : [ block ] ).forEach( ( element ) =>
+		targets.push( { element, isParent, replays, counts } )
 	);
+} );
 
-if ( document.documentElement.dataset.motion === 'full' ) {
-	const observer = new window.IntersectionObserver(
+if (
+	targets.length &&
+	root.dataset.motion === 'full' &&
+	root.dataset.entrances !== 'off'
+) {
+	const details = new Map( targets.map( ( t ) => [ t.element, t ] ) );
+	// The tall top margin counts blocks someone jumped past as seen.
+	const observe = ( callback, bottom ) =>
+		new window.IntersectionObserver( callback, {
+			rootMargin: `100000px 0px ${ bottom } 0px`,
+		} );
+
+	const arriving = observe( ( entries ) => {
+		const seen = new Map();
+		entries.forEach( ( { isIntersecting, target } ) => {
+			if (
+				! isIntersecting ||
+				! target.classList.contains( 'will-reveal' )
+			) {
+				return;
+			}
+			const { isParent, replays, counts } = details.get( target );
+			// Blocks that arrive together take turns.
+			const index = isParent ? ( seen.get( target.parentNode ) ?? 0 ) : 0;
+			seen.set( target.parentNode, index + 1 );
+			target.style.setProperty( '--alicorn-index', index );
+			target.classList.remove( 'will-reveal' );
+
+			if ( counts ) {
+				countUp( target );
+			} else {
+				target.classList.add( 'is-revealed' );
+			}
+			if ( ! replays ) {
+				arriving.unobserve( target );
+			}
+		} );
+	}, '-10%' );
+
+	// Only blocks set to replay, and only once they're fully off the bottom of the screen.
+	const leaving = observe(
 		( entries ) =>
 			entries.forEach( ( { isIntersecting, target } ) => {
-				if ( isIntersecting ) {
-					target.classList.replace( 'will-reveal', 'is-revealed' );
-					observer.unobserve( target );
+				if ( ! isIntersecting ) {
+					target.classList.add( 'will-reveal' );
 				}
 			} ),
-		// The tall top margin counts blocks someone jumped past as seen.
-		{ rootMargin: '100000px 0px -10% 0px' }
+		'0px'
 	);
 
 	// Measure first, then change, so the browser lays the page out once.
-	blocks
-		.filter(
-			( block ) => block.getBoundingClientRect().top > window.innerHeight
-		)
-		.forEach( ( block ) => {
-			block.classList.add( 'will-reveal' );
-			observer.observe( block );
+	targets
+		.map( ( target ) => [
+			target,
+			target.element.getBoundingClientRect().top > window.innerHeight,
+		] )
+		.forEach( ( [ { element, replays }, isBelow ] ) => {
+			if ( isBelow ) {
+				element.classList.add( 'will-reveal' );
+			}
+			if ( isBelow || replays ) {
+				arriving.observe( element );
+			}
+			if ( replays ) {
+				leaving.observe( element );
+			}
 		} );
+
+	document.addEventListener(
+		'animationend',
+		( { target, animationName } ) => {
+			if ( /^alicorn-(reveal|wipe)$/.test( animationName ) ) {
+				target.classList.remove( 'is-revealed' );
+			}
+		}
+	);
 }

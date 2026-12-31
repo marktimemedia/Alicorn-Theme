@@ -102,6 +102,17 @@ for ( const [ file, text ] of sources ) {
 	) ) {
 		markUsed( name, file );
 	}
+	// PHP reads settings by path: array( 'custom', 'motion', 'show' ).
+	for ( const [ , path ] of text.matchAll(
+		/array\( 'custom', ((?:'\w+'(?:, )?)+) \)/g
+	) ) {
+		const keys = [ ...path.matchAll( /\w+/g ) ].map( ( [ key ] ) =>
+			kebab( key )
+		);
+		if ( custom.has( `--wp--custom--${ keys.join( '--' ) }` ) ) {
+			markUsed( `--wp--custom--${ keys.join( '--' ) }`, file );
+		}
+	}
 	for ( const [ , type, slug ] of text.matchAll(
 		/var:preset\|([a-z-]+)\|([a-z0-9-]+)/g
 	) ) {

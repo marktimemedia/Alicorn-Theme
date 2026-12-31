@@ -9,9 +9,10 @@ import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 import { store as preferencesStore } from '@wordpress/preferences';
+import { SCOPE, getCanvas, isStill, playAll } from './animation';
 
-const SCOPE = 'alicorn';
 const hasDarkMode = window.alicornEditor?.hasDarkMode ?? true;
+const hasEntrances = ( window.alicornEditor?.motion ?? 'all' ) === 'all';
 
 // Has to match alicorn_open_submenus_on_click() in inc/navigation.php.
 addFilter(
@@ -87,9 +88,6 @@ registerBlockType( 'alicorn/display-settings', {
 	},
 } );
 
-const getCanvas = () =>
-	document.querySelector( 'iframe[name="editor-canvas"]' )?.contentDocument;
-
 const setOnCanvas = ( name, value ) => {
 	const canvas = getCanvas();
 	[ canvas?.documentElement, canvas?.body ].forEach( ( element ) => {
@@ -105,11 +103,12 @@ const setOnCanvas = ( name, value ) => {
 // this person sees while editing.
 function AlicornPreview() {
 	const { set } = useDispatch( preferencesStore );
-	const [ dark, contrast ] = useSelect( ( select ) => {
+	const [ dark, contrast, animations ] = useSelect( ( select ) => {
 		const { get } = select( preferencesStore );
 		return [
 			hasDarkMode && !! get( SCOPE, 'dark' ),
 			!! get( SCOPE, 'contrast' ),
+			!! get( SCOPE, 'animations' ),
 		];
 	}, [] );
 
@@ -126,11 +125,6 @@ function AlicornPreview() {
 		const timer = setInterval( apply, 500 );
 		return () => clearInterval( timer );
 	}, [ dark, contrast ] );
-
-	const play = () => {
-		setOnCanvas( 'play', 'once' );
-		setTimeout( () => setOnCanvas( 'play' ), 2000 );
-	};
 
 	return (
 		<>
@@ -150,9 +144,25 @@ function AlicornPreview() {
 					? __( 'Turn off more contrast preview', 'alicorn' )
 					: __( 'More contrast preview', 'alicorn' ) }
 			</PluginPreviewMenuItem>
-			<PluginPreviewMenuItem onClick={ play }>
-				{ __( 'Play animations once', 'alicorn' ) }
-			</PluginPreviewMenuItem>
+			{ hasEntrances && ! isStill() && (
+				<>
+					<PluginPreviewMenuItem
+						onClick={ () =>
+							set( SCOPE, 'animations', ! animations )
+						}
+					>
+						{ animations
+							? __( 'Turn off animation previews', 'alicorn' )
+							: __(
+									'Preview animations as I choose',
+									'alicorn'
+								) }
+					</PluginPreviewMenuItem>
+					<PluginPreviewMenuItem onClick={ playAll }>
+						{ __( 'Play animations once', 'alicorn' ) }
+					</PluginPreviewMenuItem>
+				</>
+			) }
 		</>
 	);
 }

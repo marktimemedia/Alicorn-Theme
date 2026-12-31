@@ -7,7 +7,7 @@
 	}
 }
 
-@keyframes alicorn-drift {
+@keyframes alicorn-hero-drift {
 
 	to {
 		translate: 0 8%;
@@ -19,7 +19,7 @@
 	background: linear-gradient(var(--wp--custom--color--interactive), var(--wp--custom--color--interactive)) 0 92% / 100% 0.14em no-repeat;
 	font-style: normal;
 
-	@include motion-ok {
+	@include entrance-ok {
 		animation: alicorn-draw var(--wp--custom--motion--duration--slower) var(--wp--custom--motion--easing) 300ms backwards;
 	}
 }
@@ -36,10 +36,10 @@
 
 	@supports (animation-timeline: scroll()) {
 
-		@include motion-ok {
+		@include entrance-ok {
 
 			img {
-				animation: alicorn-drift linear both;
+				animation: alicorn-hero-drift linear both;
 				animation-timeline: scroll();
 				animation-range: 0 90vh;
 			}

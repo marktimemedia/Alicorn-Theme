@@ -449,6 +449,22 @@ $stacked: ":is(.wp-block-navigation.is-vertical, .wp-block-navigation__responsiv
 	}
 }
 
+// The close button turns into place where the menu button was.
+@keyframes alicorn-turn {
+
+	from {
+		opacity: 0;
+		rotate: -90deg;
+	}
+}
+
+.is-menu-open :is(.wp-block-navigation__responsive-container-close, .wp-block-navigation-overlay-close) svg {
+
+	@include motion-ok {
+		animation: alicorn-turn var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing) backwards;
+	}
+}
+
 .alicorn-overlay {
 	display: flex;
 	flex-direction: column;

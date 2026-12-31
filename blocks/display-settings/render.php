@@ -37,6 +37,10 @@ if ( 'light dark' !== wp_get_global_settings( array( 'custom', 'colorScheme' ) )
 	unset( $alicorn_groups['appearance'] );
 }
 
+if ( 'none' === alicorn_motion_level() ) {
+	unset( $alicorn_groups['motion'] );
+}
+
 foreach ( array_keys( $alicorn_groups ) as $alicorn_name ) {
 	if ( ! ( $attributes[ 'offer' . ucfirst( $alicorn_name ) ] ?? true ) ) {
 		unset( $alicorn_groups[ $alicorn_name ] );

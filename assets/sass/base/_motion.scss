@@ -1,11 +1,22 @@
 @use "mixins" as *;
 
-// Entrances. The script adds will-reveal to blocks below the fold, then is-revealed
-// as they arrive, so nothing is hidden without it.
-@property --alicorn-delay {
+// Entrances and scroll effects. Blocks get these classes from the Animation panel in the editor.
+@property --alicorn-index {
 	inherits: false;
-	initial-value: 0ms;
-	syntax: "<time>";
+	initial-value: 0;
+	syntax: "<number>";
+}
+
+:root {
+	--alicorn-side: 1; // Flips "from the start" and "from the end" for right-to-left languages.
+
+	&[dir="rtl"] {
+		--alicorn-side: -1;
+	}
+
+	@include motion-ok-root {
+		scroll-behavior: smooth;
+	}
 }
 
 @keyframes alicorn-reveal {
@@ -16,53 +27,197 @@
 	}
 }
 
-.has-reveal-fade {
-	--alicorn-from: none;
+@keyframes alicorn-wipe {
+
+	from {
+		clip-path: inset(0 calc(50% + 50% * var(--alicorn-side)) 0 calc(50% - 50% * var(--alicorn-side)));
+	}
+
+	to {
+		clip-path: inset(0);
+	}
 }
 
-.has-reveal-up,
-.has-reveal-children-up > * {
-	--alicorn-from: translateY(var(--wp--custom--motion--distance));
+@keyframes alicorn-drift {
+
+	from {
+		translate: 0 var(--alicorn-drift);
+	}
+
+	to {
+		translate: 0 calc(-1 * var(--alicorn-drift));
+	}
 }
 
-.has-reveal-start {
-	--alicorn-from: translateX(calc(-1 * var(--wp--custom--motion--distance)));
+@keyframes alicorn-fade-in {
+
+	from {
+		opacity: 0.15;
+	}
 }
 
-.has-reveal-end {
-	--alicorn-from: translateX(var(--wp--custom--motion--distance));
+@keyframes alicorn-fade-out {
+
+	to {
+		opacity: 0.15;
+	}
 }
 
-.has-reveal-zoom {
-	--alicorn-from: scale(0.94);
+@keyframes alicorn-progress {
+
+	from {
+		scale: 0 1;
+	}
 }
 
+// ---- While scrolling. Browsers without scroll timelines show the still version.
+@supports (animation-timeline: view()) {
+
+	.has-scroll-drift {
+
+		@include entrance-ok {
+
+			&:not(.wp-block-cover),
+			&.wp-block-cover > .wp-block-cover__image-background:not(.has-parallax) {
+				--alicorn-drift: 1.5rem;
+
+				animation: alicorn-drift linear both;
+				animation-timeline: view();
+			}
+
+			// The photo moves inside its frame, so it has to be bigger than the frame.
+			&.wp-block-cover > .wp-block-cover__image-background:not(.has-parallax) {
+				--alicorn-drift: 6%;
+
+				scale: 1.14;
+			}
+		}
+	}
+
+	// Stays solid while someone is using what's in it.
+	.has-scroll-fade:not(:focus-within) {
+
+		@include entrance-ok {
+			animation: alicorn-fade-in linear backwards, alicorn-fade-out linear forwards;
+			animation-range: entry 0% entry 50%, exit 50% exit 100%;
+			animation-timeline: view(), view();
+		}
+	}
+
+	// Reading progress: a line across the top that follows the post.
+	body:has(.has-scroll-progress) {
+		timeline-scope: --alicorn-post;
+
+		.has-scroll-progress {
+			view-timeline: --alicorn-post;
+		}
+
+		@include entrance-ok {
+
+			&::after {
+				animation: alicorn-progress linear both;
+				animation-range: entry 100% exit 0%;
+				animation-timeline: --alicorn-post;
+				background-color: var(--wp--custom--color--interactive);
+				content: "";
+				forced-color-adjust: none;
+				height: 4px;
+				inset-inline: 0;
+				pointer-events: none;
+				position: fixed;
+				top: var(--wp-admin--admin-bar--height, 0);
+				transform-origin: left;
+				z-index: 1000;
+			}
+		}
+	}
+}
+
+// ---- Entrances
+$entrances: (
+	fade: none,
+	up: translateY(var(--wp--custom--motion--distance)),
+	down: translateY(calc(-1 * var(--wp--custom--motion--distance))),
+	start: translateX(calc(-1 * var(--alicorn-side) * var(--wp--custom--motion--distance))),
+	end: translateX(calc(var(--alicorn-side) * var(--wp--custom--motion--distance))),
+	zoom: scale(0.94),
+);
+
+@each $name, $from in $entrances {
+
+	.has-reveal-#{$name},
+	.has-reveal-children-#{$name} > * {
+		--alicorn-from: #{$from};
+		--alicorn-reveal: alicorn-reveal;
+	}
+}
+
+.has-reveal-draw,
+.has-reveal-children-draw > * {
+	--alicorn-reveal: alicorn-wipe;
+}
+
+// Blocks that come in from the side shouldn't make the page scroll sideways.
+body:has([class*="has-reveal-"]) {
+	overflow-x: clip;
+}
+
+// The script adds will-reveal to blocks below the screen, then is-revealed as they arrive,
+// so nothing is hidden without it.
 @media not print {
 
 	.will-reveal {
-		opacity: 0;
+
+		@include entrance-ok {
+			opacity: 0;
+		}
 	}
 }
 
 .is-revealed {
 
-	@include motion-ok {
+	@include entrance-ok {
 		animation:
-			alicorn-reveal var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing)
-			calc(var(--alicorn-index, 0) * var(--wp--custom--motion--stagger)) backwards;
+			var(--alicorn-reveal, alicorn-reveal) var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing)
+			calc(var(--alicorn-index) * var(--wp--custom--motion--stagger)) backwards;
 	}
 }
 
-// Page to page.
+// Numbers that count up shouldn't jiggle.
+.has-reveal-count {
+	font-variant-numeric: tabular-nums;
+}
+
+// ---- Page to page. The header stays put, and a post's image grows out of its card.
 @view-transition {
 	navigation: auto;
 }
 
-::view-transition-group(*) {
-	animation-duration: var(--wp--custom--motion--duration--medium);
+@media (prefers-reduced-motion: reduce) {
+
+	@view-transition {
+		navigation: none;
+	}
 }
 
-:root:not([data-motion="full"]) {
+.header-sticky {
+	view-transition-name: alicorn-header;
+}
+
+.single .content-header .wp-block-post-featured-image {
+	view-transition-name: alicorn-image;
+}
+
+::view-transition-group(alicorn-header) {
+	z-index: 1;
+}
+
+::view-transition-group(*) {
+	animation-duration: var(--wp--custom--motion--duration--medium);
+	animation-timing-function: var(--wp--custom--motion--easing);
+}
+
+:root:is(:not([data-motion="full"]), [data-entrances="off"]) {
 
 	&::view-transition-group(*),
 	&::view-transition-old(*),

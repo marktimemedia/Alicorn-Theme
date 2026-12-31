@@ -6,6 +6,22 @@
 	}
 }
 
+// The same, on <html> itself.
+@mixin motion-ok-root {
+
+	&[data-motion="full"] {
+		@content;
+	}
+}
+
+// Entrances and scroll effects, which a site can turn off with settings.custom.motion.show.
+@mixin entrance-ok {
+
+	:root[data-motion="full"]:not([data-entrances="off"]) & {
+		@content;
+	}
+}
+
 @mixin color-transition {
 	transition:
 		background-color var(--wp--custom--motion--duration--fast) linear,

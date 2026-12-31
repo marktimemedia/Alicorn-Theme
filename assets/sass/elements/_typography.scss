@@ -2,7 +2,18 @@
 a {
 	text-decoration-thickness: from-font;
 	text-underline-offset: 0.1em;
-	transition: color var(--wp--custom--motion--duration--fast) linear;
+	transition:
+		color var(--wp--custom--motion--duration--fast) linear,
+		text-decoration-thickness var(--wp--custom--motion--duration--fast) linear;
+}
+
+// Links in text get a thicker underline on hover.
+:where(p, li, dd, figcaption, td) > a:where(:not([class])) {
+	text-decoration-thickness: 0.06em;
+
+	&:hover {
+		text-decoration-thickness: 0.14em;
+	}
 }
 
 // Needed until https://github.com/WordPress/gutenberg/issues/36122 is fixed
@@ -91,4 +102,26 @@ h1, h2, h3, h4, h5, h6, .has-emphasis-font-size, blockquote p {
 			text-decoration-line: var(--wp--custom--paragraph--link--hover--typography--text-decoration) !important;
 		}
 	}
+}
+
+// Stands in while Montserrat loads, stretched to the same width so lines don't rewrap.
+// theme.json can't describe a font that's already on the device.
+@font-face {
+	ascent-override: 86%;
+	descent-override: 22%;
+	font-family: "Montserrat Fallback";
+	font-weight: 100 500;
+	line-gap-override: 0%;
+	size-adjust: 112.6%;
+	src: local("Arial"), local("Roboto");
+}
+
+@font-face {
+	ascent-override: 88%;
+	descent-override: 23%;
+	font-family: "Montserrat Fallback";
+	font-weight: 600 900;
+	line-gap-override: 0%;
+	size-adjust: 110.4%;
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
 }

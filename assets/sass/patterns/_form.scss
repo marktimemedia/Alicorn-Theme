@@ -27,7 +27,12 @@
 		}
 	}
 
+	.alicorn-form__field:focus-within label {
+		color: var(--wp--custom--color--interactive-text);
+	}
+
 	label {
+		transition: color var(--wp--custom--motion--duration--fast) linear;
 		display: block;
 		font-weight: 600;
 		margin: 0 0 0.25rem;

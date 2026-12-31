@@ -30,7 +30,7 @@
 
 	@supports (animation-timeline: view()) {
 
-		@include motion-ok {
+		@include entrance-ok {
 
 			&::after {
 				animation: alicorn-grow linear both;

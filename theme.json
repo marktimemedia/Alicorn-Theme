@@ -540,7 +540,7 @@
 			"writingMode": false,
 			"fontFamilies": [
 				{
-					"fontFamily": "Montserrat, sans-serif",
+					"fontFamily": "Montserrat, 'Montserrat Fallback', sans-serif",
 					"slug": "montserrat",
 					"name": "Montserrat",
 					"fontFace": [
@@ -1292,7 +1292,8 @@
 				},
 				"easing": "cubic-bezier(0.22, 1, 0.36, 1)",
 				"distance": "2.5rem",
-				"stagger": "90ms"
+				"stagger": "90ms",
+				"show": "all"
 			}
 		},
 		"blocks": {},

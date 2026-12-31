@@ -1,4 +1,5 @@
 @use "../base/breakpoints" as *;
+@use "../base/mixins" as *;
 
 .alicorn-query {
 
@@ -46,6 +47,25 @@
       width: calc(100% + (2 * var(--wp--custom--tokens--inline-spacing--card)));
    }
  }
+
+// The image zooms when its link or the title is hovered.
+.wp-block-post-template .wp-block-post-featured-image {
+	overflow: hidden;
+
+	img {
+
+		@include motion-ok {
+			transition: scale var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+		}
+	}
+}
+
+.wp-block-post:has(:is(.wp-block-post-featured-image, .wp-block-post-title) a:hover) .wp-block-post-featured-image img {
+
+	@include motion-ok {
+		scale: 1.04;
+	}
+}
 
  .wp-block-group.alicorn-list {
 
