@@ -43,3 +43,17 @@ function alicorn_load_mobile_menu_script( $content ) {
 	return $content;
 }
 add_filter( 'render_block_core/navigation', 'alicorn_load_mobile_menu_script' );
+
+/**
+ * Submenus open on click unless a menu says otherwise. assets/js/editor/index.js does the same for the editor.
+ *
+ * @param array $metadata Block metadata.
+ * @return array
+ */
+function alicorn_open_submenus_on_click( $metadata ) {
+	if ( 'core/navigation' === ( $metadata['name'] ?? '' ) && isset( $metadata['attributes']['submenuVisibility'] ) ) {
+		$metadata['attributes']['submenuVisibility']['default'] = 'click';
+	}
+	return $metadata;
+}
+add_filter( 'block_type_metadata', 'alicorn_open_submenus_on_click' );

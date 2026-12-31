@@ -5,11 +5,31 @@ import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { PluginPreviewMenuItem } from '@wordpress/editor';
 import { useEffect } from '@wordpress/element';
+import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 import { store as preferencesStore } from '@wordpress/preferences';
 
 const SCOPE = 'alicorn';
+
+// Has to match alicorn_open_submenus_on_click() in inc/navigation.php.
+addFilter(
+	'blocks.registerBlockType',
+	'alicorn/submenus-on-click',
+	( settings, name ) =>
+		name === 'core/navigation' && settings.attributes?.submenuVisibility
+			? {
+					...settings,
+					attributes: {
+						...settings.attributes,
+						submenuVisibility: {
+							...settings.attributes.submenuVisibility,
+							default: 'click',
+						},
+					},
+				}
+			: settings
+);
 
 registerBlockType( 'alicorn/display-settings', {
 	edit: function Edit( { attributes: { showLabel }, setAttributes } ) {

@@ -33,6 +33,17 @@
 		}
 	}
 
+	// The arrow sits on top of the button that opens the submenu, so clicking either works.
+	.open-on-click > .wp-block-navigation-submenu__toggle {
+		cursor: pointer;
+		padding-inline-end: 1.75rem;
+
+		+ .wp-block-navigation__submenu-icon {
+			margin-inline-start: -1.5rem;
+			pointer-events: none;
+		}
+	}
+
 	// A parent that's also a link has its own arrow button. Big enough to tap.
 	button.wp-block-navigation__submenu-icon {
 		display: grid;
@@ -139,7 +150,7 @@
 
 			@include motion-ok {
 
-				.has-child:hover > .wp-block-navigation__submenu-container,
+				.open-on-hover-click:hover > .wp-block-navigation__submenu-container,
 				[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
 					translate: none;
 				}
@@ -236,6 +247,11 @@
 		position: static;
 		visibility: visible;
 		width: 100%;
+	}
+
+	.open-on-click > .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
+		margin-inline-start: -44px;
+		place-items: center;
 	}
 
 	// display: none keeps closed links out of the tab order.
