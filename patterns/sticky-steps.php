@@ -2,7 +2,7 @@
 /**
  * Title: Sticky text beside steps
  * Slug: alicorn/sticky-steps
- * Categories: text
+ * Categories: alicorn-sections
  * Description: Text that stays in view while numbered steps scroll past
  */
 

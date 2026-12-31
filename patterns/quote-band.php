@@ -2,7 +2,7 @@
 /**
  * Title: Quote on a gradient
  * Slug: alicorn/quote-band
- * Categories: testimonials
+ * Categories: alicorn-sections
  * Description: A large quote on a bold gradient
  */
 

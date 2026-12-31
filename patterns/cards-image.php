@@ -2,7 +2,7 @@
 /**
  * Title: Cards with images
  * Slug: alicorn/cards-image
- * Categories: featured
+ * Categories: alicorn-sections
  * Description: Linked cards with an image, heading and text
  */
 
