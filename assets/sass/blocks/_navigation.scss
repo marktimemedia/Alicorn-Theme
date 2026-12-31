@@ -34,9 +34,10 @@
 	}
 
 	// The arrow sits on top of the button that opens the submenu, so clicking either works.
-	.open-on-click > .wp-block-navigation-submenu__toggle {
+	.open-on-click > .wp-block-navigation-submenu__toggle.wp-block-navigation-submenu__toggle {
 		cursor: pointer;
-		padding-inline-end: 1.75rem;
+		padding-block: var(--wp--custom--navigation--item--padding-block);
+		padding-inline: var(--wp--custom--navigation--item--padding-inline) 1.75rem;
 
 		+ .wp-block-navigation__submenu-icon {
 			margin-inline-start: -1.5rem;
@@ -183,7 +184,7 @@
 .wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open {
 	background-color: var(--wp--preset--color--background);
 	color: var(--wp--preset--color--foreground);
-	font-size: var(--wp--preset--font-size--emphasis);
+	font-size: var(--wp--preset--font-size--intermediate);
 	padding-inline: var(--wp--custom--gap--horizontal);
 
 	.wp-block-navigation,
@@ -238,7 +239,7 @@
 		color: inherit;
 		display: none;
 		flex-basis: 100%;
-		font-size: var(--wp--preset--font-size--intermediate);
+		font-size: var(--wp--preset--font-size--small);
 		height: auto;
 		min-width: 0;
 		opacity: 1;
@@ -252,6 +253,7 @@
 	// Browsers give plain buttons a gray background.
 	.open-on-click > .wp-block-navigation-submenu__toggle.wp-block-navigation-submenu__toggle {
 		background-color: transparent;
+		padding: 0.5em 44px 0.5em 0;
 	}
 
 	.open-on-click > .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon {
@@ -426,6 +428,7 @@
 .wp-block-navigation.is-vertical .wp-block-navigation__container .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
 	background-color: transparent;
 	color: inherit;
+	gap: 0;
 }
 
 // Vertical Navigation that is not in the footer

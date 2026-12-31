@@ -79,7 +79,7 @@ hr {
 
  // larger than paragraph, smaller than ~24px should be treated like pullquote/lead typography
  .has-emphasis-font-size, .has-intermediate-font-size {
-	line-height: var(--wp--custom--subheading--typography--line-height);
+	line-height: var(--wp--custom--tokens--line-height--intro);
  }
 
  // larger than ~24px should be treated like heading typography
