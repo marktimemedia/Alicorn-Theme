@@ -1,4 +1,4 @@
-// Quote
+/** Quotes **/
 .wp-block-quote {
 	// this is redundant in theme.json but the WP core values are overriding theme.json
 	border-color: var(--wp--custom--quote--border--color);
@@ -14,14 +14,29 @@
 	cite {
 		font-size: var(--wp--custom--quote--citation--typography--font-size);
 		font-style: var(--wp--custom--pullquote--citation--typography--font-style);
-		font-weight: var(--wp--custom--pullquote--citation--typography--font-weight);
+		font-weight: var(
+			--wp--custom--pullquote--citation--typography--font-weight
+		);
+	}
+
+	&.alignleft,
+	&.alignright {
+		max-width: 420px; // match WP styles for Pullquote
+	}
+
+	// reverse the border when aligning left
+	&.alignleft {
+		border-left: 0;
+		border-right-width: var(--wp--custom--quote--border--width);
+		padding-left: 0;
+		padding-right: var(--wp--custom--quote--spacing--padding--left);
 	}
 }
 
-// Pullquote
 .wp-block-pullquote.is-style-solid-color,
 .wp-block-pullquote {
 	text-align: var(--wp--custom--pullquote--typography--text-align);
+	margin-block-end: var(--wp--custom--gap--vertical);
 	blockquote {
 		padding: 0;
 		margin: 0;
@@ -35,11 +50,19 @@
 		.wp-block-pullquote__citation, // For the editor
 		cite {
 			display: block;
-			font-family: var(--wp--custom--pullquote--citation--typography--font-family);
+			font-family: var(
+				--wp--custom--pullquote--citation--typography--font-family
+			);
 			font-size: var(--wp--custom--pullquote--citation--typography--font-size);
-			font-style: var(--wp--custom--pullquote--citation--typography--font-style);
-			font-weight: var(--wp--custom--pullquote--citation--typography--font-weight);
-			margin-block-start: var(--wp--custom--pullquote--citation--spacing--margin--top);
+			font-style: var(
+				--wp--custom--pullquote--citation--typography--font-style
+			);
+			font-weight: var(
+				--wp--custom--pullquote--citation--typography--font-weight
+			);
+			margin-block-start: var(
+				--wp--custom--pullquote--citation--spacing--margin--top
+			);
 		}
 	}
 

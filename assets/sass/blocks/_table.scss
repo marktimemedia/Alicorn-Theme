@@ -1,16 +1,20 @@
 // Tables
 .wp-block-table {
 	table {
-		border: var(--wp--custom--table--border--width) var(--wp--custom--table--border--style) var(--wp--custom--table--border--color);
+		border: var(--wp--custom--table--border--width)
+			var(--wp--custom--table--border--style)
+			var(--wp--custom--table--border--color);
 	}
-	
-	figcaption { // See https://github.com/WordPress/gutenberg/issues/34650
+
+	figcaption {
+		// See https://github.com/WordPress/gutenberg/issues/34650
 		color: var(--wp--preset--color--foreground);
 		font-size: var(--wp--custom--table--figcaption--typography--font-size);
 		text-align: center;
 	}
 
-	td, th {
+	td,
+	th {
 		// See https://github.com/WordPress/gutenberg/issues/31261
 		background-color: var(--wp--custom--table--color--background);
 		border-color: inherit;
@@ -20,8 +24,20 @@
 		min-width: var(--wp--custom--table--spacing--cell-min-width);
 		padding: var(--wp--custom--table--spacing--cell-padding);
 		text-align: var(--wp--custom--table--typography--text-align);
-		vertical-align: var(--wp--custom--table--typography--vertical-align);	
+		vertical-align: var(--wp--custom--table--typography--vertical-align);
 		word-break: break-word;
+
+		&.has-text-align-center {
+			text-align: center;
+		}
+
+		&.has-text-align-left {
+			text-align: left;
+		}
+
+		&.has-text-align-right {
+			text-align: right;
+		}
 	}
 
 	thead {
@@ -30,7 +46,9 @@
 		th {
 			background-color: var(--wp--custom--table--header--color--background);
 			font-weight: var(--wp--custom--table--header--typography--font-weight);
-			vertical-align: var(--wp--custom--table--header--typography--vertical-align);
+			vertical-align: var(
+				--wp--custom--table--header--typography--vertical-align
+			);
 		}
 	}
 
@@ -39,19 +57,21 @@
 		font-weight: var(--wp--custom--table--header--typography--font-weight);
 	}
 
-	table[style*=border-width] {
-		td, th {
+	table[style*="border-width"] {
+		td,
+		th {
 			border-style: var(--wp--custom--table--border--style);
 		}
 	}
 
-	table[class*=border-color] {
-		td, th {
+	table[class*="border-color"] {
+		td,
+		th {
 			border-color: inherit !important;
 		}
 	}
 
-	table[class*=background-color] {
+	table[class*="background-color"] {
 		thead {
 			th {
 				background-color: var(--wp--custom--color--traslucent);
@@ -61,23 +81,25 @@
 }
 
 .wp-block-table.is-style-stripes {
-	
 	tr:nth-child(odd) {
 		background-color: var(--wp--preset--color--translucent-subtle) !important;
 		th {
-			background-color: rgba(0,0,0,.1);
+			background-color: rgba(0, 0, 0, 0.1);
 		}
 	}
 }
 
-.wp-block-table.is-style-alicorn-table-borderless, .wp-block-table.is-style-alicorn-table-invisible {
+.wp-block-table.is-style-alicorn-table-borderless,
+.wp-block-table.is-style-alicorn-table-invisible {
 	border-width: 0;
 	table {
 		border-width: 0;
 	}
 
-	td, th {
-		border: 0 var(--wp--custom--table--border--style) var(--wp--custom--table--border--color);
+	td,
+	th {
+		border: 0 var(--wp--custom--table--border--style)
+			var(--wp--custom--table--border--color);
 		border-bottom-width: var(--wp--custom--table--border--width);
 	}
 
@@ -85,17 +107,17 @@
 		border-width: inherit;
 		th {
 			background-color: transparent;
-			border: 0 var(--wp--custom--table--header--border--style) var(--wp--custom--table--header--border--color);
+			border: 0 var(--wp--custom--table--header--border--style)
+				var(--wp--custom--table--header--border--color);
 			border-bottom-width: var(--wp--custom--table--header--border--width);
 		}
 	}
 
-	table[style*=border-width] {
+	table[style*="border-width"] {
 		border-top-width: 0 !important;
 		border-left-width: 0 !important;
 		border-right-width: 0 !important;
 	}
-	
 }
 
 .wp-block-table.is-style-alicorn-table-invisible {
@@ -104,22 +126,25 @@
 		border-width: 0;
 	}
 
-	td, th {
-		border: 0 var(--wp--custom--table--border--style) var(--wp--custom--table--border--color);
+	td,
+	th {
+		border: 0 var(--wp--custom--table--border--style)
+			var(--wp--custom--table--border--color);
 	}
 
 	thead {
 		border-width: inherit;
 		th {
 			background-color: transparent;
-			border: 0 var(--wp--custom--table--header--border--style) var(--wp--custom--table--header--border--color);
+			border: 0 var(--wp--custom--table--header--border--style)
+				var(--wp--custom--table--header--border--color);
 		}
-	}	
+	}
 }
 
 .wp-block-table.is-style-alicorn-table-borderless {
-
-	td, th {
+	td,
+	th {
 		border-bottom-width: var(--wp--custom--table--border--width);
 	}
 
@@ -129,16 +154,15 @@
 		}
 	}
 
-	table[style*=border-width] {
+	table[style*="border-width"] {
 		border-top-width: 0 !important;
 		border-left-width: 0 !important;
 		border-right-width: 0 !important;
 	}
-	
 }
 
 .wp-block-table.is-style-alicorn-table-invisible {
-	table[style*=border-width] {
+	table[style*="border-width"] {
 		border-width: 0 !important;
 	}
 }

@@ -3,7 +3,7 @@
 .wp-block-navigation {
 	gap: 0;
 
-	.wp-block-navigation-container, .wp-block-page-list {
+	.wp-block-navigation__container, .wp-block-page-list {
 		gap: 0;
 		&:where(:not(.has-text-color)) {
 			.wp-block-navigation-item {
@@ -461,22 +461,22 @@
 		.wp-block-navigation__container {
 			width: 100%;
 			gap: 0;
+
+			&:not(.has-text-color) {
+				.wp-block-navigation-item > .wp-block-navigation-item__content{
+					color: inherit;
+
+					&:hover, &:focus {
+						color: inherit;
+					}
+				}
+			}
 		}
 
 		.wp-block-navigation-item {
 			border: 0;
 			padding: 0 !important; // overriding the defaults we just set above for USWDS use case
 			width: 100%;
-
-			&:not(.has-text-color) {
-				& > .wp-block-navigation-item__content{
-					color: var(--wp--preset--color--foreground);
-
-					&:hover, &:focus {
-						color: var(--wp--custom--color--interactive);
-					}
-				}
-			}
 
 			& > .wp-block-navigation-item__content {
 				border-bottom: 0;
@@ -498,21 +498,20 @@
 
 				&:not(.has-text-color) {
 					& > .wp-block-navigation-item__content{
-						color: var(--wp--preset--color--foreground);
+						color: inherit;
 					}
 				}					
 			}
 
 			&:hover, &:focus {
 				background-color: transparent;
-				color: var(--wp--preset--color--foreground);	
 			}
 
 			// li item which has a submenu
 			&.wp-block-navigation-submenu {
 				border: 0;
 				background-color: transparent;
-				color: var(--wp--custom--color--primary-dark);	
+				color: inherit;	
 			}
 
 			// always show submenus
@@ -551,7 +550,7 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 
 		&:not(.has-text-color) {
 			& > .wp-block-navigation-item__content{
-				color: var(--wp--preset--color--foreground);
+				color: inherit;
 
 				&:hover, &:focus {
 					color: var(--wp--custom--color--interactive);
