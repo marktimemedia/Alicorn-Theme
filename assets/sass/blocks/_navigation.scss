@@ -417,7 +417,7 @@
 }
 
 // Vertical Navigation that is not in the footer
-div:not(.site-footer__nav):not(.alicorn-overlay) > .wp-block-navigation.is-vertical {
+div:not(.site-footer__nav) > .wp-block-navigation.is-vertical:not(.alicorn-overlay *) {
 
 	.wp-block-navigation-item {
 		border-top: 1px solid var(--wp--preset--color--translucent) !important;
@@ -428,7 +428,7 @@ div:not(.site-footer__nav):not(.alicorn-overlay) > .wp-block-navigation.is-verti
 				color: inherit;
 
 				&:hover, &:focus {
-					color: var(--wp--custom--color--interactive);
+					color: var(--wp--custom--color--interactive-text);
 				}
 			}
 		}
@@ -445,7 +445,7 @@ div:not(.site-footer__nav):not(.alicorn-overlay) > .wp-block-navigation.is-verti
 			}
 
 			&:hover, &:focus {
-				background-color: rgba(0,0,0,.05);
+				background-color: var(--wp--preset--color--translucent-subtle);
 				text-decoration: none;
 			}
 		}
@@ -462,7 +462,7 @@ div:not(.site-footer__nav):not(.alicorn-overlay) > .wp-block-navigation.is-verti
 			&:not(.has-text-color) {
 
 				> .wp-block-navigation-item__content{
-					color: var(--wp--custom--navigation--current--border--color);
+					color: var(--wp--custom--color--interactive-text);
 				}
 			}					
 		}
