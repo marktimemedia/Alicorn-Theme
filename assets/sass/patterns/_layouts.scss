@@ -1,0 +1,199 @@
+// Eyebrows take the text color on colored sections.
+:is(.is-style-section-bold, .wp-block-cover) .is-style-eyebrow {
+	color: inherit;
+}
+
+// Labels and big numbers belong to the heading under them.
+:is(.is-style-eyebrow, .alicorn-number) + :is(h1, h2, h3, h4, .wp-block-post-title) {
+	margin-block-start: var(--wp--preset--spacing--10);
+}
+
+.alicorn-number {
+	font-weight: var(--wp--custom--tokens--font-weight--heading);
+	line-height: var(--wp--custom--tokens--line-height--display);
+}
+
+// A cut-out photo stands on the edge of its section.
+.alicorn-cutout {
+	overflow: clip;
+	padding-block-end: 0 !important; // Beats the block's own padding.
+
+	.alicorn-cutout__card {
+		margin-block-end: var(--wp--preset--spacing--60);
+	}
+
+	.alicorn-cutout__figure {
+		margin-block-end: 0;
+
+		img {
+			display: block;
+			margin-inline: auto;
+			max-height: 70vh;
+			object-fit: contain;
+			object-position: bottom;
+		}
+	}
+}
+
+// Text over the edge of an image. On phones it sits lower on the same edge.
+.alicorn-overlap {
+
+	> .wp-block-image {
+		margin-block-end: 0;
+
+		img {
+			border-radius: var(--wp--custom--tokens--border-radius--banner);
+			display: block;
+		}
+	}
+
+	> .wp-block-group {
+		margin-block-start: calc(-1 * var(--wp--custom--gap--overlap));
+		margin-inline: var(--wp--preset--spacing--20);
+		position: relative;
+	}
+
+	@media (min-width: 782px) {
+		align-items: end;
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+
+		> .wp-block-image {
+			grid-area: 1 / 1;
+		}
+
+		> .wp-block-group {
+			grid-area: 1 / 2;
+			margin-block: 0 calc(-0.5 * var(--wp--custom--gap--overlap));
+			margin-inline: calc(-1 * var(--wp--custom--gap--overlap)) 0;
+		}
+	}
+}
+
+// Logos rarely have a dark version, so their band stays light.
+.alicorn-logos {
+	color: var(--wp--preset--color--foreground);
+	color-scheme: light;
+
+	.wp-block-image {
+		margin-block: 0;
+	}
+}
+
+.is-style-check {
+	list-style-type: "\2713\00a0\00a0";
+
+	li::marker {
+		color: var(--wp--custom--color--interactive-text);
+	}
+}
+
+// One color per topic. Each client's palette fills these in.
+.alicorn-topics {
+
+	.wp-block-term {
+		align-items: end;
+		border: 1px solid transparent; // Shows up in forced colors.
+		background-color: var(--topic, var(--wp--preset--color--primary-dark));
+		border-radius: var(--wp--custom--tokens--border-radius--card);
+		color: var(--wp--preset--color--background);
+		display: flex;
+		min-height: 9rem;
+		padding: var(--wp--preset--spacing--20);
+		position: relative;
+
+		&:nth-child(6n + 2) {
+			--topic: var(--wp--preset--color--secondary-dark);
+		}
+
+		&:nth-child(6n + 3) {
+			--topic: var(--wp--preset--color--tertiary-dark);
+		}
+
+		&:nth-child(6n + 4) {
+			--topic: var(--wp--preset--color--extended-1-dark);
+		}
+
+		&:nth-child(6n + 5) {
+			--topic: var(--wp--preset--color--extended-2-dark);
+		}
+
+		&:nth-child(6n + 6) {
+			--topic: var(--wp--preset--color--extended-3-dark);
+		}
+	}
+
+	.wp-block-term :is(.wp-block-term-name, .wp-block-term-name a) {
+		color: inherit;
+	}
+
+	a {
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&::after {
+			content: "";
+			inset: 0;
+			position: absolute;
+		}
+
+		&:focus-visible {
+			outline: 0;
+
+			&::after {
+				border-radius: inherit;
+				outline: 2px dotted currentcolor;
+				outline-offset: -8px;
+			}
+		}
+	}
+}
+
+// A small note beside the text it belongs to. Under it on small screens.
+.alicorn-margin-note .wp-block-column:last-child {
+	border-inline-start: 2px solid var(--wp--custom--color--interactive);
+	font-size: var(--wp--preset--font-size--small);
+	padding-inline-start: var(--wp--preset--spacing--20);
+}
+
+// Topic links above a list of posts.
+.alicorn-filters {
+
+	.wp-block-term-template {
+		gap: var(--wp--preset--spacing--10);
+	}
+
+	a {
+		border: 1px solid var(--wp--custom--color--ui-border);
+		border-radius: var(--wp--preset--border-radius--pill);
+		display: inline-block;
+		font-size: var(--wp--preset--font-size--small);
+		line-height: 1.4;
+		padding: 0.5rem 1rem;
+		text-decoration: none;
+
+		&:hover {
+			border-color: currentcolor;
+		}
+	}
+}
+
+// The images in larger post layouts match the cards.
+:is(.alicorn-lead, .single .content-header) .wp-block-post-featured-image:not(.alignfull) {
+	border-radius: var(--wp--custom--tokens--border-radius--card);
+	margin-block-start: 0;
+	overflow: hidden;
+}
+
+// Previous on the left, next on the right.
+.alicorn-prev-next .post-navigation-link-next {
+	text-align: end;
+}
+
+// A post without an image doesn't leave a gap where the image would be.
+.alicorn-lead .wp-block-column:not(:has(*)) {
+	display: none;
+}

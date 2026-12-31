@@ -1,29 +1,14 @@
 <?php
 /**
- * Title: Large Page Header
+ * Title: Page header: title on the featured image
  * Slug: alicorn/page-header-large
- * Categories: banner
- * Description: Page header with hero image
- * Keywords: hero, cover, callout, image
- * Block Types: core/cover
+ * Categories: alicorn-heroes
+ * Description: The page’s own title over its featured image. Set the image in the page settings.
+ * Keywords: header, title, page title, banner, featured image
+ * Viewport Width: 1400
  */
 
 ?>
-<!-- wp:cover {"dimRatio":10,"overlayColor":"foreground","isUserOverlayColor":true,"minHeight":20,"minHeightUnit":"vh","contentPosition":"center center","isDark":false,"tagName":"section","lock":{"move":false,"remove":false},"metadata":{"name":"Large Page Header"},"align":"full","className":"alicorn-hero","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-cover alignfull is-light alicorn-hero" style="margin-top:0;margin-bottom:0;min-height:20vh"><span aria-hidden="true" class="wp-block-cover__background has-foreground-background-color has-background-dim-10 has-background-dim"></span><div class="wp-block-cover__inner-container">
-	<!-- wp:columns {"align":"wide"} -->
-	<div class="wp-block-columns alignwide">
-		<!-- wp:column {"width":"66%"} -->
-		<div class="wp-block-column" style="flex-basis:66%">
-			<!-- wp:group {"lock":{"move":true,"remove":true},"className":"alicorn-hero__callout","style":{"dimensions":{"minHeight":"100%"},"backgroundColor":"primary-darker","textColor":"background","layout":{"type":"constrained"}}} -->
-			<div class="wp-block-group alicorn-hero__callout has-background-background-color has-background has-link-color" style="min-height:100%;">
-				<!-- wp:post-title {"level":1,"className":"alicorn-hero__heading","style":{"typography":{"fontStyle":"normal","fontWeight":"700","lineHeight":"1.1"}}} /-->
-			</div>
-			<!-- /wp:group -->
-			</div>
-		<!-- /wp:column -->
-		</div>
-	<!-- /wp:columns -->
-	</div>
-</section>
+<!-- wp:cover {"useFeaturedImage":true,"dimRatio":60,"customOverlayColor":"#000000","isUserOverlayColor":true,"minHeight":40,"minHeightUnit":"vh","contentPosition":"bottom center","metadata":{"name":"Page header"},"align":"full","className":"is-style-cover-photo","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-center is-style-cover-photo" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--40);min-height:40vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-60 has-background-dim" style="background-color:#000000"></span><div class="wp-block-cover__inner-container"><!-- wp:post-title {"level":1,"align":"wide","fontSize":"display"} /--></div></div>
 <!-- /wp:cover -->

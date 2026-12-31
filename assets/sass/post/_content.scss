@@ -31,7 +31,7 @@
 	}
 
 	// The same inside groups and columns, when a heading follows text. Skipped if the editor set its own block spacing.
-	:is(.is-layout-flow, .is-layout-constrained):not([class*="wp-container-"]) > :is(p, ul, ol, table, blockquote):not(.has-small-font-size, .has-x-small-font-size) + :is(h2, h3, h4, h5, h6) {
+	:is(.is-layout-flow, .is-layout-constrained):not([class*="wp-container-"]) > :is(p, ul, ol, table, blockquote):not(.has-small-font-size, .has-x-small-font-size, .is-style-eyebrow, .alicorn-number) + :is(h2, h3, h4, h5, h6) {
 		margin-block-start: var(--wp--custom--gap--heading);
 	}
 

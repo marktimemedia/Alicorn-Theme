@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Small label",
+	"slug": "eyebrow",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--custom--color--interactive-text)"
+		},
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--small)",
+			"fontWeight": "var(--wp--custom--tokens--font-weight--button)",
+			"letterSpacing": "var(--wp--custom--tokens--letter-spacing--label)",
+			"lineHeight": "var(--wp--custom--tokens--line-height--subheading)"
+		}
+	}
+}

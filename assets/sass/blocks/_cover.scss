@@ -3,6 +3,18 @@
 	color: var(--wp--preset--color--background);
 }
 
+// A photo stays the same in dark mode, so the text and buttons on it do too.
+.alicorn-hero,
+.is-style-cover-photo {
+	--wp--custom--button--outline--border--color: var(--wp--preset--color--background);
+	--wp--custom--button--outline--color--text: var(--wp--preset--color--background);
+	color-scheme: light;
+}
+
+:root[data-contrast="more"] .is-style-cover-photo > .wp-block-cover__background {
+	opacity: 0.8;
+}
+
 // Cover Hero Patterns
 .alicorn-hero {
 	padding-block: var(--wp--custom--gap--vertical);
@@ -11,6 +23,10 @@
 		background-color: var(--wp--custom--color--banner-background);
 		border-radius: var(--wp--custom--tokens--border-radius--banner);
 		color: var(--wp--custom--color--banner-text);
+
+		:is(h1, h2, h3) {
+			color: inherit;
+		}
 		font-family: var(--wp--custom--tokens--font-family--callout);
 		font-weight: var(--wp--custom--tokens--font-weight--callout);
 		padding: var(--wp--custom--tokens--block-spacing--banner) var(--wp--custom--tokens--inline-spacing--banner);

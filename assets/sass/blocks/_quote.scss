@@ -1,6 +1,10 @@
 // Colors, type and padding are in theme.json.
 .wp-block-quote {
 
+	&.is-style-plain {
+		margin-inline: 0;
+	}
+
 	&:is(.alignleft, .alignright) {
 		max-width: 420px; // Matches WordPress's pullquote.
 	}

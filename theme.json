@@ -329,7 +329,7 @@
 				{
 					"slug": "translucent-bold",
 					"name": "See-through Strong",
-					"color": "rgba(0,0,0,0.5)"
+					"color": "rgba(0,0,0,0.65)"
 				}
 			],
 			"duotone": [
@@ -791,7 +791,7 @@
 				"success": "light-dark(#005e47, #7fd6b8)",
 				"focus": "currentcolor",
 				"info": "light-dark(#0b4f6c, #9fd4ee)",
-				"infoBackground": "light-dark(#e7f3f9, #0c2a38)",
+				"infoBackground": "light-dark(#eaf5fa, #0c2a38)",
 				"successBackground": "light-dark(#e5f5ee, #0b2c22)",
 				"warnBackground": "light-dark(#fdf1e0, #33220a)",
 				"errorBackground": "light-dark(#fdeceb, #3b1315)"
@@ -853,7 +853,8 @@
 				},
 				"letterSpacing": {
 					"heading": "-0.01em",
-					"display": "-0.02em"
+					"display": "-0.02em",
+					"label": "0.04em"
 				}
 			},
 			"button": {
@@ -1015,7 +1016,8 @@
 				"vertical": "var(--wp--preset--spacing--50)",
 				"block": "var(--wp--preset--spacing--30)",
 				"paragraph": "1.25em",
-				"heading": "1.5em"
+				"heading": "1.5em",
+				"overlap": "var(--wp--preset--spacing--60)"
 			},
 			"navigation": {
 				"item": {
@@ -2033,6 +2035,27 @@
 			"title": "Blank",
 			"postTypes": [
 				"page",
+				"post"
+			]
+		},
+		{
+			"name": "page-title",
+			"title": "Page with title",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "single-wide",
+			"title": "Post: full-width image",
+			"postTypes": [
+				"post"
+			]
+		},
+		{
+			"name": "single-sidebar",
+			"title": "Post: with sidebar",
+			"postTypes": [
 				"post"
 			]
 		}

@@ -34,6 +34,7 @@
  }
 
  .wp-block-group.alicorn-card {
+   background-color: var(--wp--preset--color--background);
    border: var(--wp--custom--tokens--border-width--card) solid var(--wp--custom--color--card-border);
    border-radius: var(--wp--custom--tokens--border-radius--card);
    overflow: hidden;
@@ -71,5 +72,14 @@
 
    .wp-block-post-featured-image {
       border-radius: var(--wp--custom--tokens--border-radius--card);
+
+      // The same width for every post, whatever size its image is.
+      @media (min-width: 600px) {
+         flex: 0 0 30%;
+      }
+   }
+
+   .wp-block-post-featured-image img {
+      width: 100%;
    }
  }

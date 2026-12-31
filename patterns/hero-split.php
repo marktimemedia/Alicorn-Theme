@@ -2,7 +2,7 @@
 /**
  * Title: Hero: text and image
  * Slug: alicorn/hero-split
- * Categories: banner
+ * Categories: alicorn-heroes
  * Description: Big heading with an underlined phrase, two buttons and an image
  */
 

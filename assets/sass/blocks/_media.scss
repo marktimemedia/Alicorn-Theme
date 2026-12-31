@@ -5,3 +5,37 @@
 .wp-block-video figcaption {
 	text-align: center;
 }
+
+.wp-block-media-text {
+
+	.wp-block-media-text__media :is(img, video) {
+		border-radius: var(--wp--custom--tokens--border-radius--card);
+	}
+
+	// Stacked, the text needs room above it and none at the sides.
+	@media (max-width: 600px) {
+
+		&.is-stacked-on-mobile:not(.alignfull) > .wp-block-media-text__content {
+			padding: var(--wp--preset--spacing--20) 0 0;
+		}
+	}
+
+	// Edge to edge, the image fills its half.
+	&.alignfull .wp-block-media-text__media :is(img, video) {
+		border-radius: 0;
+	}
+}
+
+// A row of images or cards you can swipe or scroll sideways.
+.is-style-swipe {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding-block-end: var(--wp--preset--spacing--20);
+	scroll-snap-type: x proximity;
+
+	> * {
+		flex: 0 0 min(80%, 26rem);
+		margin-block: 0;
+		scroll-snap-align: start;
+	}
+}
