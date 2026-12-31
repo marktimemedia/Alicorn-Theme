@@ -1,492 +1,306 @@
+@use "../base/mixins" as *;
 @use "../base/breakpoints" as *;
 
-/** Navigation **/
-// See https://github.com/WordPress/gutenberg/issues/39052
+// Every menu
 .wp-block-navigation {
-	gap: 0;
 
-	.wp-block-navigation__container, .wp-block-page-list {
-		gap: 0;
+	.wp-block-navigation-item__content {
+		padding: var(--wp--custom--navigation--item--padding-block) var(--wp--custom--navigation--item--padding-inline);
+		text-decoration: var(--wp--custom--navigation--item--text-decoration);
+	}
 
-		&:where(:not(.has-text-color)) {
+	.wp-block-navigation-item__label {
+		display: inline-block;
+		padding: var(--wp--custom--navigation--link--padding-block) var(--wp--custom--navigation--link--padding-inline);
+	}
 
-			.wp-block-navigation-item {
-				color: var(--wp--preset--color--foreground);
-			}
+	:is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
+		background-color: var(--wp--custom--navigation--current--color--background);
+		color: var(--wp--custom--navigation--current--color--text);
+		font-weight: 700;
+		text-decoration: var(--wp--custom--navigation--current--text-decoration);
+	}
+
+	.wp-block-navigation-item__content:hover {
+		text-decoration: var(--wp--custom--navigation--hover--text-decoration);
+	}
+
+	.wp-block-navigation__submenu-icon svg {
+		stroke: currentcolor;
+
+		@include motion-ok {
+			transition: transform var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
 		}
 	}
 
-	// all navigation items on the whole page
-	.wp-block-navigation-item {
-		padding: 0;
-		
-		.wp-block-navigation-item__content {
-			padding: var(--wp--custom--navigation--item--padding-block) var(--wp--custom--navigation--item--padding-inline);
-			position: relative;
-			text-decoration: none;
-			z-index: 1;
+	// A parent that's also a link has its own arrow button. Big enough to tap.
+	button.wp-block-navigation__submenu-icon {
+		display: grid;
+		height: 1.75rem;
+		margin-inline-start: 0;
+		min-width: 1.75rem;
+		place-items: center;
 
-			.wp-block-navigation-item__label {
-				color: currentcolor;
-				display: inline-block;
-				padding: var(--wp--custom--navigation--link--padding-block) var(--wp--custom--navigation--link--padding-inline);
-				text-decoration: inherit;
-			}
-		}
-
-		&:hover, &:focus {
-			
-			> .wp-block-navigation-item__content {
-				text-decoration: underline;
-			}
-		}
-		
-		// all current menu items and current menu ancestors
-		// placement of ancestor class is inconsistent based on type of menu
-		&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-
-			> .wp-block-navigation-item__content {
-				font-weight: 600;
-				text-decoration: var(--wp--custom--navigation--current--text-decoration);
-			}
-		}
-
-		.wp-block-navigation__submenu-icon {
-			background-color: transparent;
-			margin-right: 0 !important;
-	
-			svg {
-				stroke: currentcolor;
-			}
-		}
-
-	}
-
-	// Main Menu
-	.site-header__main & {
-
-		.wp-block-navigation-item {
-
-			.wp-block-navigation-item__content {
-				font-weight: var(--wp--custom--tokens--font-weight--navigation);
-				text-decoration: var(--wp--custom--navigation--item--text-decoration);
-
-				.wp-block-navigation-item__label {
-					border-bottom: var(--wp--custom--navigation--hover--border--width) var(--wp--custom--navigation--hover--border--style) transparent;	
-				}
-			}
-
-			&:hover, &:focus {
-				
-				> .wp-block-navigation-item__content {
-					text-decoration: var(--wp--custom--navigation--hover--text-decoration);
-
-					.wp-block-navigation-item__label {
-						border-color: var(--wp--custom--navigation--hover--border--color);
-					}
-				}
-			}
-			
-			// all current menu items and current menu ancestors
-			// placement of ancestor class is inconsistent based on type of menu
-			&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-
-				> .wp-block-navigation-item__content {
-					background-color: var(--wp--custom--navigation--current--color--background);
-
-					.wp-block-navigation-item__label {
-						border-bottom: var(--wp--custom--navigation--current--border--width) var(--wp--custom--navigation--current--border--style) var(--wp--custom--navigation--current--border--color);
-						color: var(--wp--custom--navigation--current--color--text);
-						font-weight: 700;
-					}
-				}
-			}
+		svg {
+			height: 0.75rem;
+			margin: 0;
+			width: 0.75rem;
 		}
 	}
+}
 
-	// has a submenu, is not vertical
-	&:where(:not(.is-vertical)) {
+// Main menu, while it's a row
+.site-header .wp-block-navigation {
+	font-weight: var(--wp--custom--tokens--font-weight--navigation);
 
-		.wp-block-navigation-item.has-child {
-			transition: all 0.3s;
-			color: currentcolor;
+	@include break-small {
 
-			// any nested menu items within the submenu
-			.wp-block-navigation-item {
-				width: 100%;
-				
-				.wp-block-navigation-item__content {		
+		.wp-block-navigation__responsive-container:not(.is-menu-open) {
 
-					.wp-block-navigation-item__label {
-						border-bottom-width: 0;
+			.wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+				border-block-end: var(--wp--custom--navigation--hover--border--width) var(--wp--custom--navigation--hover--border--style) transparent;
+			}
+
+			.wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+				border-block-end-color: var(--wp--custom--navigation--hover--border--color);
+			}
+
+			.wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+				border-block-end: var(--wp--custom--navigation--current--border--width) var(--wp--custom--navigation--current--border--style) var(--wp--custom--navigation--current--border--color);
+			}
+
+			// One marker that slides between items. Browsers without anchor positioning keep the underlines above.
+			@supports (anchor-scope: --alicorn-menu) {
+
+				.wp-block-navigation__container:not(.wp-block-navigation__submenu-container) {
+					anchor-scope: --alicorn-menu;
+					position: relative;
+
+					> .wp-block-navigation-item > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+						border-block-end-color: transparent;
 					}
-				}
 
-			}
-
-			// toggle behavior
-			.wp-block-navigation__submenu-icon svg {
-				transform: rotateZ(-90deg);
-				transition: all 0.5s;
-			}
-
-			&:hover > .wp-block-navigation-submenu__toggle svg {
-				transform: rotateZ(0deg);
-			}
-			// the first is for on-hover where the svg is contained, the second is for on-click where the svg is adjacent
-			.wp-block-navigation-submenu__toggle[aria-expanded="true"] .wp-block-navigation__submenu-icon svg, 
-			.wp-block-navigation-submenu__toggle[aria-expanded="true"] + .wp-block-navigation__submenu-icon svg {
-				transform: rotateZ(0deg);
-				color: currentcolor;
-			}
-
-			// only on desktop, set the colors of the submenu container if none are selected
-			@include break-small() {
-
-				.wp-block-navigation__submenu-container {
-					left: 0;
-
-					&:not(.has-background) {
-
-						.wp-block-navigation-item {
-							background-color: var(--wp--custom--navigation--submenu--color--background);
-						}
+					&::after {
+						background-color: var(--wp--custom--navigation--hover--border--color);
+						bottom: anchor(--alicorn-menu bottom, 0);
+						content: "";
+						height: 2px;
+						left: anchor(--alicorn-menu left, 50%);
+						pointer-events: none;
+						position: absolute;
+						width: anchor-size(--alicorn-menu width, 0);
 					}
-			
-					&:not(.has-text-color) {
 
-						.wp-block-navigation-item {
-							color: var(--wp--custom--navigation--submenu--color--text);
-						}
+					> :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content .wp-block-navigation-item__label,
+					> .wp-block-navigation-item:is(:hover, :focus-within) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+						anchor-name: --alicorn-menu;
 					}
-				}
-				
-				// align the last one right if we think it is on the right
-				*:where(.is-content-justification-right, .is-content-justification-space-between) & {
 
-					&:last-of-type {
+					&:has(> .wp-block-navigation-item:is(:hover, :focus-within)) > .wp-block-navigation-item:not(:hover, :focus-within) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+						anchor-name: none;
+					}
 
-						.wp-block-navigation__submenu-container {
-							left: auto;
-							right: -.25em; // it doesn't actually align, this might have to do with negative margins
+					@include motion-ok {
+
+						&::after {
+							transition:
+								left var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+								width var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
 						}
 					}
 				}
 			}
 
-			// will open on hover or click (basic link)
-			&.open-on-hover-click {
-
-				// only on desktop
-				@include break-small() {
-
-					&:hover, &:focus {
-						background-color: var(--wp--custom--navigation--submenu--color--background);
-
-						> .wp-block-navigation-item__content {
-							color: var(--wp--custom--navigation--submenu--color--text);
-						}
-			
-						.wp-block-navigation__submenu-icon svg {
-							stroke: var(--wp--custom--navigation--submenu--color--text);
-						}
-					}	
-
-					// nested within the submenu
-					.open-on-hover-click {
-			
-						&:hover, &:focus {
-		
-							> .wp-block-navigation-item__content {
-								color: currentcolor;
-							}
-				
-							.wp-block-navigation__submenu-icon svg {
-								stroke: currentcolor;
-							}
-						}	
-					}
-				}
-			}
-		
-			// See https://github.com/WordPress/gutenberg/issues/34648
-			.wp-block-navigation__submenu-container {
+			.has-child .wp-block-navigation__submenu-container {
+				background-color: var(--wp--custom--navigation--submenu--color--background);
 				border: var(--wp--custom--navigation--submenu--border--width) var(--wp--custom--navigation--submenu--border--style) var(--wp--custom--navigation--submenu--border--color);
 				border-radius: var(--wp--custom--navigation--submenu--border--radius);
-				width: auto;
-
-				.wp-block-navigation-item {
-					display: block;
-					position: relative;
-
-					&:hover, &:focus {
-
-						> .wp-block-navigation-item__content {
-							text-decoration: var(--wp--custom--navigation--submenu--text-decoration);
-						}
-					}
-				}
+				box-shadow: var(--wp--preset--shadow--raised);
+				padding-block: 0.5rem;
+				color: var(--wp--custom--navigation--submenu--color--text);
 
 				.wp-block-navigation-item__content {
-					display: inline-block;	
-					width: 100%;
+					padding: 0.5em 1em;
+
+					&:hover {
+						background-color: var(--wp--custom--navigation--hover--color--background);
+						color: var(--wp--custom--navigation--hover--color--text);
+						text-decoration: var(--wp--custom--navigation--submenu--text-decoration);
+					}
 				}
 
-				// parent of a nested submenu container
-				.wp-block-navigation-item.has-child {
-
-					> .wp-block-navigation-item__content {
-						
-						// to account for the arrow next to the button
-						width: calc(100% - 14px);
-
-						.wp-block-navigation-item__label {
-							// do not include a border on nested submenus
-							border: 0;
-						}
-					}				
+				@include motion-ok {
+					transition:
+						opacity var(--wp--custom--motion--duration--fast) linear,
+						translate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+					translate: 0 -6px;
 				}
+			}
 
-				// nested submenu
-				.wp-block-navigation__submenu-container {
-					background-color: inherit; // keep the background color from the main submenu
-					border: 0; // do not inherit the borders from the main submenu
-					position: relative;
-					right: auto !important;
-					left: 0;
+			@include motion-ok {
 
-					.wp-block-navigation-item__content {
-						color: currentcolor;
-					}
-
-					@include break-small {
-
-						.wp-block-navigation-item {
-							background-color: rgba(0,0,0,.2) !important;
-						}
-					}
+				.has-child:hover > .wp-block-navigation__submenu-container,
+				[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+					translate: none;
 				}
 			}
 		}
 	}
+}
 
-	// only large screens
-	@include break-small() {
+// The menu button and close button
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close,
+.wp-block-navigation-overlay-close {
+	border-radius: var(--wp--custom--tokens--border-radius--button);
+	min-height: 44px;
+	min-width: 44px;
 
-		.has-child:hover > .wp-block-navigation-submenu__toggle svg {
-			transform: rotateZ(0deg);
+	@include motion-ok {
+
+		svg {
+			transition: rotate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+		}
+
+		&:is(.wp-block-navigation__responsive-container-close, .wp-block-navigation-overlay-close):hover svg {
+			rotate: 90deg;
+		}
+	}
+}
+
+// Mobile menu, WordPress's own or a custom one
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--preset--color--background);
+	color: var(--wp--preset--color--foreground);
+	font-size: var(--wp--preset--font-size--emphasis);
+	padding-inline: var(--wp--custom--gap--horizontal);
+
+	.wp-block-navigation,
+	.wp-block-navigation__container,
+	.wp-block-page-list {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 0;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item {
+		align-items: center;
+		border-block-end: 1px solid var(--wp--custom--color--card-border);
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: space-between;
+		width: 100%;
+
+		.wp-block-navigation-item {
+			border: 0;
 		}
 	}
 
+	.wp-block-navigation-item__content {
+		flex: 1;
+		min-height: 44px;
+		padding: 0.5em 0;
+		text-align: start;
 
-	// responsive menu (collapses to icon on mobile)
-	&.is-responsive {
-
-		ul.wp-block-social-links {
-			margin: 0;
-			gap: var(--wp--custom--gap--baseline);
+		&:hover {
+			color: var(--wp--custom--color--interactive-text);
 		}
 	}
 
-	// responsive menu container
-	.wp-block-navigation__responsive-container {
-			
-		.wp-block-navigation__responsive-container-content {
-
-			.has-child { // Needed for specificity to beat the navigation block CSS
-
-				.wp-block-navigation__submenu-container {			
-					padding: 0 !important; // override WP defaults
-					width: 100%;
-
-					@include break-small-only() {
-						min-width: 0 !important;
-					}
-				}
-			}
-		}
-
-		ul.wp-block-social-links {
-			justify-content: flex-start;
-		}
-
-		// only when menu is in use
-		&.is-menu-open {
-			// default backgrounds, text colors, and settings
-			&:not(.has-background) {
-				background-color: var(--wp--preset--color--background);
-				color: var(--wp--preset--color--foreground);
-				padding-inline-start: var(--wp--custom--gap--horizontal);
-				padding-inline-end: var(--wp--custom--gap--horizontal);
-			}
-
-			&:not(.has-text-color) {
-
-				.wp-block-navigation-item__content {
-					color: var(--wp--preset--color--foreground);
-				}
-			}
-		}
-
-		@include break-small-only() {
-			display: flex;
-			font-size: var(--wp--preset--font-size--emphasis);
-			left: 100%;
-			overflow-x: hidden;
-			transition: left 0s;
-
-			.wp-block-navigation {
-				font-size: var(--wp--preset--font-size--emphasis);
-				gap: 0;
-			}	
-
-			.wp-block-navigation__submenu-icon {
-				display: none;
-			}
-
-			&.is-menu-open {
-				width: 100%;
-				left: 0%;
-				right: 0;
-				transition: all 0s;
-				transition: left 0.3s;
-
-				.wp-block-navigation {
-					gap: 0;
-				}
-
-				.wp-block-navigation__submenu-container {
-					background: transparent;
-				}
-				
-				// Keep the menu toggle behavior on mobile
-				.wp-block-navigation__responsive-container-content {
-
-					.has-child {
-
-						.wp-block-navigation__submenu-container {
-							height: 0;
-							overflow: hidden;
-						}
-
-						&.open-on-click {
-
-							> [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
-								height: auto;
-							}
-						}
-
-						&.open-on-hover-click {
-
-							> [aria-expanded="true"] ~ .wp-block-navigation__submenu-container, &:hover > .wp-block-navigation__submenu-container, &:focus > .wp-block-navigation__submenu-container  {
-								height: auto;
-							}
-
-						}
-					}
-
-					.wp-block-navigation__submenu-icon {
-						display: inline-block;
-					}
-
-				}
-			}
-
-			.wp-block-navigation__container, .wp-block-page-list {	
-				min-width: none;
-				width: 100%;	
-			}
-
-			.wp-block-navigation-item {
-				border-top: 1px solid var(--wp--preset--color--translucent) !important;
-				padding: 0 !important; // overriding the defaults we just set above for USWDS use case
-				width: 100%;
-
-				> .wp-block-navigation-item__content {
-					width: 100%;
-
-					.wp-block-navigation-item__label {
-						border-bottom: 0;
-						border-left-color: transparent;
-						border-left-width: 3px !important;
-						border-left-style: solid !important;
-						padding-inline-start: var(--wp--custom--navigation--item--padding-inline) !important;
-					}
-
-					&:hover, &:focus {
-						// override WordPress default styles
-						background-color: rgba(0,0,0,.1);	
-					}
-
-				}
-
-				&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-
-					> .wp-block-navigation-item__content{
-
-						.wp-block-navigation-item__label {
-							border-left-color: var(--wp--custom--navigation--current--border--color);
-						}
-					}
-
-					&:not(.has-text-color) {
-
-						> .wp-block-navigation-item__content{
-							color: var(--wp--custom--navigation--current--border--color);
-						}
-					}					
-				}
-
-				&:hover, &:focus {
-					// override WordPress default styles
-					background: transparent;	
-				}
-
-				// nested menu items
-				.wp-block-navigation-item {
-					
-					> .wp-block-navigation-item__content{
-
-						.wp-block-navigation-item__label {
-							padding-inline-start: calc(2.5 * var(--wp--custom--navigation--item--padding-inline)) !important;
-							border-left: 0 !important;
-						}
-					}	
-
-					.wp-block-navigation-item {
-
-						> .wp-block-navigation-item__content{
-							
-							.wp-block-navigation-item__label {
-								padding-inline-start: calc(3 * var(--wp--custom--navigation--item--padding-inline)) !important;
-							}
-						}	
-					}
-
-				}
-			}
-
-			.wp-block-navigation__submenu-icon {
-				position: absolute;
-				right: 0;
-				top: .75em;
-			}
-		}
-
+	:is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
+		color: var(--wp--custom--color--interactive-text);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
 	}
 
-	.wp-block-buttons {
-		color: var(--wp--custom--button--outline--color--text);
+	.wp-block-navigation__submenu-icon {
+		display: grid;
+		height: 44px;
+		min-width: 44px;
+	}
 
-		.wp-block-button, .wp-block-button__link {
-			@include break-small-only() {
-				width: 100%;
+	.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		background: transparent;
+		border: 0;
+		color: inherit;
+		display: none;
+		flex-basis: 100%;
+		font-size: var(--wp--preset--font-size--intermediate);
+		height: auto;
+		min-width: 0;
+		opacity: 1;
+		overflow: hidden;
+		padding: 0 0 0.75rem 1rem;
+		position: static;
+		visibility: visible;
+		width: 100%;
+	}
+
+	// display: none keeps closed links out of the tab order.
+	[aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		display: flex;
+	}
+
+	@include motion-ok {
+		interpolate-size: allow-keywords;
+
+		.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			height: 0;
+			transition:
+				height var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+				display var(--wp--custom--motion--duration--medium) allow-discrete;
+		}
+
+		[aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			height: auto;
+
+			@starting-style {
+				height: 0;
+			}
+		}
+
+		// Links follow each other in.
+		.wp-block-navigation__container > .wp-block-navigation-item {
+			--alicorn-from: translateY(1rem);
+
+			animation: alicorn-reveal var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing) backwards;
+
+			@for $i from 2 through 8 {
+
+				&:nth-child(#{$i}) {
+					animation-delay: calc(#{$i - 1} * 45ms);
+				}
 			}
 		}
 	}
+}
+
+.alicorn-overlay {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	min-height: 100dvh;
+
+	> * {
+		margin: 0;
+	}
+
+	.wp-block-site-title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.wp-block-navigation-overlay-close {
+		margin-inline-start: auto;
+	}
+}
+
+.wp-block-navigation {
 
 	// vertical navigation in general
-	&.is-vertical {
+	&.is-vertical:not(.alicorn-overlay *) {
 
 		.wp-block-navigation__container {
 			width: 100%;
@@ -575,8 +389,14 @@
 	}
 }
 
+// WordPress makes submenus black on white. In a vertical menu they're part of the list.
+.wp-block-navigation.is-vertical .wp-block-navigation__container .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+	background-color: transparent;
+	color: inherit;
+}
+
 // Vertical Navigation that is not in the footer
-div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
+div:not(.site-footer__nav):not(.alicorn-overlay) > .wp-block-navigation.is-vertical {
 
 	.wp-block-navigation-item {
 		border-top: 1px solid var(--wp--preset--color--translucent) !important;

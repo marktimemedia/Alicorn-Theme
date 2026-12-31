@@ -66,3 +66,11 @@ table {
 		margin-block: 0;
 	}
 }
+
+// "Play animations once" in the Preview menu
+:root[data-play] {
+
+	:is(.has-reveal-fade, .has-reveal-up, .has-reveal-start, .has-reveal-end, .has-reveal-zoom, .has-reveal-children-up > *) {
+		animation: alicorn-reveal var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing) backwards;
+	}
+}

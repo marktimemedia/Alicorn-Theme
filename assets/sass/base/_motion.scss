@@ -1,0 +1,72 @@
+@use "mixins" as *;
+
+// Entrances. The script adds will-reveal to blocks below the fold, then is-revealed
+// as they arrive, so nothing is hidden without it.
+@property --alicorn-delay {
+	inherits: false;
+	initial-value: 0ms;
+	syntax: "<time>";
+}
+
+@keyframes alicorn-reveal {
+
+	from {
+		opacity: 0;
+		transform: var(--alicorn-from, none);
+	}
+}
+
+.has-reveal-fade {
+	--alicorn-from: none;
+}
+
+.has-reveal-up,
+.has-reveal-children-up > * {
+	--alicorn-from: translateY(var(--wp--custom--motion--distance));
+}
+
+.has-reveal-start {
+	--alicorn-from: translateX(calc(-1 * var(--wp--custom--motion--distance)));
+}
+
+.has-reveal-end {
+	--alicorn-from: translateX(var(--wp--custom--motion--distance));
+}
+
+.has-reveal-zoom {
+	--alicorn-from: scale(0.94);
+}
+
+@media not print {
+
+	.will-reveal {
+		opacity: 0;
+	}
+}
+
+.is-revealed {
+
+	@include motion-ok {
+		animation:
+			alicorn-reveal var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing)
+			calc(var(--alicorn-index, 0) * var(--wp--custom--motion--stagger)) backwards;
+	}
+}
+
+// Page to page.
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-group(*) {
+	animation-duration: var(--wp--custom--motion--duration--medium);
+}
+
+:root:not([data-motion="full"]) {
+
+	&::view-transition-group(*),
+	&::view-transition-old(*),
+	&::view-transition-new(*) {
+		animation: none;
+	}
+}

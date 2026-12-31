@@ -58,11 +58,6 @@
 	summary:hover {
 	  filter:brightness(0.8);
 	}
-
-	summary:focus {
-	  outline: .25rem solid var(--wp--custom--color--focus);
-	  outline-offset: 0;
-	}
   
 	&.has-background summary:hover {
 	  background: inherit;

@@ -1,3 +1,4 @@
+@use "mixins" as *;
 @use "breakpoints" as *;
 
 .wp-site-blocks .site-header {
@@ -18,8 +19,7 @@
 	img {
 		max-height: 200px;
 		width: auto;
-		transition: all 0.3s;
-	}
+			}
 }
 
 .header-sticky {
@@ -27,7 +27,7 @@
 	padding-block: 0;
 	position: sticky;
 	top: 0;
-	transition: translate 0.3s;
+	
 	width: 100%;
 	z-index: 999;
 
@@ -52,8 +52,8 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
+	@include motion-ok {
+		transition: translate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
 	}
 }
 

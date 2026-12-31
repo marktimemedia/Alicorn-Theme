@@ -26,6 +26,7 @@ const sources = [
 	...list( 'assets/sass', /\.scss$/ ),
 	...list( 'assets/js', /\.js$/ ),
 	...list( 'inc', /\.php$/ ),
+	...list( 'blocks', /\.(php|json)$/ ),
 	...list( 'patterns', /\.php$/ ),
 	...list( 'parts', /\.html$/ ),
 	...list( 'templates', /\.html$/ ),
@@ -45,7 +46,18 @@ const walk = ( value, path ) => {
 		custom.add( `--wp--custom--${ path.join( '--' ) }` );
 	}
 };
-walk( settings.custom, [] );
+const { dark = {}, ...tokens } = settings.custom;
+walk( tokens, [] );
+
+// Every palette color needs a dark value, and nothing else does.
+const palette = new Set( settings.color.palette.map( ( { slug } ) => slug ) );
+for ( const slug of new Set( [ ...palette, ...Object.keys( dark ) ] ) ) {
+	if ( ! palette.has( slug ) || ! ( slug in dark ) ) {
+		problems.push(
+			`${ slug } needs both a palette color and a dark value`
+		);
+	}
+}
 
 const presets = new Set();
 const addPresets = ( type, items = [] ) =>
@@ -66,7 +78,7 @@ const markUsed = ( name, file ) =>
 
 for ( const [ file, text ] of sources ) {
 	for ( const [ name ] of text.matchAll(
-		/--wp--(?:custom|preset)--[a-zA-Z0-9-]+/g
+		/--wp--(?:custom|preset)--[a-zA-Z0-9-]+(?![\w$-])/g
 	) ) {
 		markUsed( name, file );
 	}

@@ -1,0 +1,103 @@
+@use "../base/mixins" as *;
+
+.is-style-card {
+	overflow: hidden;
+	position: relative;
+
+	// Images run to the edges at the top.
+	> .wp-block-image:first-child {
+		margin: calc(-1 * var(--wp--preset--spacing--30)) calc(-1 * var(--wp--preset--spacing--30)) 0;
+		max-width: none;
+		overflow: hidden;
+		width: auto;
+
+		img {
+			border-radius: 0;
+			display: block;
+			width: 100%;
+		}
+	}
+
+	// A linked heading makes the whole card clickable.
+	&:has(:is(h2, h3, h4) a) {
+
+		:is(h2, h3, h4) a {
+			color: inherit;
+			text-decoration-color: transparent;
+			text-decoration-line: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.2em;
+			transition: text-decoration-color var(--wp--custom--motion--duration--fast) linear;
+
+			&::after {
+				content: "";
+				inset: 0;
+				position: absolute;
+			}
+
+			&:focus-visible {
+				outline: 0;
+
+				&::after {
+					border-radius: inherit;
+					outline: 2px dotted currentcolor;
+					outline-offset: -8px;
+				}
+			}
+		}
+
+		&:hover :is(h2, h3, h4) a {
+			text-decoration-color: currentcolor;
+		}
+
+		@include motion-ok {
+			transition:
+				translate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+				box-shadow var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+
+			.wp-block-image img {
+				transition: scale var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+			}
+
+			&:hover {
+				box-shadow: var(--wp--preset--shadow--raised);
+				translate: 0 -4px;
+
+				.wp-block-image img {
+					scale: 1.04;
+				}
+			}
+		}
+	}
+}
+
+// Buttons on a bold section flip to light ones.
+.is-style-section-bold {
+	--wp--custom--button--border--color: var(--wp--custom--color--interactive-reverse);
+	--wp--custom--button--color--background: var(--wp--custom--color--interactive-reverse);
+	--wp--custom--button--color--text: var(--wp--preset--color--primary-dark);
+	--wp--custom--button--hover--border--color: var(--wp--custom--color--interactive-reverse-hover);
+	--wp--custom--button--hover--color--background: var(--wp--custom--color--interactive-reverse-hover);
+	--wp--custom--button--hover--color--text: var(--wp--preset--color--primary-darker);
+	--wp--custom--button--active--color--background: var(--wp--custom--color--interactive-reverse-active);
+	--wp--custom--button--active--color--text: var(--wp--preset--color--primary-darker);
+	--wp--custom--button--outline--border--color: var(--wp--preset--color--background);
+	--wp--custom--button--outline--color--text: var(--wp--preset--color--background);
+
+	a:where(:not(.wp-element-button)) {
+		color: inherit;
+
+		&:hover {
+			color: var(--wp--preset--color--primary-lighter);
+		}
+	}
+}
+
+// Sticky blocks sit below the header when it's showing.
+.wp-site-blocks main .is-position-sticky {
+	top: calc(var(--alicorn-header-height, 0px) + var(--wp--preset--spacing--30));
+
+	@media (max-width: 781px) {
+		position: static;
+	}
+}

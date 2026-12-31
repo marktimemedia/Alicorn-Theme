@@ -1,0 +1,22 @@
+// These keep their light mode colors on a dark page. Text on a photo or a bold color must not flip.
+.wp-block-cover:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background),
+.is-style-section-bold,
+.has-primary-gradient-background,
+.has-primary-secondary-tertiary-gradient-background,
+.has-primary-fade-gradient-background,
+.has-dark-fade-gradient-background,
+.keep-colors {
+	color-scheme: light;
+}
+
+// More contrast: links always underlined, nothing see-through.
+:root[data-contrast="more"] {
+
+	a:not(.wp-element-button) {
+		text-decoration-line: underline;
+	}
+
+	.wp-block-cover .wp-block-cover__background {
+		opacity: 0.85;
+	}
+}

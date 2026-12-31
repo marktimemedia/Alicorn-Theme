@@ -12,7 +12,9 @@
 @use "blocks/button";
 @use "blocks/cover";
 @use "blocks/details";
+@use "blocks/display-settings";
 @use "blocks/file";
+@use "blocks/group";
 @use "blocks/list";
 @use "blocks/media";
 @use "blocks/misc";
@@ -31,3 +33,8 @@
 @use "post/meta";
 @use "post/archive";
 @use "templates/templates";
+
+// Patterns
+@use "patterns/form";
+@use "patterns/hero";
+@use "patterns/steps";

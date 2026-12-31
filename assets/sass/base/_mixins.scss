@@ -1,3 +1,20 @@
+// Movement only runs while <html> says it can. inc/visitor-settings.php sets that before the page paints.
+@mixin motion-ok {
+
+	:root[data-motion="full"] & {
+		@content;
+	}
+}
+
+@mixin color-transition {
+	transition:
+		background-color var(--wp--custom--motion--duration--fast) linear,
+		border-color var(--wp--custom--motion--duration--fast) linear,
+		color var(--wp--custom--motion--duration--fast) linear,
+		translate var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing),
+		scale var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing);
+}
+
 @mixin post-meta-icon {
 	display: flex;
 	flex-wrap: wrap;
@@ -66,7 +83,7 @@
 	&:where(:not(.has-background):not(.has-text-color)) {
 
 		&:hover,
-		&:focus,
+		&:focus-visible,
 		&.has-focus {
 			//change the color variables to the hover equivalent
 			--wp--custom--button--color--text: var(--wp--custom--button--hover--color--text);
@@ -85,7 +102,7 @@
 	&:where(:not(.has-text-color)) {
 
 		&:hover,
-		&:focus,
+		&:focus-visible,
 		&.has-focus {
 			//change the color variables to the hover equivalent
 			--wp--custom--button--color--text: var(--wp--custom--button--hover--color--text);
@@ -117,10 +134,5 @@
 	&:hover, &:focus, &:active {
 		cursor: pointer;
 		text-decoration: none;
-	}
-
-	&:focus {
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
 	}
 }

@@ -1,0 +1,65 @@
+@use "../base/mixins" as *;
+
+@keyframes alicorn-grow {
+
+	from {
+		scale: 1 0;
+	}
+}
+
+// A line that fills in as you read down the steps.
+.alicorn-steps {
+	counter-reset: step;
+	padding-inline-start: 4rem;
+	position: relative;
+
+	&::before,
+	&::after {
+		background-color: var(--wp--custom--color--card-border);
+		content: "";
+		inset-block: 1.5rem;
+		inset-inline-start: calc(1.5rem - 1px);
+		position: absolute;
+		width: 2px;
+	}
+
+	&::after {
+		background-color: var(--wp--custom--color--interactive);
+		transform-origin: top;
+	}
+
+	@supports (animation-timeline: view()) {
+
+		@include motion-ok {
+
+			&::after {
+				animation: alicorn-grow linear both;
+				animation-timeline: view();
+				animation-range: cover 30% cover 75%;
+			}
+		}
+	}
+
+	> .wp-block-group {
+		counter-increment: step;
+		position: relative;
+
+		&::before {
+			align-items: center;
+			background-color: var(--wp--custom--color--interactive);
+			border: 4px solid var(--wp--preset--color--background);
+			border-radius: 50%;
+			color: var(--wp--custom--color--button-text);
+			content: counter(step) / "";
+			display: flex;
+			font-weight: 700;
+			height: 3rem;
+			inset-block-start: 0;
+			inset-inline-start: -4rem;
+			justify-content: center;
+			position: absolute;
+			width: 3rem;
+			z-index: 1;
+		}
+	}
+}

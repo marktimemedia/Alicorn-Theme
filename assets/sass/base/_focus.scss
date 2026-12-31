@@ -1,0 +1,20 @@
+// One focus style everywhere. currentcolor always contrasts with what's behind it.
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px dotted currentcolor;
+	outline-offset: 3px;
+}
+
+.wp-element-button:focus-visible,
+.wp-block-button__link:focus-visible {
+	outline: 2px dotted currentcolor;
+	outline-offset: -0.45em;
+}
+
+// Windows High Contrast drops backgrounds, so buttons need an edge.
+@media (forced-colors: active) {
+
+	.wp-element-button,
+	.wp-block-button__link {
+		border: 2px solid ButtonText;
+	}
+}

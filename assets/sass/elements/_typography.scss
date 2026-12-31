@@ -2,7 +2,7 @@
 a:where(:not(.wp-block-button__link, .button, .wp-element-button)) {
     color: var(--wp--custom--color--interactive-text);
 	text-underline-offset: .1em;
-    text-decoration-thickness: 0.05em !important;
+    text-decoration-thickness: from-font;
 
 	&:hover,
 	&:active,
@@ -12,25 +12,7 @@ a:where(:not(.wp-block-button__link, .button, .wp-element-button)) {
 }
 
 a {
-	cursor: pointer;
-	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
-	
-	&:hover,
-	&:active,
-	&:focus {
-		transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
-	}
-}
-
-// Select the focus states of all non-wpadmin and screen reader links
-a:where(:not(.ab-item):not(.screen-reader-shortcut)) {
-
-	// match focus outline
-	&:active,
-	&:focus {
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
-	}
+	transition: color var(--wp--custom--motion--duration--fast) linear;
 }
 
 //Links that appear in the main content area

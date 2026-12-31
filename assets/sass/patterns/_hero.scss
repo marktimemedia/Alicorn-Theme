@@ -1,0 +1,55 @@
+@use "../base/mixins" as *;
+
+@keyframes alicorn-draw {
+
+	from {
+		background-size: 0 0.14em;
+	}
+}
+
+@keyframes alicorn-drift {
+
+	to {
+		translate: 0 8%;
+	}
+}
+
+// The emphasized words get an underline that draws itself in. The words are there from the start.
+.alicorn-hero-split h1 em {
+	background: linear-gradient(var(--wp--custom--color--interactive), var(--wp--custom--color--interactive)) 0 92% / 100% 0.14em no-repeat;
+	font-style: normal;
+
+	@include motion-ok {
+		animation: alicorn-draw var(--wp--custom--motion--duration--slower) var(--wp--custom--motion--easing) 300ms backwards;
+	}
+}
+
+.alicorn-hero-split .wp-block-image {
+	border-radius: var(--wp--custom--tokens--border-radius--banner);
+	overflow: hidden;
+
+	img {
+		display: block;
+		scale: 1.16;
+		translate: 0 -4%;
+	}
+
+	@supports (animation-timeline: scroll()) {
+
+		@include motion-ok {
+
+			img {
+				animation: alicorn-drift linear both;
+				animation-timeline: scroll();
+				animation-range: 0 90vh;
+			}
+		}
+	}
+}
+
+@media (forced-colors: active) {
+
+	.alicorn-hero-split h1 em {
+		text-decoration: underline;
+	}
+}

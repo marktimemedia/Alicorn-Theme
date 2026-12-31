@@ -7,7 +7,7 @@
 		@include button-hover-styles;
 		@include button-padding-border-styles;
 		text-decoration: none;
-    	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
+    	@include color-transition;
 	}
 
 	&.is-style-outline {
@@ -30,7 +30,7 @@
 		&:not(.has-text-color) {
 			color: var(--wp--custom--button--outline--color--text);
 
-			&:hover, &:focus {
+			&:hover, &:focus-visible {
 				color: var(--wp--custom--color--interactive-hover);
 				--wp--custom--button--border--color: var(--wp--custom--color--interactive-hover);
 			}
@@ -45,7 +45,6 @@
 }
 
 .wp-block-buttons {
-	gap: var(--wp--preset--spacing--10);
 
 	.wp-block-button:last-child {
 		margin-bottom: 0;
@@ -53,12 +52,12 @@
 }
 
 // other specific items that should behave as a button
-.wp-block-navigation__responsive-container-open, p.wp-block-post-excerpt__more-text .wp-block-post-excerpt__more-link {
+p.wp-block-post-excerpt__more-text .wp-block-post-excerpt__more-link {
 	@include button-main-styles;
 	@include button-hover-styles;
 	@include button-padding-border-styles;
 	text-decoration: none;
-	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
+	@include color-transition;
 }
 
 // Button Customn Styles
@@ -68,8 +67,8 @@
 	--wp--custom--button--border--color: var(--wp--preset--color--secondary);
 	--wp--custom--button--hover--color--background: var(--wp--preset--color--secondary-dark);
 	--wp--custom--button--hover--border--color: var(--wp--preset--color--secondary-dark);
-	--wp--custom--button--active--color--background: var(--wp--preset--color--secondary-shade);
-	--wp--custom--button--active--border--color: var(--wp--preset--color--secondary-shade);
+	--wp--custom--button--active--color--background: var(--wp--preset--color--secondary-darker);
+	--wp--custom--button--active--border--color: var(--wp--preset--color--secondary-darker);
 }
 
 .is-style-button-reverse, button.reverse, .button.reverse {
@@ -79,8 +78,25 @@
 	--wp--custom--button--border--color: var(--wp--custom--color--interactive-reverse);
 	--wp--custom--button--hover--color--text: var(--wp--preset--color--primary-dark);
 	--wp--custom--button--hover--color--background: var(--wp--custom--color--interactive-reverse-hover);
-	--wp--custom--button--hover--border--color: var(--wp--preset--color--primary-subtle);
-	--wp--custom--button--active--color--text: var(--wp--preset--color--primary-shade);
+	--wp--custom--button--hover--border--color: var(--wp--preset--color--primary-lightest);
+	--wp--custom--button--active--color--text: var(--wp--preset--color--primary-darker);
 	--wp--custom--button--active--color--background: var(--wp--custom--color--interactive-reverse-active);
-	--wp--custom--button--active--border--color: var(--wp--preset--color--primary-subtle);
+	--wp--custom--button--active--border--color: var(--wp--preset--color--primary-lightest);
+}
+
+// Lift on hover, press on click.
+.wp-element-button,
+.wp-block-button__link {
+
+	@include motion-ok {
+
+		&:hover {
+			translate: 0 -2px;
+		}
+
+		&:active {
+			scale: 0.98;
+			translate: 0 1px;
+		}
+	}
 }

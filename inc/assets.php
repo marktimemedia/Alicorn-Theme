@@ -46,3 +46,17 @@ function alicorn_editor_styles() {
 	add_editor_style( array( 'build/styles.css', 'build/editor.css' ) );
 }
 add_action( 'after_setup_theme', 'alicorn_editor_styles' );
+
+/**
+ * Load the Alicorn preview choices, and the picker spacing that keeps each color on its own row.
+ */
+function alicorn_enqueue_editor_ui() {
+	$editor = alicorn_asset( 'editor-ui' );
+	wp_enqueue_script( 'alicorn-editor-ui', get_template_directory_uri() . '/build/editor-ui.js', $editor['dependencies'], $editor['version'], true );
+
+	// WordPress fits 6 swatches in a row. Each of our colors has 7 steps.
+	wp_register_style( 'alicorn-editor-ui', false, array(), $editor['version'] );
+	wp_enqueue_style( 'alicorn-editor-ui' );
+	wp_add_inline_style( 'alicorn-editor-ui', '.components-circular-option-picker .components-circular-option-picker__swatches{column-gap:5px;row-gap:8px}' );
+}
+add_action( 'enqueue_block_editor_assets', 'alicorn_enqueue_editor_ui' );
