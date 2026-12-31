@@ -3,7 +3,7 @@
 	<div class="wp-block-group alignfull site-footer__main has-white-color has-primary-shade-background-color has-text-color has-background has-link-color"><!-- wp:columns -->
 	<div class="wp-block-columns"><!-- wp:column {"metadata":{"name":"Brand"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}}} -->
 	<div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical"}} -->
-	<div class="wp-block-group"><!-- wp:site-title {"style":{"typography":{"textTransform":"uppercase"}},"fontSize":"emphasis"} /-->
+	<div class="wp-block-group"><!-- wp:site-title {"level":0,"style":{"typography":{"textTransform":"uppercase"}},"fontSize":"emphasis"} /-->
 	
 	<!-- wp:site-tagline {"fontSize":"small"} /-->
 	
@@ -35,13 +35,13 @@
 	<!-- /wp:columns --></div>
 	<!-- /wp:group -->
 	
-	<!-- wp:group {"metadata":{"name":"Site Footer Legal"},"align":"full","className":"site-footer__utility","style":{"spacing":{"padding":{"top":"var:preset|spacing|10","bottom":"var:preset|spacing|10"}}},"backgroundColor":"black","textColor":"white"} -->
-	<div class="wp-block-group alignfull site-footer__utility has-white-color has-black-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+	<!-- wp:group {"metadata":{"name":"Site Footer Legal"},"align":"full","className":"site-footer__utility","style":{"spacing":{"padding":{"top":"var:preset|spacing|10","bottom":"var:preset|spacing|10"}}},"backgroundColor":"foreground","textColor":"white"} -->
+	<div class="wp-block-group alignfull site-footer__utility has-white-color has-foreground-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 		<div class="wp-block-group">
 			<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"0"}}} /-->
-			<!-- wp:blockspring/copyright-year -->
-			<div class="wp-block-blockspring-copyright-year has-text-align-none"><time>© 2025</time><p>My Site Name. All Rights Reserved.</p></div>
-			<!-- /wp:blockspring/copyright-year --></div>
+			<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"alicorn/copyright"}}}} -->
+	<p>© Site name</p>
+	<!-- /wp:paragraph --></div>
 			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->

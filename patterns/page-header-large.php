@@ -15,7 +15,7 @@
 	<div class="wp-block-columns">
 		<!-- wp:column {"width":"66%"} -->
 		<div class="wp-block-column" style="flex-basis:66%">
-			<!-- wp:group {"lock":{"move":true,"remove":true},"className":"alicorn-hero__callout","style":{"dimensions":{"minHeight":"100%"},"backgroundColor":"primary-darker","textColor":"reverse","layout":{"type":"constrained"}}} -->
+			<!-- wp:group {"lock":{"move":true,"remove":true},"className":"alicorn-hero__callout","style":{"dimensions":{"minHeight":"100%"},"backgroundColor":"primary-shade","textColor":"background","layout":{"type":"constrained"}}} -->
 			<div class="wp-block-group alicorn-hero__callout has-background-background-color has-background has-link-color" style="min-height:100%;">
 				<!-- wp:post-title {"level":1,"className":"alicorn-hero__heading","style":{"typography":{"fontStyle":"normal","fontWeight":"700","lineHeight":"1.1"}}} /-->
 			</div>

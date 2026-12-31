@@ -27,8 +27,8 @@
 
 				<!-- wp:buttons {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|20"},"margin":{"top":"var:preset|spacing|20","bottom":"0"}}}} -->
 				<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--20);margin-bottom:0">
-					<!-- wp:button {"className":"is-style-secondary-button"} -->
-					<div class="wp-block-button is-style-secondary-button"><a class="wp-block-button__link wp-element-button">Call to action</a></div>
+					<!-- wp:button -->
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">Call to action</a></div>
 					<!-- /wp:button -->
 
 					<!-- wp:button {"className":"is-style-button-secondary"} -->
