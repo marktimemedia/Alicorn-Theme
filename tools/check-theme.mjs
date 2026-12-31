@@ -71,6 +71,7 @@ addPresets( 'font-size', settings.typography.fontSizes );
 addPresets( 'font-family', settings.typography.fontFamilies );
 addPresets( 'spacing', settings.spacing.spacingSizes );
 addPresets( 'shadow', settings.shadow.presets );
+addPresets( 'border-radius', settings.border.radiusSizes );
 
 const used = new Map();
 const markUsed = ( name, file ) =>
@@ -140,6 +141,7 @@ const registered = new Set( [
 	),
 	// From WordPress.
 	'default',
+	'dots',
 	'fill',
 	'logos-only',
 	'outline',

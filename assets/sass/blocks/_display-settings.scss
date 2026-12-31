@@ -90,6 +90,7 @@
 }
 
 .alicorn-display .alicorn-display__reset {
+	border-radius: var(--wp--custom--button--border--radius);
 	background: transparent;
 	border: 0;
 	color: var(--wp--custom--color--interactive-text);

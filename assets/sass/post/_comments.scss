@@ -2,24 +2,6 @@
 
 .wp-block-post-comments-form {
 
-	label, .comment-meta {
-		font-size: var(--wp--custom--form--label--typography--font-size);
-	}
-
-	.reply {
-		margin-top: var(--wp--custom--gap--vertical);
-		margin-bottom: 0;
-
-		a {
-			display: inline-block;
-			text-decoration: underline;
-
-			&:hover {
-				text-decoration: none;
-			}
-		}
-	}
-
 	form {
 		display: grid;
 		column-gap: 1em;
@@ -32,24 +14,8 @@
 			"cookies-consent cookies-consent"
 			"form-submit form-submit";
 
-		input:not([type="submit"]):not([type="checkbox"]),
-		textarea {
-			font-size: var(--wp--preset--font-size--normal);
-			background: var(--wp--preset--color--background);
-			border: var(--wp--custom--form--border--width) var(--wp--custom--form--border--style) var(--wp--custom--form--border--color);
+		:is(input:not([type="submit"], [type="checkbox"]), textarea) {
 			width: 100%;
-		}
-
-		textarea {
-			vertical-align: top;
-		}
-
-		label:not([for="wp-comment-cookies-consent"]) {
-			font-size: var(--wp--custom--form--label--typography--font-size);
-			font-weight: var(--wp--custom--form--label--typography--font-weight);
-			letter-spacing: var(--wp--custom--form--label--typography--letter-spacing);
-			margin-bottom: var(--wp--custom--form--label--spacing--margin--bottom);
-			text-transform: var(--wp--custom--form--label--typography--text-transform);
 		}
 
 		p {
@@ -101,42 +67,13 @@
 			font-size: 14px;
 		}
 	}
-
-	.commentlist {
-		margin-bottom: calc(2 * var(--wp--style--block-gap));
-
-		.comment {
-
-			p {
-				font-size: var(--wp--custom--post-comment--typography--font-size);
-				line-height: var(--wp--custom--post-comment--typography--line-height);
-				margin-bottom: var(--wp--custom--gap--vertical);
-				margin-top: var(--wp--custom--gap--vertical);
-			}
-		}
-	}
-
-	.comment-body {
-		margin-bottom: calc(1.5 * var( --wp--style--block-gap ));
-	}
-
-	.commentmetadata {
-		margin-left: 0;
-		margin-bottom: calc(0.75 * var( --wp--style--block-gap ));
-	}
-
-	.comment-awaiting-moderation {
-		display: inline-block;
-		font-size: var(--wp--preset--font-size--small);
-		margin-bottom: var(--wp--custom--gap--baseline);
-	}
 }
 
 .wp-block-comments {
 
 	.wp-block-comment-edit-link a {
 		margin-inline-start: 1em;
-		@include button-main-styles;
+		@include button;
 		padding: .3em .8em !important;
 		font-size: var(--wp--preset--font-size--x-small);
 		text-transform: uppercase;
@@ -145,4 +82,13 @@
 
 .wp-block-comment-template {
 	padding-bottom: .5em;
+}
+
+.comment-awaiting-moderation {
+	color: var(--wp--custom--color--warn);
+}
+
+// Nothing to show until there's a comment.
+.content-comments:not(:has(.wp-block-comments-title, .wp-block-comment-template)) {
+	display: none;
 }

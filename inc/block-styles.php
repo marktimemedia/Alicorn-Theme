@@ -1,6 +1,6 @@
 <?php
 /**
- * Block styles offered in the editor. Their CSS is in assets/sass/blocks/ and assets/sass/post/.
+ * Block styles that need their own CSS, in assets/sass/. The rest are in styles/.
  *
  * @package alicorn
  */
@@ -10,10 +10,6 @@
  */
 function alicorn_register_block_styles() {
 	$styles = array(
-		'core/button'      => array(
-			'button-secondary' => __( 'Secondary', 'alicorn' ),
-			'button-reverse'   => __( 'Reverse', 'alicorn' ),
-		),
 		'core/navigation'  => array(
 			'alicorn-megamenu' => __( 'Megamenu', 'alicorn' ),
 		),

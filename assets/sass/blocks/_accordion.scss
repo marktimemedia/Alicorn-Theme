@@ -1,0 +1,14 @@
+// Type, spacing and lines are in theme.json.
+.wp-block-accordion-heading__toggle {
+
+	&:hover {
+		color: var(--wp--custom--color--interactive-text-hover);
+	}
+}
+
+.wp-block-accordion-heading__toggle-icon {
+	color: var(--wp--custom--color--interactive-text);
+	flex-shrink: 0;
+	font-size: 1.5em;
+	font-weight: 400;
+}

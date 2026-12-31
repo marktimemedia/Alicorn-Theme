@@ -11,6 +11,8 @@
 		background-color: var(--wp--custom--color--banner-background);
 		border-radius: var(--wp--custom--tokens--border-radius--banner);
 		color: var(--wp--custom--color--banner-text);
+		font-family: var(--wp--custom--tokens--font-family--callout);
+		font-weight: var(--wp--custom--tokens--font-weight--callout);
 		padding: var(--wp--custom--tokens--block-spacing--banner) var(--wp--custom--tokens--inline-spacing--banner);
 	}
 }

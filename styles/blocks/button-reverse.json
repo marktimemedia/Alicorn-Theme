@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Reverse",
+	"slug": "button-reverse",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--color--interactive-reverse)",
+			"text": "var(--wp--custom--color--interactive-text)"
+		},
+		"border": {
+			"color": "var(--wp--custom--color--interactive-reverse)"
+		},
+		":hover": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse-hover)",
+				"text": "var(--wp--custom--color--interactive-text)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse-hover)"
+			}
+		},
+		":focus-visible": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse-hover)",
+				"text": "var(--wp--custom--color--interactive-text)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse-hover)"
+			}
+		},
+		":active": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse-active)",
+				"text": "var(--wp--custom--color--interactive-text-hover)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse-active)"
+			}
+		}
+	}
+}

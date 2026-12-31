@@ -1,0 +1,17 @@
+// Type and spacing are in theme.json. WordPress has no settings for the selected or hovered tab.
+.wp-block-tab-list {
+	box-shadow: inset 0 -1px var(--wp--custom--color--card-border);
+
+	[role="tab"] {
+		cursor: pointer;
+
+		&:hover,
+		&[aria-selected="true"] {
+			color: var(--wp--custom--color--interactive-text);
+		}
+
+		&:focus-visible {
+			outline-offset: -5px;
+		}
+	}
+}

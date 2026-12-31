@@ -6,14 +6,6 @@
 	row-gap: var(--wp--custom--gap--baseline) !important; // !important is needed to override the unique .wp-container-ID classes
 }
 
-.wp-block-post-author__name {
-	font-weight: var(--wp--custom--post-author--typography--font-weight); // See https://github.com/WordPress/gutenberg/issues/34640
-	&:last-child {
-		margin-block-end: 0;
-	}
-}
-
-
 .is-style-post-author-icon,
 .is-style-post-date-icon,
 .is-style-post-category-icon,
@@ -51,4 +43,21 @@
 		-webkit-mask-image: url(../svg/post-tag.svg);
 		mask-image: url(../svg/post-tag.svg);
 	}
+}
+
+.wp-block-post-template {
+
+	.post-meta {
+		font-size: var(--wp--preset--font-size--small);
+		padding-inline: 0;
+	}
+
+	// Smaller than a page's own title.
+	:where(.wp-block-post-title) {
+		font-size: var(--wp--preset--font-size--medium);
+	}
+}
+
+.wp-block-post-author .wp-block-post-author__name {
+	margin: 0;
 }

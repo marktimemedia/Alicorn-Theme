@@ -1,7 +1,3 @@
 {
-	"color--success": "Form messages (design system)",
-	"color--warn": "Notices (design system)",
-	"layout--narrow-size": "Narrow section style (design system)",
-	"tokens--font-family--callout": "Hero callout (patterns)",
-	"tokens--font-weight--callout": "Hero callout (patterns)"
+	"color--success": "Form messages (controls phase)"
 }

@@ -1,68 +1,32 @@
-/** Quotes **/
+// Colors, type and padding are in theme.json.
 .wp-block-quote {
-	// this is redundant in theme.json but the WP core values are overriding theme.json
-	border-color: var(--wp--custom--quote--border--color);
-	border-width: var(--wp--custom--quote--border--width);
-	padding-left: var(--wp--custom--quote--spacing--padding--left);
-	margin-block-end: var(--wp--custom--gap--vertical);
 
-	&.is-style-plain {
-		border: 0;
-		padding: 0;
+	&:is(.alignleft, .alignright) {
+		max-width: 420px; // Matches WordPress's pullquote.
 	}
 
-	cite {
-		font-size: var(--wp--custom--quote--citation--typography--font-size);
-		font-family: var(--wp--custom--quote--citation--typography--font-family);
-		font-style: var(--wp--custom--quote--citation--typography--font-style);
-		font-weight: var(--wp--custom--quote--citation--typography--font-weight);
-	}
-
-	&.alignleft,
-	&.alignright {
-		max-width: 420px; // match WP styles for Pullquote
-	}
-
-	// reverse the border when aligning left
+	// The line sits on the side facing the text.
 	&.alignleft {
-		border-left: 0;
-		border-right-width: var(--wp--custom--quote--border--width);
-		padding-left: 0;
-		padding-right: var(--wp--custom--quote--spacing--padding--left);
+		border-width: 0 2px 0 0;
+		padding-inline: 0 var(--wp--custom--quote--spacing--padding--left);
 	}
 }
 
 .wp-block-pullquote {
-	text-align: var(--wp--custom--pullquote--typography--text-align);
-	margin-block-end: var(--wp--custom--gap--vertical);
 
 	blockquote {
 		padding: 0;
-		margin: 0;
 
 		p {
 			font-size: 1em;
-			padding: 0;
-			margin: 0;
 			line-height: inherit;
+			margin: 0;
 		}
+	}
 
-		.wp-block-pullquote__citation, // For the editor
-		cite {
-			display: block;
-			font-family: var(
-				--wp--custom--pullquote--citation--typography--font-family
-			);
-			font-size: var(--wp--custom--pullquote--citation--typography--font-size);
-			font-style: var(
-				--wp--custom--pullquote--citation--typography--font-style
-			);
-			font-weight: var(
-				--wp--custom--pullquote--citation--typography--font-weight
-			);
-			margin-block-start: var(
-				--wp--custom--pullquote--citation--spacing--margin--top
-			);
-		}
+	cite,
+	.wp-block-pullquote__citation {
+		display: block;
+		margin-block-start: var(--wp--custom--pullquote--citation--spacing--margin--top);
 	}
 }

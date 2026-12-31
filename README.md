@@ -19,7 +19,8 @@ npm start
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the CSS and JavaScript |
-| `npm run check` | Everything GitHub checks: build, linting, theme names |
+| `npm run check` | Everything GitHub checks: build, linting, theme names, color contrast |
+| `npm run check:contrast` | Checks text contrast in light, dark and more contrast. Run it after changing colors |
 | `npm run fix` | Fixes what the linters can fix themselves |
 | `npm run zip` | Makes `alicorn.zip`, ready to upload to a site |
 

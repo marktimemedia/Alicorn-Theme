@@ -8,7 +8,34 @@
 			"color": true,
 			"radius": true,
 			"style": true,
-			"width": true
+			"width": true,
+			"radiusSizes": [
+				{
+					"name": "Small",
+					"slug": "small",
+					"size": "4px"
+				},
+				{
+					"name": "Medium",
+					"slug": "medium",
+					"size": "8px"
+				},
+				{
+					"name": "Large",
+					"slug": "large",
+					"size": "12px"
+				},
+				{
+					"name": "Extra large",
+					"slug": "x-large",
+					"size": "20px"
+				},
+				{
+					"name": "Pill",
+					"slug": "pill",
+					"size": "9999px"
+				}
+			]
 		},
 		"color": {
 			"custom": false,
@@ -397,7 +424,10 @@
 					"ratio": "16/9"
 				}
 			],
-			"minHeight": true
+			"minHeight": true,
+			"height": true,
+			"width": true,
+			"minWidth": true
 		},
 		"layout": {
 			"contentSize": "680px",
@@ -510,595 +540,6 @@
 			"writingMode": false,
 			"fontFamilies": [
 				{
-					"fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif",
-					"slug": "system-font",
-					"name": "System Font"
-				},
-				{
-					"fontFamily": "'Bodoni Moda', serif",
-					"slug": "bodoni-moda",
-					"name": "Bodoni Moda",
-					"fontFace": [
-						{
-							"fontFamily": "Bodoni Moda",
-							"fontWeight": "400 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/bodoni-moda/bodoni-moda-400-900.woff2"
-							]
-						},
-						{
-							"fontFamily": "Bodoni Moda",
-							"fontWeight": "400 900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/bodoni-moda/bodoni-moda-400-900-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Cabin, sans-serif",
-					"slug": "cabin",
-					"name": "Cabin",
-					"fontFace": [
-						{
-							"fontFamily": "Cabin",
-							"fontWeight": "400 700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/cabin/cabin-400-700.woff2"
-							]
-						},
-						{
-							"fontFamily": "Cabin",
-							"fontWeight": "400 700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/cabin/cabin-400-700-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Chivo, sans-serif",
-					"slug": "chivo",
-					"name": "Chivo",
-					"fontFace": [
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Chivo",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/chivo/chivo-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'DM Sans', sans-serif",
-					"slug": "dm-sans",
-					"name": "DM Sans",
-					"fontFace": [
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "500",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Medium.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "500",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Medium-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/dm-sans/dm-sans-Bold-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Domine, serif",
-					"slug": "domine",
-					"name": "Domine",
-					"fontFace": [
-						{
-							"fontFamily": "Domine",
-							"fontWeight": "400 700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/domine/domine-400-700.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'EB Garamond', serif",
-					"slug": "eb-garamond",
-					"name": "EB Garamond",
-					"fontFace": [
-						{
-							"fontFamily": "EB Garamond",
-							"fontWeight": "400 800",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/eb-garamond/eb-garamond-400-800.woff2"
-							]
-						},
-						{
-							"fontFamily": "EB Garamond",
-							"fontWeight": "400 800",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/eb-garamond/eb-garamond-400-800-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Fira Sans', sans-serif",
-					"slug": "fira-sans",
-					"name": "Fira Sans",
-					"fontFace": [
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Thin.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Thin-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-ExtraLight.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-ExtraLight-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Medium.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Medium-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-SemiBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-SemiBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "800",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-ExtraBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "800",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-ExtraBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Fira Sans",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/fira-sans/fira-sans-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Helvetica Neue','Helvetica', 'Arial', sans-serif",
-					"slug": "helvetica-neue",
-					"name": "Helvetica Neue"
-				},
-				{
-					"fontFamily": "Inter, sans-serif",
-					"slug": "inter",
-					"name": "Inter",
-					"fontFace": [
-						{
-							"fontFamily": "Inter",
-							"fontWeight": "100 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/inter/inter-100-900.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Josefin Sans', sans-serif",
-					"slug": "josefin-sans",
-					"name": "Josefin Sans",
-					"fontFace": [
-						{
-							"fontFamily": "Josefin Sans",
-							"fontWeight": "100 700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/josefin-sans/josefin-sans-100-700.woff2"
-							]
-						},
-						{
-							"fontFamily": "Josefin Sans",
-							"fontWeight": "100 700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/josefin-sans/josefin-sans-100-700-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Libre Baskerville', serif",
-					"slug": "libre-baskerville",
-					"name": "Libre Baskerville",
-					"fontFace": [
-						{
-							"fontFamily": "Libre Baskerville",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/libre-baskerville/libre-baskerville-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Libre Baskerville",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/libre-baskerville/libre-baskerville-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Libre Baskerville",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/libre-baskerville/libre-baskerville-Bold.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Lora, serif",
-					"slug": "lora",
-					"name": "Lora",
-					"fontFace": [
-						{
-							"fontFamily": "Lora",
-							"fontWeight": "400 700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/lora/lora-400-700.woff2"
-							]
-						},
-						{
-							"fontFamily": "Lora",
-							"fontWeight": "400 700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/lora/lora-400-700-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Merriweather, serif",
-					"slug": "merriweather",
-					"name": "Merriweather",
-					"fontFace": [
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Merriweather",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/merriweather/merriweather-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
 					"fontFamily": "Montserrat, sans-serif",
 					"slug": "montserrat",
 					"name": "Montserrat",
@@ -1146,52 +587,51 @@
 					]
 				},
 				{
-					"fontFamily": "Nunito, sans-serif",
-					"slug": "nunito",
-					"name": "Nunito",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif",
+					"slug": "system-font",
+					"name": "System Font"
+				},
+				{
+					"fontFamily": "Inter, sans-serif",
+					"slug": "inter",
+					"name": "Inter",
 					"fontFace": [
 						{
-							"fontFamily": "Nunito",
-							"fontWeight": "200 900",
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
 							"fontStyle": "normal",
 							"fontStretch": "normal",
 							"src": [
-								"file:./assets/fonts/nunito/Nunito-VariableFont_wght.woff2"
-							]
-						},
-						{
-							"fontFamily": "Nunito",
-							"fontWeight": "200 900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/nunito/Nunito-Italic-VariableFont_wght.woff2"
-							]
+								"file:./assets/fonts/inter/inter-100-900.woff2"
+							],
+							"fontDisplay": "swap"
 						}
 					]
 				},
 				{
-					"fontFamily": "'Open Sans', sans-serif",
-					"slug": "open-sans",
-					"name": "Open Sans",
+					"fontFamily": "Lora, serif",
+					"slug": "lora",
+					"name": "Lora",
 					"fontFace": [
 						{
-							"fontFamily": "Open Sans",
-							"fontWeight": "300 900",
+							"fontFamily": "Lora",
+							"fontWeight": "400 700",
 							"fontStyle": "normal",
 							"fontStretch": "normal",
 							"src": [
-								"file:./assets/fonts/open-sans/OpenSans-VariableFont_wdth,wght.woff2"
-							]
+								"file:./assets/fonts/lora/lora-400-700.woff2"
+							],
+							"fontDisplay": "swap"
 						},
 						{
-							"fontFamily": "Open Sans",
-							"fontWeight": "300 900",
+							"fontFamily": "Lora",
+							"fontWeight": "400 700",
 							"fontStyle": "italic",
 							"fontStretch": "normal",
 							"src": [
-								"file:./assets/fonts/open-sans/OpenSans-Italic-VariableFont_wdth,wght.woff2"
-							]
+								"file:./assets/fonts/lora/lora-400-700-italic.woff2"
+							],
+							"fontDisplay": "swap"
 						}
 					]
 				},
@@ -1207,7 +647,8 @@
 							"fontStretch": "normal",
 							"src": [
 								"file:./assets/fonts/playfair-display/playfair-display-400-900.woff2"
-							]
+							],
+							"fontDisplay": "swap"
 						},
 						{
 							"fontFamily": "Playfair Display",
@@ -1216,680 +657,8 @@
 							"fontStretch": "normal",
 							"src": [
 								"file:./assets/fonts/playfair-display/playfair-display-400-900-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Poppins, sans-serif",
-					"slug": "poppins",
-					"name": "Poppins",
-					"fontFace": [
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Thin.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Thin-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-ExtraLight.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-ExtraLight-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Medium.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Medium-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-SemiBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-SemiBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "800",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-ExtraBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "800",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-ExtraBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/poppins/poppins-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Raleway, sans-serif",
-					"slug": "raleway",
-					"name": "Raleway",
-					"fontFace": [
-						{
-							"fontFamily": "Raleway",
-							"fontWeight": "100 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/raleway/raleway-100-900.woff2"
-							]
-						},
-						{
-							"fontFamily": "Raleway",
-							"fontWeight": "100 900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/raleway/raleway-100-900-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Red Hat Display', sans-serif",
-					"slug": "red-hat-display",
-					"name": "Red Hat Display",
-					"fontFace": [
-						{
-							"fontFamily": "Red Hat Display",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/red-hat-display/red-hat-display-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Red Hat Display",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/red-hat-display/red-hat-display-Regular-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Roboto, sans-serif",
-					"slug": "roboto",
-					"name": "Roboto",
-					"fontFace": [
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Thin.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "100",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Thin-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Medium.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "500",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Medium-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Roboto",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/roboto/roboto-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Roboto Slab', sans-serif",
-					"slug": "roboto-slab",
-					"name": "Roboto Slab",
-					"fontFace": [
-						{
-							"fontFamily": "Roboto Slab",
-							"fontWeight": "100 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/roboto-slab/roboto-slab-100-900.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "Rubik, sans-serif",
-					"slug": "rubik",
-					"name": "Rubik",
-					"fontFace": [
-						{
-							"fontFamily": "Rubik",
-							"fontWeight": "300 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/rubik/rubik-300-900.woff2"
-							]
-						},
-						{
-							"fontFamily": "Rubik",
-							"fontWeight": "300 900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/rubik/rubik-300-900-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Source Sans Pro', sans-serif",
-					"slug": "source-sans-pro",
-					"name": "Source Sans Pro",
-					"fontFace": [
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-ExtraLight.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-ExtraLight-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-SemiBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-SemiBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Sans Pro",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-sans-pro/source-sans-pro-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Source Serif Pro', sans-serif",
-					"slug": "source-serif-pro",
-					"name": "Source Serif Pro",
-					"fontFace": [
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-ExtraLight.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "200",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-ExtraLight-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Light.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "300",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Light-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-SemiBold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "600",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-SemiBold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Bold-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "normal",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Black.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif Pro",
-							"fontStretch": "normal",
-							"fontWeight": "900",
-							"fontStyle": "italic",
-							"src": [
-								"file:./assets/fonts/source-serif-pro/source-serif-pro-Black-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Space Mono', sans-serif",
-					"slug": "space-mono",
-					"name": "Space Mono",
-					"fontFace": [
-						{
-							"fontFamily": "Space Mono",
-							"fontWeight": "400",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/space-mono/space-mono-Regular.woff2"
-							]
-						},
-						{
-							"fontFamily": "Space Mono",
-							"fontWeight": "400",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/space-mono/space-mono-Regular-italic.woff2"
-							]
-						},
-						{
-							"fontFamily": "Space Mono",
-							"fontWeight": "700",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/space-mono/space-mono-Bold.woff2"
-							]
-						},
-						{
-							"fontFamily": "Space Mono",
-							"fontWeight": "700",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/space-mono/space-mono-Bold-italic.woff2"
-							]
-						}
-					]
-				},
-				{
-					"fontFamily": "'Work Sans', sans-serif",
-					"slug": "work-sans",
-					"name": "Work Sans",
-					"fontFace": [
-						{
-							"fontFamily": "Work Sans",
-							"fontWeight": "100 900",
-							"fontStyle": "normal",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/work-sans/work-sans-100-900.woff2"
-							]
-						},
-						{
-							"fontFamily": "Work Sans",
-							"fontWeight": "100 900",
-							"fontStyle": "italic",
-							"fontStretch": "normal",
-							"src": [
-								"file:./assets/fonts/work-sans/work-sans-100-900-italic.woff2"
-							]
+							],
+							"fontDisplay": "swap"
 						}
 					]
 				}
@@ -1994,13 +763,17 @@
 						"max": "64px"
 					}
 				}
-			]
+			],
+			"textIndent": true
 		},
 		"custom": {
 			"color": {
 				"interactive": "var(--wp--preset--color--primary)",
 				"interactiveHover": "var(--wp--preset--color--primary-dark)",
 				"interactiveActive": "var(--wp--preset--color--primary-darker)",
+				"interactiveSecondary": "var(--wp--preset--color--secondary)",
+				"interactiveSecondaryHover": "var(--wp--preset--color--secondary-dark)",
+				"interactiveSecondaryActive": "var(--wp--preset--color--secondary-darker)",
 				"interactiveReverse": "var(--wp--preset--color--background)",
 				"interactiveReverseHover": "var(--wp--preset--color--primary-lightest)",
 				"interactiveReverseActive": "var(--wp--preset--color--primary-lighter)",
@@ -2013,17 +786,17 @@
 				"bannerBackground": "var(--wp--preset--color--translucent-bold)",
 				"buttonText": "var(--wp--preset--color--background)",
 				"bannerText": "var(--wp--preset--color--background)",
-				"warn": "light-dark(#8a4b00, #ffb870)",
-				"error": "light-dark(#b3141d, #ffb0aa)",
-				"success": "light-dark(#00664c, #7fd6b8)",
+				"warn": "light-dark(#794500, #ffb870)",
+				"error": "light-dark(#a31418, #ffb0aa)",
+				"success": "light-dark(#005e47, #7fd6b8)",
 				"focus": "currentcolor"
 			},
 			"tokens": {
 				"borderRadius": {
-					"banner": "20px",
-					"button": "8px",
-					"card": "12px",
-					"input": "8px"
+					"banner": "var(--wp--preset--border-radius--x-large)",
+					"button": "var(--wp--preset--border-radius--medium)",
+					"card": "var(--wp--preset--border-radius--large)",
+					"input": "var(--wp--preset--border-radius--medium)"
 				},
 				"borderWidth": {
 					"button": "2px",
@@ -2078,9 +851,6 @@
 					"display": "-0.02em"
 				}
 			},
-			"alignment": {
-				"alignedMaxWidth": "50%"
-			},
 			"button": {
 				"active": {
 					"color": {
@@ -2092,18 +862,11 @@
 					}
 				},
 				"focus": {
-					"color": {
-						"background": "var(--wp--custom--color--interactive-hover)",
-						"text": "var(--wp--custom--color--button-text)"
-					},
 					"outline": {
 						"color": "currentcolor",
 						"offset": "-0.45em",
 						"style": "dotted",
 						"width": "2px"
-					},
-					"border": {
-						"color": "var(--wp--custom--color--button-border)"
 					}
 				},
 				"hover": {
@@ -2156,10 +919,28 @@
 					},
 					"border": {
 						"width": "var(--wp--custom--tokens--border-width--button)",
-						"color": "var(--wp--custom--color--interactive)"
+						"color": "currentColor"
 					},
 					"color": {
-						"text": "var(--wp--custom--color--interactive)"
+						"text": "var(--wp--custom--color--interactive-text)"
+					},
+					"hover": {
+						"color": {
+							"background": "var(--wp--preset--color--background)",
+							"text": "var(--wp--preset--color--foreground)"
+						},
+						"border": {
+							"color": "var(--wp--preset--color--foreground)"
+						}
+					},
+					"active": {
+						"color": {
+							"background": "var(--wp--custom--button--active--color--background)",
+							"text": "var(--wp--custom--button--active--color--text)"
+						},
+						"border": {
+							"color": "var(--wp--custom--button--active--border--color)"
+						}
 					}
 				}
 			},
@@ -2195,12 +976,6 @@
 					"lineHeight": "var(--wp--custom--tokens--line-height--input)"
 				}
 			},
-			"figcaption": {
-				"fontSize": "var(--wp--preset--font-size--small)",
-				"fontStyle": "italic",
-				"fontWeight": "normal",
-				"margin": "var(--wp--preset--spacing--10) 0 0 0"
-			},
 			"body": {
 				"typography": {
 					"fontFamily": "var(--wp--custom--tokens--font-family--body)",
@@ -2228,9 +1003,6 @@
 					"fontWeight": "var(--wp--custom--tokens--font-weight--code)",
 					"lineHeight": "var(--wp--custom--tokens--line-height--code)"
 				}
-			},
-			"layout": {
-				"narrowSize": "600px"
 			},
 			"gap": {
 				"baseline": "var(--wp--preset--spacing--10)",
@@ -2339,11 +1111,6 @@
 					}
 				}
 			},
-			"post-author": {
-				"typography": {
-					"fontWeight": "normal"
-				}
-			},
 			"post-comment": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--normal)",
@@ -2408,7 +1175,6 @@
 				}
 			},
 			"separator": {
-				"opacity": 1,
 				"width": "150px"
 			},
 			"table": {
@@ -2432,7 +1198,8 @@
 						"style": "solid"
 					},
 					"color": {
-						"background": "var(--wp--preset--color--base-minus-2)"
+						"background": "var(--wp--preset--color--translucent)",
+						"text": "var(--wp--preset--color--foreground)"
 					},
 					"typography": {
 						"fontWeight": "700",
@@ -2442,23 +1209,11 @@
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"lineHeight": "var(--wp--custom--tokens--line-height--table)",
-					"textAlign": "left",
 					"verticalAlign": "middle"
-				},
-				"figcaption": {
-					"typography": {
-						"fontSize": "var(--wp--preset--font-size--x-small)"
-					}
 				},
 				"spacing": {
 					"cellPadding": "var(--wp--preset--spacing--05)",
 					"cellMinWidth": "var(--wp--preset--spacing--50)"
-				}
-			},
-			"video": {
-				"caption": {
-					"textAlign": "center",
-					"margin": "var(--wp--custom--gap--baseline) auto"
 				}
 			},
 			"dark": {
@@ -2692,27 +1447,14 @@
 					}
 				}
 			},
-			"cite": {
-				"typography": {
-					"fontSize": "var(--wp--custom--pullquote--citation--typography--font-size)",
-					"fontWeight": "var(--wp--custom--pullquote--citation--typography--font-weight)",
-					"fontStyle": "var(--wp--custom--pullquote--citation--typography--font-style)"
-				}
-			},
 			"button": {
 				":active": {
 					"color": {
 						"background": "var(--wp--custom--button--active--color--background)",
 						"text": "var(--wp--custom--button--active--color--text)"
-					}
-				},
-				":focus": {
-					"color": {
-						"background": "var(--wp--custom--button--focus--color--background)",
-						"text": "var(--wp--custom--button--focus--color--text)"
 					},
 					"border": {
-						"color": "var(--wp--custom--button--focus--border--color)"
+						"color": "var(--wp--custom--button--active--border--color)"
 					}
 				},
 				":hover": {
@@ -2727,7 +1469,8 @@
 				"border": {
 					"radius": "var(--wp--custom--button--border--radius)",
 					"color": "var(--wp--custom--button--border--color)",
-					"width": "var(--wp--custom--button--border--width)"
+					"width": "var(--wp--custom--button--border--width)",
+					"style": "var(--wp--custom--button--border--style)"
 				},
 				"color": {
 					"background": "var(--wp--custom--button--color--background)",
@@ -2745,7 +1488,9 @@
 					"fontSize": "var(--wp--custom--button--typography--font-size)",
 					"fontStyle": "var(--wp--custom--button--typography--font-style)",
 					"fontWeight": "var(--wp--custom--button--typography--font-weight)",
-					"lineHeight": "var(--wp--custom--button--typography--line-height)"
+					"lineHeight": "var(--wp--custom--button--typography--line-height)",
+					"fontFamily": "inherit",
+					"textDecoration": "none"
 				},
 				":focus-visible": {
 					"outline": {
@@ -2753,7 +1498,90 @@
 						"offset": "var(--wp--custom--button--focus--outline--offset)",
 						"style": "var(--wp--custom--button--focus--outline--style)",
 						"width": "var(--wp--custom--button--focus--outline--width)"
+					},
+					"color": {
+						"background": "var(--wp--custom--button--hover--color--background)",
+						"text": "var(--wp--custom--button--hover--color--text)"
+					},
+					"border": {
+						"color": "var(--wp--custom--button--hover--border--color)"
 					}
+				}
+			},
+			"textInput": {
+				"border": {
+					"color": "var(--wp--custom--form--border--color)",
+					"radius": "var(--wp--custom--form--border--radius)",
+					"style": "var(--wp--custom--form--border--style)",
+					"width": "var(--wp--custom--form--border--width)"
+				},
+				"color": {
+					"background": "var(--wp--custom--form--color--background)",
+					"text": "var(--wp--custom--form--color--text)"
+				},
+				"shadow": "var(--wp--custom--form--color--box-shadow)",
+				"spacing": {
+					"padding": "var(--wp--custom--form--padding)"
+				},
+				"typography": {
+					"fontFamily": "inherit",
+					"fontSize": "var(--wp--custom--form--typography--font-size)",
+					"fontWeight": "var(--wp--custom--tokens--font-weight--input)",
+					"lineHeight": "var(--wp--custom--form--typography--line-height)"
+				},
+				":user-invalid": {
+					"border": {
+						"color": "var(--wp--custom--color--error)"
+					}
+				}
+			},
+			"select": {
+				"border": {
+					"color": "var(--wp--custom--form--border--color)",
+					"radius": "var(--wp--custom--form--border--radius)",
+					"style": "var(--wp--custom--form--border--style)",
+					"width": "var(--wp--custom--form--border--width)"
+				},
+				"color": {
+					"background": "var(--wp--custom--form--color--background)",
+					"text": "var(--wp--custom--form--color--text)"
+				},
+				"shadow": "var(--wp--custom--form--color--box-shadow)",
+				"spacing": {
+					"padding": "var(--wp--custom--form--padding)"
+				},
+				"typography": {
+					"fontFamily": "inherit",
+					"fontSize": "var(--wp--custom--form--typography--font-size)",
+					"fontWeight": "var(--wp--custom--tokens--font-weight--input)",
+					"lineHeight": "var(--wp--custom--form--typography--line-height)"
+				}
+			},
+			"label": {
+				"spacing": {
+					"margin": {
+						"bottom": "var(--wp--custom--form--label--spacing--margin--bottom)",
+						"top": "var(--wp--custom--form--label--spacing--margin--top)"
+					}
+				},
+				"typography": {
+					"fontSize": "var(--wp--custom--form--label--typography--font-size)",
+					"fontWeight": "var(--wp--custom--form--label--typography--font-weight)",
+					"letterSpacing": "var(--wp--custom--form--label--typography--letter-spacing)",
+					"textTransform": "var(--wp--custom--form--label--typography--text-transform)"
+				}
+			},
+			"caption": {
+				"spacing": {
+					"margin": {
+						"top": "0.5em",
+						"bottom": "0"
+					}
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontStyle": "italic",
+					"fontWeight": "400"
 				}
 			}
 		},
@@ -2770,7 +1598,40 @@
 							}
 						},
 						"border": {
-							"width": "var(--wp--custom--button--outline--border--width)"
+							"width": "var(--wp--custom--button--outline--border--width)",
+							"color": "var(--wp--custom--button--outline--border--color)",
+							"style": "var(--wp--custom--button--border--style)"
+						},
+						"color": {
+							"background": "transparent",
+							"text": "var(--wp--custom--button--outline--color--text)"
+						},
+						":hover": {
+							"color": {
+								"background": "var(--wp--custom--button--outline--hover--color--background)",
+								"text": "var(--wp--custom--button--outline--hover--color--text)"
+							},
+							"border": {
+								"color": "var(--wp--custom--button--outline--hover--border--color)"
+							}
+						},
+						":focus-visible": {
+							"color": {
+								"background": "var(--wp--custom--button--outline--hover--color--background)",
+								"text": "var(--wp--custom--button--outline--hover--color--text)"
+							},
+							"border": {
+								"color": "var(--wp--custom--button--outline--hover--border--color)"
+							}
+						},
+						":active": {
+							"color": {
+								"background": "var(--wp--custom--button--outline--active--color--background)",
+								"text": "var(--wp--custom--button--outline--active--color--text)"
+							},
+							"border": {
+								"color": "var(--wp--custom--button--outline--active--border--color)"
+							}
 						}
 					}
 				}
@@ -2811,7 +1672,7 @@
 			"core/list": {
 				"spacing": {
 					"padding": {
-						"left": "var(--wp--custom--gap--horizontal)"
+						"left": "1.6em"
 					}
 				}
 			},
@@ -2835,6 +1696,29 @@
 				},
 				"typography": {
 					"lineHeight": "var(--wp--custom--heading--typography--line-height)"
+				},
+				"elements": {
+					"link": {
+						"color": {
+							"text": "var(--wp--custom--color--interactive-text)"
+						},
+						"typography": {
+							"textDecoration": "none"
+						},
+						":hover": {
+							"color": {
+								"text": "var(--wp--custom--color--interactive-text-hover)"
+							},
+							"typography": {
+								"textDecoration": "underline"
+							}
+						},
+						":focus": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						}
+					}
 				}
 			},
 			"core/post-date": {
@@ -2853,7 +1737,8 @@
 				},
 				"typography": {
 					"fontStyle": "var(--wp--custom--pullquote--typography--font-style)",
-					"fontSize": "var(--wp--custom--pullquote--typography--font-size)"
+					"fontSize": "var(--wp--custom--pullquote--typography--font-size)",
+					"textAlign": "var(--wp--custom--pullquote--typography--text-align)"
 				},
 				"spacing": {
 					"padding": {
@@ -2861,6 +1746,19 @@
 						"right": "var(--wp--custom--pullquote--spacing--padding--right)",
 						"top": "var(--wp--custom--pullquote--spacing--padding--top)",
 						"bottom": "var(--wp--custom--pullquote--spacing--padding--bottom)"
+					},
+					"margin": {
+						"bottom": "var(--wp--custom--gap--vertical)"
+					}
+				},
+				"elements": {
+					"cite": {
+						"typography": {
+							"fontFamily": "var(--wp--custom--pullquote--citation--typography--font-family)",
+							"fontSize": "var(--wp--custom--pullquote--citation--typography--font-size)",
+							"fontStyle": "var(--wp--custom--pullquote--citation--typography--font-style)",
+							"fontWeight": "var(--wp--custom--pullquote--citation--typography--font-weight)"
+						}
 					}
 				}
 			},
@@ -2895,12 +1793,40 @@
 					"fontSize": "var(--wp--custom--quote--typography--font-size)",
 					"fontStyle": "var(--wp--custom--quote--typography--font-style)",
 					"lineHeight": "var(--wp--custom--tokens--line-height--intro)"
+				},
+				"elements": {
+					"cite": {
+						"typography": {
+							"fontFamily": "var(--wp--custom--quote--citation--typography--font-family)",
+							"fontSize": "var(--wp--custom--quote--citation--typography--font-size)",
+							"fontStyle": "var(--wp--custom--quote--citation--typography--font-style)",
+							"fontWeight": "var(--wp--custom--quote--citation--typography--font-weight)"
+						}
+					}
+				},
+				"variations": {
+					"plain": {
+						"border": {
+							"width": "0"
+						},
+						"spacing": {
+							"padding": {
+								"left": "0"
+							}
+						}
+					}
 				}
 			},
 			"core/site-tagline": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"lineHeight": "var(--wp--custom--tokens--line-height--subheading)"
+				},
+				"spacing": {
+					"margin": {
+						"top": "0",
+						"bottom": "0"
+					}
 				}
 			},
 			"core/site-title": {
@@ -2908,6 +1834,91 @@
 					"fontSize": "var(--wp--preset--font-size--medium)",
 					"fontWeight": "700",
 					"textDecoration": "none"
+				}
+			},
+			"core/post-comments-form": {
+				"elements": {
+					"textInput": {
+						"color": {
+							"background": "var(--wp--preset--color--background)"
+						}
+					}
+				}
+			},
+			"core/list-item": {
+				"spacing": {
+					"margin": {
+						"top": "0.5rem"
+					}
+				}
+			},
+			"core/preformatted": {
+				"typography": {
+					"fontFamily": "var(--wp--custom--code--typography--font-family)",
+					"fontWeight": "var(--wp--custom--code--typography--font-weight)",
+					"lineHeight": "var(--wp--custom--code--typography--line-height)"
+				}
+			},
+			"core/table": {
+				"border": {
+					"color": "var(--wp--custom--table--border--color)",
+					"style": "var(--wp--custom--table--border--style)",
+					"width": "var(--wp--custom--table--border--width)"
+				},
+				"color": {
+					"background": "var(--wp--custom--table--color--background)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--custom--table--typography--font-size)",
+					"fontWeight": "var(--wp--custom--tokens--font-weight--table)",
+					"lineHeight": "var(--wp--custom--table--typography--line-height)"
+				}
+			},
+			"core/accordion": {
+				"spacing": {
+					"blockGap": "0"
+				}
+			},
+			"core/accordion-item": {
+				"border": {
+					"bottom": {
+						"color": "var(--wp--custom--color--card-border)",
+						"style": "solid",
+						"width": "1px"
+					}
+				}
+			},
+			"core/accordion-heading": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--emphasis)",
+					"fontWeight": "var(--wp--custom--subheading--typography--font-weight)",
+					"lineHeight": "var(--wp--custom--tokens--line-height--subheading)"
+				}
+			},
+			"core/accordion-panel": {
+				"spacing": {
+					"padding": {
+						"bottom": "var(--wp--preset--spacing--30)"
+					}
+				}
+			},
+			"core/tabs": {
+				"spacing": {
+					"blockGap": "var(--wp--preset--spacing--30)"
+				}
+			},
+			"core/tab-list": {
+				"spacing": {
+					"blockGap": "0"
+				},
+				"typography": {
+					"fontWeight": "var(--wp--custom--subheading--typography--font-weight)"
+				}
+			},
+			"core/comment-content": {
+				"typography": {
+					"fontSize": "var(--wp--custom--post-comment--typography--font-size)",
+					"lineHeight": "var(--wp--custom--post-comment--typography--line-height)"
 				}
 			}
 		}

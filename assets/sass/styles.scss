@@ -9,11 +9,11 @@
 // Blocks
 // - These styles replace key Block styles for fonts, colors, and
 //   spacing with CSS-variables overrides
+@use "blocks/accordion";
 @use "blocks/button";
 @use "blocks/cover";
 @use "blocks/details";
 @use "blocks/display-settings";
-@use "blocks/file";
 @use "blocks/group";
 @use "blocks/list";
 @use "blocks/media";
@@ -24,15 +24,13 @@
 @use "blocks/quote";
 @use "blocks/search";
 @use "blocks/separator";
-@use "blocks/site-tagline";
 @use "blocks/table";
+@use "blocks/tabs";
 
 // Post Elements & Templates
 @use "post/comments";
 @use "post/content";
 @use "post/meta";
-@use "post/archive";
-@use "templates/templates";
 
 // Patterns
 @use "patterns/form";
