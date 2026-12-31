@@ -1,3 +1,5 @@
+@use "../base/breakpoints" as *;
+
 // Eyebrows take the text color on colored sections.
 :is(.is-style-section-bold, .wp-block-cover) .is-style-eyebrow {
 	color: inherit;
@@ -196,4 +198,31 @@
 // A post without an image doesn't leave a gap where the image would be.
 .alicorn-lead .wp-block-column:not(:has(*)) {
 	display: none;
+}
+
+// Narrow content that starts at the left edge of wide content, not centered.
+:is(.alicorn-start.is-layout-constrained, .alicorn-start > .is-layout-constrained) > :not(.alignleft, .alignright, .aligncenter, .alignwide, .alignfull, .has-text-align-center) {
+	margin-inline: max(0px, (100% - var(--wp--style--global--wide-size)) / 2) auto !important; // Core centers with !important.
+}
+
+// Text on the left, details on the right. In a single column the details come first.
+.alicorn-article {
+
+	@include break-navigation {
+		column-gap: var(--wp--preset--spacing--50);
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+		> .alicorn-article__details {
+			grid-column: 2;
+			grid-row: 1;
+		}
+
+		> .alicorn-article__text {
+			grid-column: 1;
+			grid-row: 1;
+			margin-block-start: 0;
+			max-width: var(--wp--style--global--content-size);
+		}
+	}
 }
