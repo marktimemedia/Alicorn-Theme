@@ -32,7 +32,7 @@
 	z-index: 999;
 
 	.admin-bar & {
-		top: var(--wpadmin-bar--height);
+		top: var(--wp-admin--admin-bar--height);
 
 		// On small screens the admin bar scrolls away with the page.
 		@include break-small-only {
@@ -48,7 +48,7 @@
 		translate: 0 -100%;
 
 		.admin-bar & {
-			translate: 0 calc(-100% - var(--wpadmin-bar--height));
+			translate: 0 calc(-100% - var(--wp-admin--admin-bar--height));
 		}
 	}
 

@@ -5,8 +5,8 @@
     overflow-wrap: break-word;
 }
 
+// WordPress adds the admin bar's height to the html margin, so leave that alone.
 html, body, :root {
-    margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
     min-height: auto !important;

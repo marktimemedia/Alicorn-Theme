@@ -298,6 +298,18 @@
 	}
 }
 
+// WordPress moves its own mobile menu below the admin bar, but not custom ones.
+.admin-bar .disable-default-overlay.is-menu-open {
+
+	.wp-block-navigation__responsive-dialog {
+		margin-top: var(--wp-admin--admin-bar--height);
+	}
+
+	.alicorn-overlay {
+		min-height: calc(100dvh - var(--wp-admin--admin-bar--height));
+	}
+}
+
 .alicorn-overlay {
 	display: flex;
 	flex-direction: column;

@@ -1,11 +1,4 @@
-@use "breakpoints" as *;
-
 :root {
-	--wpadmin-bar--height: 46px;
-	@include break-small() {
-		--wpadmin-bar--height: 32px;
-	}
-
 	// Override core block settings
 	:where(.is-layout-flow) > *, :where(.is-layout-constrained) > * {
 
@@ -22,8 +15,7 @@
 body.admin-bar {
 
 	.wp-site-blocks {
-		min-height: calc( 100vh - var(--wpadmin-bar--height) );
-		margin-top: var(--wpadmin-bar--height);
+		min-height: calc(100vh - var(--wp-admin--admin-bar--height));
 	}
 }
 
