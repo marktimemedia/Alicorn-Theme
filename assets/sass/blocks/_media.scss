@@ -1,15 +1,18 @@
 // Gallery
 .wp-block-gallery {
+
 	.blocks-gallery-image,
 	.blocks-gallery-item {
+
 		figcaption {
-			font-size: var(--wp--custom--gallery--caption--font-size); // See https://github.com/WordPress/gutenberg/issues/34643.
+			font-size: var(--wp--custom--figcaption--font-size); // See https://github.com/WordPress/gutenberg/issues/34643.
 		}
 	}
 }
 
 // Image
 .wp-block-image {
+
 	/*
 	From what I can tell the below are styles regularly used by themes
 	to fix the image block.  I believe these should go into the block's
@@ -23,6 +26,7 @@
 
 // Video
 .wp-block-video {
+
 	figcaption { // https://github.com/WordPress/gutenberg/issues/34642
 		margin: var(--wp--custom--video--caption--margin);
 		text-align: var(--wp--custom--video--caption--text-align);

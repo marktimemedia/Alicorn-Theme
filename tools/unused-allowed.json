@@ -1,0 +1,10 @@
+{
+	"color--error": "Form messages (design system)",
+	"color--success": "Form messages (design system)",
+	"color--warn": "Notices (design system)",
+	"layout--narrow-size": "Narrow section style (design system)",
+	"navigation--hover--color--background": "Menu rebuild",
+	"navigation--hover--color--text": "Menu rebuild",
+	"tokens--font-family--callout": "Hero callout (patterns)",
+	"tokens--font-weight--callout": "Hero callout (patterns)"
+}

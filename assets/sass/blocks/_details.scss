@@ -16,8 +16,8 @@
 	p {
 	  background-color: var(--wp--preset--color--background);
 	  color: var(--wp--preset--color--foreground);
-	  margin: 0px !important;
-	  padding: 1.5rem 1.25rem 0em 1.25em;
+	  margin: 0 !important;
+	  padding: 1.5rem 1.25rem 0 1.25em;
   
 	  &.has-background {
 		background-color: transparent;
@@ -39,9 +39,9 @@
 	  width: 1.5em;
 	  right: 1.25em;
 	  background: 0 0;
-	  background-color: currentColor;
-	  -webkit-mask-image: url('../svg/add.svg'), linear-gradient(transparent, transparent);
-	  mask-image: url('../svg/add.svg'), linear-gradient(transparent, transparent);
+	  background-color: currentcolor;
+	  -webkit-mask-image: url(../svg/add.svg), linear-gradient(transparent, transparent);
+	  mask-image: url(../svg/add.svg), linear-gradient(transparent, transparent);
 	  -webkit-mask-position: center center;
 	  mask-position: center center;
 	  -webkit-mask-repeat: no-repeat;
@@ -51,13 +51,14 @@
 	}
   
 	&[open] summary::after {
-	  -webkit-mask-image: url('../svg/remove.svg'), linear-gradient(transparent, transparent);
-	  mask-image: url('../svg/remove.svg'), linear-gradient(transparent, transparent);
+	  -webkit-mask-image: url(../svg/remove.svg), linear-gradient(transparent, transparent);
+	  mask-image: url(../svg/remove.svg), linear-gradient(transparent, transparent);
 	}
   
 	summary:hover {
 	  filter:brightness(0.8);
 	}
+
 	summary:focus {
 	  outline: .25rem solid var(--wp--custom--color--focus);
 	  outline-offset: 0;

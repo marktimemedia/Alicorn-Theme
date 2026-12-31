@@ -1,20 +1,8 @@
 *,
-*:before,
-*:after {
+*::before,
+*::after {
     box-sizing: border-box;
-    word-wrap: break-word;
-}
-
-@-ms-viewport {
-    width: device-width;
-}
-
-@-o-viewport {
-    width: device-width;
-}
-
-@viewport {
-    width: device-width;
+    overflow-wrap: break-word;
 }
 
 html, body, :root {
@@ -25,16 +13,14 @@ html, body, :root {
 }
 
 html {
-	-webkit-overflow-scrolling: touch;
 	-webkit-text-size-adjust: 100%;
-	-ms-text-size-adjust: 100%;
 }
 
 
 body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	text-rendering: optimizeLegibility;
+	text-rendering: optimizelegibility;
 }
 
 em, strong {
@@ -54,6 +40,4 @@ article, aside, details, figcaption, figure, footer, header, hgroup, nav, sectio
 
 audio[controls], canvas, video {
     display: inline-block;
-    *display: inline;
-    *zoom: 1;
 }

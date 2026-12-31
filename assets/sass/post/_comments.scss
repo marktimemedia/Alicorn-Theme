@@ -1,4 +1,7 @@
+@use "../base/mixins" as *;
+
 .wp-block-post-comments-form {
+
 	label, .comment-meta {
 		font-size: var(--wp--custom--form--label--typography--font-size);
 	}
@@ -10,6 +13,7 @@
 		a {
 			display: inline-block;
 			text-decoration: underline;
+
 			&:hover {
 				text-decoration: none;
 			}
@@ -28,7 +32,7 @@
 			"cookies-consent cookies-consent"
 			"form-submit form-submit";
 
-		input:not([type=submit]):not([type=checkbox]),
+		input:not([type="submit"]):not([type="checkbox"]),
 		textarea {
 			font-size: var(--wp--preset--font-size--normal);
 			background: var(--wp--preset--color--background);
@@ -40,7 +44,7 @@
 			vertical-align: top;
 		}
 
-		label:not([for=wp-comment-cookies-consent]) {
+		label:not([for="wp-comment-cookies-consent"]) {
 			font-size: var(--wp--custom--form--label--typography--font-size);
 			font-weight: var(--wp--custom--form--label--typography--font-weight);
 			letter-spacing: var(--wp--custom--form--label--typography--letter-spacing);
@@ -82,6 +86,7 @@
 		}
 
 		.comment-form-cookies-consent {
+
 			input[type="checkbox"] {
 				margin: 0 !important;
 			}
@@ -90,6 +95,7 @@
 
 	.comment-reply-title {
 		margin-bottom: var(--wp--custom--gap--baseline);
+
 		small {
 			float: right;
 			font-size: 14px;
@@ -98,7 +104,9 @@
 
 	.commentlist {
 		margin-bottom: calc(2 * var(--wp--style--block-gap));
+
 		.comment {
+
 			p {
 				font-size: var(--wp--custom--post-comment--typography--font-size);
 				line-height: var(--wp--custom--post-comment--typography--line-height);

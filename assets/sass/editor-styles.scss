@@ -2,16 +2,6 @@
 	margin-block-start: var(--wp--custom--gap--vertical) !important;
 }
 
- // these are not loading by default for some reason
- // this is a duplicate of what exists in theme.json styles typography
- // if theme.json gets updated, update this as well
- .wp-block-post-content.block-editor-block-list__layout {
-	font-size:var(--wp--preset--font-size--normal);
-	font-family: var(--wp--custom--body--typography--font-family);
-	font-weight: var(--wp--custom--body--typography--font-weight);
-	line-height: var(--wp--custom--body--typography--line-height);
-  }
-  
 // h1 font sizes are too overzealous
 .editor-post-title.wp-block-post-title {
 	font-size: var(--wp--preset--font-size--large) !important;
@@ -20,6 +10,7 @@
 
 // details overrides in editor
 .wp-block-details {
+
 	.block-editor-rich-text__editable {
 	  display: inline-block;
 	  width: 100%;
@@ -70,6 +61,7 @@ table {
 // duplicates code found in wordpress-custom-styles 
 // editing header and footer template parts in the template part editor does not add "header" and "footer" tags
 .site-footer-container, .site-header-container {
+
 	.is-layout-flow > *, .is-layout-constrained > * {
 		margin-block: 0;
 	}

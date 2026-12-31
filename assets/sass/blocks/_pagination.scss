@@ -1,3 +1,5 @@
+@use "../base/breakpoints" as *;
+
 div.wp-block-query-pagination { // This CSS needs to be stronger than Gutenberg's until https://github.com/WordPress/gutenberg/issues/34997 is merged.
 	display: grid;
 	grid-template-areas: "prev numbers next";
@@ -27,9 +29,11 @@ div.wp-block-query-pagination { // This CSS needs to be stronger than Gutenberg'
 		justify-self: center;
 		margin-right: 10px;
 		margin-left: 10px;
+
 		.page-numbers {
 			padding: 5px;
 		}
+
 		.current {
 			text-decoration: underline;
 		}

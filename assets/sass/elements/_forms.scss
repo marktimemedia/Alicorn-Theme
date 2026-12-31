@@ -1,3 +1,5 @@
+@use "../base/mixins" as *;
+
 /** Inputs & Forms **/
 input.wp-block-search__input,
 input[type="text"],
@@ -22,40 +24,30 @@ textarea {
 	box-shadow: var(--wp--custom--form--color--box-shadow);
 	color: var(--wp--custom--form--color--text);
 	font-family: inherit;
+	font-weight: var(--wp--custom--tokens--font-weight--input);
 	padding: var(--wp--custom--form--padding);
 
 	&:focus {
-		border-color: var(--wp--custom--form--color--border);
+		border-color: var(--wp--custom--form--border--color);
 		color: var(--wp--custom--form--color--text);
 		outline: .25rem solid var(--wp--custom--color--focus);
 		outline-offset: 0;
 	}
 }
 
-input[type="checkbox"] {
-	-webkit-appearance: none;
-    -moz-appearance: none;
-    -o-appearance: none;
-    appearance: none;
-	border: var(--wp--custom--form--border--width) var(--wp--custom--form--border--style) var(--wp--custom--form--border--color);
-	border-radius: var(--wp--custom--form--border--radius);
-	content: var(--wp--custom--form--checkbox--unchecked--content);
-	height: var(--wp--custom--form--checkbox--sizing--height);
-	width: var(--wp--custom--form--checkbox--sizing--width);
-	background: var(--wp--custom--form--color--background);
-	&:checked {
-		content: var(--wp--custom--form--checkbox--checked--content);
-		font-size: var(--wp--custom--form--checkbox--checked--font-size);
-		left: var(--wp--custom--form--checkbox--checked--position--left);
-		top: var(--wp--custom--form--checkbox--checked--position--top);
-	}
+input[type="checkbox"],
+input[type="radio"] {
+	accent-color: var(--wp--custom--color--interactive);
+	height: 1.25em;
+	vertical-align: middle;
+	width: 1.25em;
 }
-
 
 input[type="checkbox"],
 input[type="submit"],
 button {
 	transition: all 0.3s;
+
 	&:focus {
 		outline: .25rem solid var(--wp--custom--color--focus);
 		outline-offset: 0;
@@ -91,10 +83,10 @@ label {
 }
 
 // Vertically align checkbox + label relationship
-input[type=checkbox] + label {
+input[type="checkbox"] + label {
 	display: inline;
 	margin-left: 0.5em;
-	line-height: 1em;
+	line-height: 1;
 }
 
 /**

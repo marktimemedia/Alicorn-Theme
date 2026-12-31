@@ -1,8 +1,11 @@
+@use "breakpoints" as *;
+
 .wp-site-blocks .site-header {
 
 	// Needed until Gutenberg offers responsive design options
 	// Put all mobile-only header options here
 	@include break-small-only(){
+
 		.site-brand {
 			display: contents;
 		}
@@ -11,6 +14,7 @@
 }
 
 .wp-block-site-logo {
+
 	img {
 		max-height: 200px;
 		width: auto;
@@ -20,47 +24,39 @@
 
 .header-sticky {
 	overflow: visible;
-	padding-top: 0;
-	padding-bottom: 0;
-	position: sticky; // for header scroll
+	padding-block: 0;
+	position: sticky;
 	top: 0;
- 	width: 100%;
- 	z-index:999;
+	transition: translate 0.3s;
+	width: 100%;
+	z-index: 999;
 
 	.admin-bar & {
-		top:var(--wpadmin-bar--height);
-	}
+		top: var(--wpadmin-bar--height);
 
+		// On small screens the admin bar scrolls away with the page.
+		@include break-small-only {
+			top: 0;
+		}
+	}
 
 	&.block-editor-block-list__block {
 		position: relative;
 	}
 
-	.site-header {
-		transition: all 0.3s;
-	}
+	&.is-tucked:not(:focus-within) {
+		translate: 0 -100%;
 
-	&.header-sticky-scroll {
-		.site-header__main {
-			padding-block: var(--wp--preset--spacing--05) !important;
-		}
-
-		.site-header__quicklinks {
-			padding-block: 0 !important;
-		}
-
-		.wp-block-site-logo {
-			img {
-				max-height: 60px;
-				width: auto;
-			}
-		}
-
-		@include break-small-only(){
-			.site-header__quicklinks {
-				height:0;
-				overflow: hidden;
-			}
+		.admin-bar & {
+			translate: 0 calc(-100% - var(--wpadmin-bar--height));
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+html {
+	scroll-padding-top: var(--alicorn-header-height, 0);
 }

@@ -1,14 +1,17 @@
-@import '../base/mixins';
+@use "../base/mixins" as *;
 
 // Buttons
  .wp-block-button {
+
 	.wp-block-button__link {
 		@include button-hover-styles;
 		@include button-padding-border-styles;
 		text-decoration: none;
     	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
 	}
+
 	&.is-style-outline {
+
 		.wp-block-button__link {
 			--wp--custom--button--color--text: var(--wp--custom--button--outline--color--text);
 			--wp--custom--button--color--background: transparent;
@@ -21,8 +24,9 @@
 		}
 		
 		&.has-text-color {
-			border-color: currentColor;
+			border-color: currentcolor;
 		}
+
 		&:not(.has-text-color) {
 			color: var(--wp--custom--button--outline--color--text);
 
@@ -30,6 +34,7 @@
 				color: var(--wp--custom--color--interactive-hover);
 				--wp--custom--button--border--color: var(--wp--custom--color--interactive-hover);
 			}
+
 			&:active {
 				color: var(--wp--custom--button--active--color--background);
 				--wp--custom--button--color--background: transparent;
@@ -41,6 +46,7 @@
 
 .wp-block-buttons {
 	gap: var(--wp--preset--spacing--10);
+
 	.wp-block-button:last-child {
 		margin-bottom: 0;
 	}
@@ -69,12 +75,12 @@
 .is-style-button-reverse, button.reverse, .button.reverse {
 	//change the color variables
 	--wp--custom--button--color--text: var(--wp--preset--color--primary-dark);
-	--wp--custom--button--color--background: var(--wp--preset--color--white);
-	--wp--custom--button--border--color: var(--wp--preset--color--white);
+	--wp--custom--button--color--background: var(--wp--custom--color--interactive-reverse);
+	--wp--custom--button--border--color: var(--wp--custom--color--interactive-reverse);
 	--wp--custom--button--hover--color--text: var(--wp--preset--color--primary-dark);
-	--wp--custom--button--hover--color--background: var(--wp--preset--color--primary-subtle);
+	--wp--custom--button--hover--color--background: var(--wp--custom--color--interactive-reverse-hover);
 	--wp--custom--button--hover--border--color: var(--wp--preset--color--primary-subtle);
 	--wp--custom--button--active--color--text: var(--wp--preset--color--primary-shade);
-	--wp--custom--button--active--color--background: var(--wp--preset--color--primary-subtle);
+	--wp--custom--button--active--color--background: var(--wp--custom--color--interactive-reverse-active);
 	--wp--custom--button--active--border--color: var(--wp--preset--color--primary-subtle);
 }

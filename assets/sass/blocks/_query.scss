@@ -1,9 +1,13 @@
+@use "../base/breakpoints" as *;
+
 .alicorn-query {
+
     .wp-block-post-template:where(:not(.is-layout-grid)) {
        
        .wp-block-post-featured-image {
           margin: 0;
        }
+
        .alicorn-query__group {
           display: flex;
           flex-direction: column;
@@ -15,9 +19,11 @@
        }
        // $break-small
        @media only screen and (min-width: 600px ) {
+
           .wp-block-post-featured-image {
              max-width: 50%;
           }
+
           .alicorn-query__group {
              flex-direction: row;
           }
@@ -42,6 +48,7 @@
  }
 
  .wp-block-group.alicorn-list {
+
    .wp-block-post-featured-image {
       border-radius: var(--wp--custom--tokens--border-radius--card);
    }

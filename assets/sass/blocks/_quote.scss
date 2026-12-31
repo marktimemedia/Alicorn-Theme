@@ -13,10 +13,9 @@
 
 	cite {
 		font-size: var(--wp--custom--quote--citation--typography--font-size);
-		font-style: var(--wp--custom--pullquote--citation--typography--font-style);
-		font-weight: var(
-			--wp--custom--pullquote--citation--typography--font-weight
-		);
+		font-family: var(--wp--custom--quote--citation--typography--font-family);
+		font-style: var(--wp--custom--quote--citation--typography--font-style);
+		font-weight: var(--wp--custom--quote--citation--typography--font-weight);
 	}
 
 	&.alignleft,
@@ -33,13 +32,14 @@
 	}
 }
 
-.wp-block-pullquote.is-style-solid-color,
 .wp-block-pullquote {
 	text-align: var(--wp--custom--pullquote--typography--text-align);
 	margin-block-end: var(--wp--custom--gap--vertical);
+
 	blockquote {
 		padding: 0;
 		margin: 0;
+
 		p {
 			font-size: 1em;
 			padding: 0;
@@ -64,10 +64,5 @@
 				--wp--custom--pullquote--citation--spacing--margin--top
 			);
 		}
-	}
-
-	&.is-style-solid-color {
-		background-color: var(--wp--custom--color--background);
-		color: var(--wp--custom--color--foreground);
 	}
 }

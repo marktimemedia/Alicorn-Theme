@@ -1,3 +1,5 @@
+@use "../base/breakpoints" as *;
+
 /** Navigation **/
 // See https://github.com/WordPress/gutenberg/issues/39052
 .wp-block-navigation {
@@ -5,7 +7,9 @@
 
 	.wp-block-navigation__container, .wp-block-page-list {
 		gap: 0;
+
 		&:where(:not(.has-text-color)) {
+
 			.wp-block-navigation-item {
 				color: var(--wp--preset--color--foreground);
 			}
@@ -23,7 +27,7 @@
 			z-index: 1;
 
 			.wp-block-navigation-item__label {
-				color: currentColor;
+				color: currentcolor;
 				display: inline-block;
 				padding: var(--wp--custom--navigation--link--padding-block) var(--wp--custom--navigation--link--padding-inline);
 				text-decoration: inherit;
@@ -32,7 +36,7 @@
 
 		&:hover, &:focus {
 			
-			& > .wp-block-navigation-item__content {
+			> .wp-block-navigation-item__content {
 				text-decoration: underline;
 			}
 		}
@@ -40,7 +44,8 @@
 		// all current menu items and current menu ancestors
 		// placement of ancestor class is inconsistent based on type of menu
 		&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-			& > .wp-block-navigation-item__content {
+
+			> .wp-block-navigation-item__content {
 				font-weight: 600;
 				text-decoration: var(--wp--custom--navigation--current--text-decoration);
 			}
@@ -51,7 +56,7 @@
 			margin-right: 0 !important;
 	
 			svg {
-				stroke: currentColor;
+				stroke: currentcolor;
 			}
 		}
 
@@ -59,7 +64,9 @@
 
 	// Main Menu
 	.site-header__main & {
+
 		.wp-block-navigation-item {
+
 			.wp-block-navigation-item__content {
 				font-weight: var(--wp--custom--tokens--font-weight--navigation);
 				text-decoration: var(--wp--custom--navigation--item--text-decoration);
@@ -71,7 +78,7 @@
 
 			&:hover, &:focus {
 				
-				& > .wp-block-navigation-item__content {
+				> .wp-block-navigation-item__content {
 					text-decoration: var(--wp--custom--navigation--hover--text-decoration);
 
 					.wp-block-navigation-item__label {
@@ -83,11 +90,13 @@
 			// all current menu items and current menu ancestors
 			// placement of ancestor class is inconsistent based on type of menu
 			&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-				& > .wp-block-navigation-item__content {
+
+				> .wp-block-navigation-item__content {
 					background-color: var(--wp--custom--navigation--current--color--background);
 
 					.wp-block-navigation-item__label {
-						border-color: var(--wp--custom--navigation--current--border--color);
+						border-bottom: var(--wp--custom--navigation--current--border--width) var(--wp--custom--navigation--current--border--style) var(--wp--custom--navigation--current--border--color);
+						color: var(--wp--custom--navigation--current--color--text);
 						font-weight: 700;
 					}
 				}
@@ -97,9 +106,10 @@
 
 	// has a submenu, is not vertical
 	&:where(:not(.is-vertical)) {
+
 		.wp-block-navigation-item.has-child {
 			transition: all 0.3s;
-			color: currentColor;
+			color: currentcolor;
 
 			// any nested menu items within the submenu
 			.wp-block-navigation-item {
@@ -124,24 +134,27 @@
 				transform: rotateZ(0deg);
 			}
 			// the first is for on-hover where the svg is contained, the second is for on-click where the svg is adjacent
-			.wp-block-navigation-submenu__toggle[aria-expanded=true] .wp-block-navigation__submenu-icon svg, 
-			.wp-block-navigation-submenu__toggle[aria-expanded=true] + .wp-block-navigation__submenu-icon svg {
+			.wp-block-navigation-submenu__toggle[aria-expanded="true"] .wp-block-navigation__submenu-icon svg, 
+			.wp-block-navigation-submenu__toggle[aria-expanded="true"] + .wp-block-navigation__submenu-icon svg {
 				transform: rotateZ(0deg);
-				color: currentColor;
+				color: currentcolor;
 			}
 
 			// only on desktop, set the colors of the submenu container if none are selected
 			@include break-small() {
+
 				.wp-block-navigation__submenu-container {
 					left: 0;
 
 					&:not(.has-background) {
+
 						.wp-block-navigation-item {
 							background-color: var(--wp--custom--navigation--submenu--color--background);
 						}
 					}
 			
 					&:not(.has-text-color) {
+
 						.wp-block-navigation-item {
 							color: var(--wp--custom--navigation--submenu--color--text);
 						}
@@ -150,7 +163,9 @@
 				
 				// align the last one right if we think it is on the right
 				*:where(.is-content-justification-right, .is-content-justification-space-between) & {
+
 					&:last-of-type {
+
 						.wp-block-navigation__submenu-container {
 							left: auto;
 							right: -.25em; // it doesn't actually align, this might have to do with negative margins
@@ -168,7 +183,7 @@
 					&:hover, &:focus {
 						background-color: var(--wp--custom--navigation--submenu--color--background);
 
-						& > .wp-block-navigation-item__content {
+						> .wp-block-navigation-item__content {
 							color: var(--wp--custom--navigation--submenu--color--text);
 						}
 			
@@ -182,12 +197,12 @@
 			
 						&:hover, &:focus {
 		
-							& > .wp-block-navigation-item__content {
-								color: currentColor;
+							> .wp-block-navigation-item__content {
+								color: currentcolor;
 							}
 				
 							.wp-block-navigation__submenu-icon svg {
-								stroke: currentColor;
+								stroke: currentcolor;
 							}
 						}	
 					}
@@ -197,6 +212,7 @@
 			// See https://github.com/WordPress/gutenberg/issues/34648
 			.wp-block-navigation__submenu-container {
 				border: var(--wp--custom--navigation--submenu--border--width) var(--wp--custom--navigation--submenu--border--style) var(--wp--custom--navigation--submenu--border--color);
+				border-radius: var(--wp--custom--navigation--submenu--border--radius);
 				width: auto;
 
 				.wp-block-navigation-item {
@@ -204,7 +220,8 @@
 					position: relative;
 
 					&:hover, &:focus {
-						& > .wp-block-navigation-item__content {
+
+						> .wp-block-navigation-item__content {
 							text-decoration: var(--wp--custom--navigation--submenu--text-decoration);
 						}
 					}
@@ -218,7 +235,7 @@
 				// parent of a nested submenu container
 				.wp-block-navigation-item.has-child {
 
-					& > .wp-block-navigation-item__content {
+					> .wp-block-navigation-item__content {
 						
 						// to account for the arrow next to the button
 						width: calc(100% - 14px);
@@ -239,10 +256,11 @@
 					left: 0;
 
 					.wp-block-navigation-item__content {
-						color: currentColor;
+						color: currentcolor;
 					}
 
 					@include break-small {
+
 						.wp-block-navigation-item {
 							background-color: rgba(0,0,0,.2) !important;
 						}
@@ -275,7 +293,7 @@
 			
 		.wp-block-navigation__responsive-container-content {
 
-			& .has-child { // Needed for specificity to beat the navigation block CSS
+			.has-child { // Needed for specificity to beat the navigation block CSS
 
 				.wp-block-navigation__submenu-container {			
 					padding: 0 !important; // override WP defaults
@@ -301,7 +319,9 @@
 				padding-inline-start: var(--wp--custom--gap--horizontal);
 				padding-inline-end: var(--wp--custom--gap--horizontal);
 			}
+
 			&:not(.has-text-color) {
+
 				.wp-block-navigation-item__content {
 					color: var(--wp--preset--color--foreground);
 				}
@@ -323,6 +343,7 @@
 			.wp-block-navigation__submenu-icon {
 				display: none;
 			}
+
 			&.is-menu-open {
 				width: 100%;
 				left: 0%;
@@ -340,21 +361,24 @@
 				
 				// Keep the menu toggle behavior on mobile
 				.wp-block-navigation__responsive-container-content {
+
 					.has-child {
+
 						.wp-block-navigation__submenu-container {
 							height: 0;
 							overflow: hidden;
 						}
 
 						&.open-on-click {
-							& > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+
+							> [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
 								height: auto;
 							}
 						}
 
 						&.open-on-hover-click {
 
-							& > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container, &:hover > .wp-block-navigation__submenu-container, &:focus > .wp-block-navigation__submenu-container  {
+							> [aria-expanded="true"] ~ .wp-block-navigation__submenu-container, &:hover > .wp-block-navigation__submenu-container, &:focus > .wp-block-navigation__submenu-container  {
 								height: auto;
 							}
 
@@ -378,7 +402,7 @@
 				padding: 0 !important; // overriding the defaults we just set above for USWDS use case
 				width: 100%;
 
-				& > .wp-block-navigation-item__content {
+				> .wp-block-navigation-item__content {
 					width: 100%;
 
 					.wp-block-navigation-item__label {
@@ -397,14 +421,17 @@
 				}
 
 				&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-					& > .wp-block-navigation-item__content{
+
+					> .wp-block-navigation-item__content{
+
 						.wp-block-navigation-item__label {
 							border-left-color: var(--wp--custom--navigation--current--border--color);
 						}
 					}
 
 					&:not(.has-text-color) {
-						& > .wp-block-navigation-item__content{
+
+						> .wp-block-navigation-item__content{
 							color: var(--wp--custom--navigation--current--border--color);
 						}
 					}					
@@ -418,7 +445,7 @@
 				// nested menu items
 				.wp-block-navigation-item {
 					
-					& > .wp-block-navigation-item__content{
+					> .wp-block-navigation-item__content{
 
 						.wp-block-navigation-item__label {
 							padding-inline-start: calc(2.5 * var(--wp--custom--navigation--item--padding-inline)) !important;
@@ -427,7 +454,8 @@
 					}	
 
 					.wp-block-navigation-item {
-						& > .wp-block-navigation-item__content{
+
+						> .wp-block-navigation-item__content{
 							
 							.wp-block-navigation-item__label {
 								padding-inline-start: calc(3 * var(--wp--custom--navigation--item--padding-inline)) !important;
@@ -448,7 +476,8 @@
 	}
 
 	.wp-block-buttons {
-		color: var(--wp--custom--button--outline--text--color);
+		color: var(--wp--custom--button--outline--color--text);
+
 		.wp-block-button, .wp-block-button__link {
 			@include break-small-only() {
 				width: 100%;
@@ -458,11 +487,13 @@
 
 	// vertical navigation in general
 	&.is-vertical {
+
 		.wp-block-navigation__container {
 			width: 100%;
 			gap: 0;
 
 			&:not(.has-text-color) {
+
 				.wp-block-navigation-item > .wp-block-navigation-item__content{
 					color: inherit;
 
@@ -478,7 +509,7 @@
 			padding: 0 !important; // overriding the defaults we just set above for USWDS use case
 			width: 100%;
 
-			& > .wp-block-navigation-item__content {
+			> .wp-block-navigation-item__content {
 				border-bottom: 0;
 				padding: var(--wp--preset--spacing--05) 0;
 				text-decoration: none;
@@ -497,7 +528,8 @@
 			&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
 
 				&:not(.has-text-color) {
-					& > .wp-block-navigation-item__content{
+
+					> .wp-block-navigation-item__content{
 						color: inherit;
 					}
 				}					
@@ -517,6 +549,7 @@
 			// always show submenus
 			&.has-child {
 				display: block;
+
 				.wp-block-navigation__submenu-container {
 					background-color: transparent;
 					border: 0 !important;
@@ -549,7 +582,8 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 		border-top: 1px solid var(--wp--preset--color--translucent) !important;
 
 		&:not(.has-text-color) {
-			& > .wp-block-navigation-item__content{
+
+			> .wp-block-navigation-item__content{
 				color: inherit;
 
 				&:hover, &:focus {
@@ -558,7 +592,7 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 			}
 		}
 
-		& > .wp-block-navigation-item__content {
+		> .wp-block-navigation-item__content {
 			padding-block: var(--wp--preset--spacing--05);
 			text-decoration: none;
 
@@ -576,7 +610,8 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 		}
 
 		&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-			& > .wp-block-navigation-item__content{
+
+			> .wp-block-navigation-item__content{
 
 				.wp-block-navigation-item__label {
 					border-left-color: var(--wp--custom--navigation--current--border--color);
@@ -584,7 +619,8 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 			}
 
 			&:not(.has-text-color) {
-				& > .wp-block-navigation-item__content{
+
+				> .wp-block-navigation-item__content{
 					color: var(--wp--custom--navigation--current--border--color);
 				}
 			}					
@@ -603,7 +639,7 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 		.wp-block-navigation-item {
 			border: 0;
 			
-			& > .wp-block-navigation-item__content{
+			> .wp-block-navigation-item__content{
 				
 				
 				.wp-block-navigation-item__label {
@@ -613,7 +649,9 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 			}	
 
 			.wp-block-navigation-item {
-				& > .wp-block-navigation-item__content{
+
+				> .wp-block-navigation-item__content{
+
 					.wp-block-navigation-item__label {
 						padding-inline-start: calc(2 * var(--wp--custom--navigation--item--padding-inline)) !important;
 					}
@@ -632,15 +670,18 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 		@include break-small() {
 			// allows megamenu to be full width
 			position: static;
+
 			.wp-block-navigation__responsive-container, .wp-block-navigation__responsive-dialog {
 				position: static;
 			}
+
 			.wp-block-navigation__container {
 				position: static;
 				// first level menu items
-				& > .wp-block-navigation-item.has-child {
+				> .wp-block-navigation-item.has-child {
 					position: static;
-					& > .wp-block-navigation__submenu-container {
+
+					> .wp-block-navigation__submenu-container {
 						// full width menu with columns
 						position: absolute;
 						left: 0;
@@ -649,48 +690,45 @@ div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
 						flex-direction: row;
 
 						// first children of the submenu
-						& > .wp-block-navigation-item {
+						> .wp-block-navigation-item {
 							padding-block: var(--wp--preset--spacing--10);
 							padding-inline: var(--wp--custom--navigation--item--padding-inline);
 							flex-basis: 200px;
 							flex-grow: 1;
 
 							&:hover, &:focus {
-								& > .wp-block-navigation-item__label {
+
+								> .wp-block-navigation-item__label {
 									text-decoration: underline !important;
 								}
 							}
 
 							&.open-on-click {
 								// this menu item doesn't do anything in this configuration, so let's convert it to a heading
-								& > .wp-block-navigation-submenu__toggle {
+								> .wp-block-navigation-submenu__toggle {
 									
 									border-bottom-width: 1px;
 									border-bottom-style: solid;
-									border-bottom-color: currentColor;
+									border-bottom-color: currentcolor;
 									color: inherit;
 									margin-block-end: var(--wp--preset--spacing--05);
 									pointer-events: none;
-
-									span {
-
-									}
 								}
 							}
 
-							& > .wp-block-navigation__submenu-icon {
+							> .wp-block-navigation__submenu-icon {
 								display: none;
 							}
 
 							// imediate submenus are showing
-							& > .wp-block-navigation__submenu-container {
+							> .wp-block-navigation__submenu-container {
 								display: block;
 								height: auto;
 								opacity: 1;
 								visibility: visible;
 								top: 0;
 
-								& > .wp-block-navigation-item {
+								> .wp-block-navigation-item {
 									background-color: transparent !important;
 								}
 							}

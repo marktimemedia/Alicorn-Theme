@@ -13,17 +13,19 @@
 		margin-block-end: var(--wp--custom--gap--baseline);
 	}
 
-	& > h1,
-	& > h2 {
+	> h1,
+	> h2 {
+
 		&:first-child {
 			margin-block-start: var(--wp--preset--spacing--40);
 		}
 	}
 
-	& > h3,
-	& > h4,
-	& > h5,
-	& > h6 {
+	> h3,
+	> h4,
+	> h5,
+	> h6 {
+
 		&:first-child {
 			margin-block-start: var(--wp--custom--gap--vertical);
 		}
@@ -40,6 +42,7 @@
 		ol,
 		ul,
 		p {
+
 			&:first-child {
 				margin-block-start: 0;
 			}

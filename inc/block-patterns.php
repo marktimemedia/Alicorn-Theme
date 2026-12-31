@@ -1,24 +1,14 @@
 <?php
 /**
- * Alicorn Theme Theme: Block Patterns
+ * Pattern categories. The patterns themselves are in patterns/.
  *
- * @package Alicorn Theme
+ * @package alicorn
  */
 
-if ( ! function_exists( 'alicorn_register_block_patterns' ) ) :
-
-	/**
-	 * Register block patterns and categories.
-	 */
-	function alicorn_register_block_patterns() {
-
-		if ( function_exists( 'register_block_pattern_category' ) ) {
-			register_block_pattern_category(
-				'utilities',
-				array( 'label' => __( 'Utilities', 'alicorn' ) )
-			);
-		}
-	}
-endif;
-
-add_action( 'init', 'alicorn_register_block_patterns', 9 );
+/**
+ * Register pattern categories.
+ */
+function alicorn_register_pattern_categories() {
+	register_block_pattern_category( 'utilities', array( 'label' => __( 'Utilities', 'alicorn' ) ) );
+}
+add_action( 'init', 'alicorn_register_pattern_categories' );

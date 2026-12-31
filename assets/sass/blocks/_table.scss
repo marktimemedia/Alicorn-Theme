@@ -1,5 +1,6 @@
 // Tables
 .wp-block-table {
+
 	table {
 		border: var(--wp--custom--table--border--width)
 			var(--wp--custom--table--border--style)
@@ -19,13 +20,13 @@
 		background-color: var(--wp--custom--table--color--background);
 		border-color: inherit;
 		font-size: var(--wp--custom--table--typography--font-size);
-		font-weight: var(--wp--custom--table--typography--font-weight);
+		font-weight: var(--wp--custom--tokens--font-weight--table);
 		hyphens: auto;
 		min-width: var(--wp--custom--table--spacing--cell-min-width);
 		padding: var(--wp--custom--table--spacing--cell-padding);
 		text-align: var(--wp--custom--table--typography--text-align);
 		vertical-align: var(--wp--custom--table--typography--vertical-align);
-		word-break: break-word;
+		overflow-wrap: anywhere;
 
 		&.has-text-align-center {
 			text-align: center;
@@ -43,6 +44,7 @@
 	thead {
 		border-width: inherit;
 		border-color: inherit;
+
 		th {
 			background-color: var(--wp--custom--table--header--color--background);
 			font-weight: var(--wp--custom--table--header--typography--font-weight);
@@ -58,6 +60,7 @@
 	}
 
 	table[style*="border-width"] {
+
 		td,
 		th {
 			border-style: var(--wp--custom--table--border--style);
@@ -65,6 +68,7 @@
 	}
 
 	table[class*="border-color"] {
+
 		td,
 		th {
 			border-color: inherit !important;
@@ -72,17 +76,21 @@
 	}
 
 	table[class*="background-color"] {
+
 		thead {
+
 			th {
-				background-color: var(--wp--custom--color--traslucent);
+				background-color: var(--wp--preset--color--translucent);
 			}
 		}
 	}
 }
 
 .wp-block-table.is-style-stripes {
+
 	tr:nth-child(odd) {
-		background-color: var(--wp--preset--color--translucent-subtle) !important;
+		background-color: var(--wp--custom--table--striped--color--background) !important;
+
 		th {
 			background-color: rgba(0, 0, 0, 0.1);
 		}
@@ -92,6 +100,7 @@
 .wp-block-table.is-style-alicorn-table-borderless,
 .wp-block-table.is-style-alicorn-table-invisible {
 	border-width: 0;
+
 	table {
 		border-width: 0;
 	}
@@ -105,6 +114,7 @@
 
 	thead {
 		border-width: inherit;
+
 		th {
 			background-color: transparent;
 			border: 0 var(--wp--custom--table--header--border--style)
@@ -122,6 +132,7 @@
 
 .wp-block-table.is-style-alicorn-table-invisible {
 	border-width: 0;
+
 	table {
 		border-width: 0;
 	}
@@ -134,6 +145,7 @@
 
 	thead {
 		border-width: inherit;
+
 		th {
 			background-color: transparent;
 			border: 0 var(--wp--custom--table--header--border--style)
@@ -143,12 +155,14 @@
 }
 
 .wp-block-table.is-style-alicorn-table-borderless {
+
 	td,
 	th {
 		border-bottom-width: var(--wp--custom--table--border--width);
 	}
 
 	thead {
+
 		th {
 			border-bottom-width: var(--wp--custom--table--header--border--width);
 		}
@@ -162,6 +176,7 @@
 }
 
 .wp-block-table.is-style-alicorn-table-invisible {
+
 	table[style*="border-width"] {
 		border-width: 0 !important;
 	}
