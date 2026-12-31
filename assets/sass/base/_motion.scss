@@ -204,7 +204,7 @@ body:has([class*="has-reveal-"]) {
 	view-transition-name: alicorn-header;
 }
 
-.single .content-header .wp-block-post-featured-image {
+.single .content-header :is(.wp-block-post-featured-image, .wp-block-cover__image-background) {
 	view-transition-name: alicorn-image;
 }
 

@@ -2047,14 +2047,14 @@
 		},
 		{
 			"name": "single-wide",
-			"title": "Post: full-width image",
+			"title": "Post: one column, full-width image",
 			"postTypes": [
 				"post"
 			]
 		},
 		{
-			"name": "single-sidebar",
-			"title": "Post: with sidebar",
+			"name": "single-one-column",
+			"title": "Post: one column",
 			"postTypes": [
 				"post"
 			]

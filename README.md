@@ -45,7 +45,7 @@ Link a button to `#copy-link` to make it copy the page's address.
 Patterns are in six groups in the inserter: heroes and page headers, layouts, sections, posts and news, stories, and whole pages. A whole page is made of the other patterns, so changing one changes both.
 
 - Heroes and page headers hold the page's only level 1 heading. The default page template has no title for that reason; choose "Page with title" for plain pages.
-- Posts have three layouts: the default, "full-width image" and "with sidebar".
+- Posts have three layouts: the default has the title on the featured image and sticky details on the right. The other two have one column. The summary beside a post is its excerpt, and only shows if you write one.
 - Buttons link to `#contact` and `#prices`. Those sections have matching anchors, or change the links.
 - Topic tiles and case studies use Categories. Pick another taxonomy or post type in the block's settings.
 
