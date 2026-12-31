@@ -13,7 +13,7 @@
 	<main class="wp-block-group content-body">
 		<!-- wp:group {"lock":{"move":true,"remove":true},"style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"className":"content-header","layout":{"inherit":true,"type":"constrained"},"metadata":{"name":"Content Header"}} -->
 		<div class="wp-block-group content-header" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--40)">
-			<!-- wp:query-title {"type":"archive"} /-->
+			<!-- wp:query-title {"type":"archive","align":"wide"} /-->
 		</div>
 		<!-- /wp:group -->
 		<!-- wp:group {"lock":{"move":true,"remove":true},"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"className":"content-main","layout":{"type":"default"},"metadata":{"name":"Content Main"}} -->

@@ -11,8 +11,8 @@
 ?>
 <!-- wp:cover {"dimRatio":10,"overlayColor":"foreground","isUserOverlayColor":true,"minHeight":40,"minHeightUnit":"vh","contentPosition":"center center","isDark":false,"tagName":"section","lock":{"move":false,"remove":false},"metadata":{"name":"Hero"},"align":"full","className":"alicorn-hero","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-cover alignfull is-light alicorn-hero" style="margin-top:0;margin-bottom:0;min-height:40vh"><span aria-hidden="true" class="wp-block-cover__background has-foreground-background-color has-background-dim-10 has-background-dim"></span><div class="wp-block-cover__inner-container">
-	<!-- wp:columns -->
-	<div class="wp-block-columns">
+	<!-- wp:columns {"align":"wide"} -->
+	<div class="wp-block-columns alignwide">
 		<!-- wp:column {"width":"50%"} -->
 		<div class="wp-block-column" style="flex-basis:50%">
 			<!-- wp:group {"lock":{"move":true,"remove":true},"className":"alicorn-hero__callout","style":{"dimensions":{"minHeight":"100%"},"layout":{"type":"constrained"}}} -->

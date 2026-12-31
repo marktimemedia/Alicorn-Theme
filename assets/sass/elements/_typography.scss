@@ -83,9 +83,34 @@ hr {
  }
 
  // larger than ~24px should be treated like heading typography
- .has-medium-font-size, .has-large-font-size, .has-x-large-font-size, .has-xx-large-font-size, .has-display-font-size {
+// Headings have their own, so a smaller size doesn't loosen them.
+ .has-medium-font-size:not(h1, h2), .has-large-font-size:not(h1, h2) {
+	line-height: var(--wp--custom--subheading--typography--line-height);
+ }
+
+ .has-x-large-font-size, .has-xx-large-font-size {
+	letter-spacing: var(--wp--custom--tokens--letter-spacing--heading);
 	line-height: var(--wp--custom--heading--typography--line-height);
  }
+
+ .has-display-font-size {
+	letter-spacing: var(--wp--custom--tokens--letter-spacing--display);
+	line-height: var(--wp--custom--tokens--line-height--display);
+ }
+
+// Even line lengths in headings and intros, no stray last word in paragraphs.
+p, li, dd, figcaption {
+	text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6, .has-emphasis-font-size, blockquote p {
+	text-wrap: balance;
+}
+
+// Numbers line up in columns.
+table {
+	font-variant-numeric: tabular-nums;
+}
 
  // if text-decoration:none is applied in editor, links should observe this but have underlines on hover/focus
  [style*="text-decoration:none"], .has-text-decoration-none {
