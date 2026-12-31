@@ -67,3 +67,14 @@
 		color: var(--wp--custom--button--active--color--text);
 	}
 }
+
+// A message about something that happened: info, success, warn or error.
+// The words carry the meaning. The color only backs it up.
+@mixin message($type) {
+	background-color: var(--wp--custom--color--#{$type}-background);
+	border: 1px solid var(--wp--custom--color--#{$type});
+	border-inline-start-width: 4px;
+	border-radius: var(--wp--custom--tokens--border-radius--input);
+	color: var(--wp--preset--color--foreground);
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
+}

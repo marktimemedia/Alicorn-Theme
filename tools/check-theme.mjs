@@ -30,7 +30,15 @@ const sources = [
 	...list( 'patterns', /\.php$/ ),
 	...list( 'parts', /\.html$/ ),
 	...list( 'templates', /\.html$/ ),
-].map( ( file ) => [ file, read( file ) ] );
+].map( ( file ) => [
+	file,
+	// The message mixin builds its names from the type.
+	read( file ).replace( /^.*#\{\$type\}.*$/gm, ( line ) =>
+		[ 'info', 'success', 'warn', 'error' ]
+			.map( ( type ) => line.replaceAll( '#{$type}', type ) )
+			.join( '\n' )
+	),
+] );
 
 // WordPress turns camelCase keys into kebab-case variable names.
 const kebab = ( key ) =>
@@ -57,6 +65,17 @@ for ( const slug of new Set( [ ...palette, ...Object.keys( dark ) ] ) ) {
 			`${ slug } needs both a palette color and a dark value`
 		);
 	}
+}
+
+// The mobile menu and WordPress's tablet size switch at the same width.
+if (
+	! read( 'assets/sass/base/_breakpoints.scss' ).includes(
+		`$break-navigation: ${ settings.viewport.tablet };`
+	)
+) {
+	problems.push(
+		'settings.viewport.tablet and $break-navigation should be the same'
+	);
 }
 
 const presets = new Set();

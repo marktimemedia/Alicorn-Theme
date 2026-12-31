@@ -1,33 +1,14 @@
 @use "mixins" as *;
 @use "breakpoints" as *;
 
-.wp-site-blocks .site-header {
-
-	// Needed until Gutenberg offers responsive design options
-	// Put all mobile-only header options here
-	@include break-small-only(){
-
-		.site-brand {
-			display: contents;
-		}
-	}
-
-}
-
-.wp-block-site-logo {
-
-	img {
-		max-height: 200px;
-		width: auto;
-			}
+.wp-block-site-logo img {
+	max-height: 200px;
+	width: auto;
 }
 
 .header-sticky {
-	overflow: visible;
-	padding-block: 0;
 	position: sticky;
 	top: 0;
-	
 	width: 100%;
 	z-index: 999;
 
@@ -45,10 +26,10 @@
 	}
 
 	&.is-tucked:not(:focus-within) {
-		translate: 0 -100%;
+		translate: 0 calc(-1 * var(--alicorn-header-height));
 
 		.admin-bar & {
-			translate: 0 calc(-100% - var(--wp-admin--admin-bar--height));
+			translate: 0 calc(-1 * var(--alicorn-header-height) - var(--wp-admin--admin-bar--height));
 		}
 	}
 
@@ -59,4 +40,57 @@
 
 html {
 	scroll-padding-top: var(--alicorn-header-height, 0);
+}
+
+// A long menu shouldn't squeeze the button onto two lines.
+.site-header .wp-block-button__link {
+	white-space: nowrap;
+}
+
+// Logo above the menu when there's room, side by side when there isn't.
+.site-header .header-centered.header-centered {
+
+	@include break-navigation-only {
+		align-items: center;
+		flex-direction: row;
+		justify-content: space-between;
+
+		.site-brand {
+			flex-direction: row;
+		}
+	}
+}
+
+// With the menus put away, the logo moves to the edge.
+.site-header .header-split {
+
+	@include break-navigation-only {
+
+		.site-brand,
+		> .wp-block-column {
+			align-items: flex-start;
+		}
+	}
+}
+
+// See-through header. Only over a full-width image or video that starts the page, and not
+// for people who want more contrast. The shading keeps white text readable on any photo.
+@media not (prefers-contrast: more) {
+
+	:root:not([data-contrast="more"]) :has(> main > :first-child > .entry-content:first-child > .wp-block-cover.alignfull:first-child) > .header-sticky:not(.is-scrolled):has(.header-transparent) {
+		height: 0;
+
+		.header-transparent {
+			--wp--custom--navigation--current--border--color: currentcolor;
+			--wp--custom--navigation--hover--border--color: currentcolor;
+
+			background: linear-gradient(rgb(0 0 0 / 70%), rgb(0 0 0 / 55%) 65%, transparent) !important; // Beats the block's own background.
+			color: #fff;
+			padding-block-end: var(--wp--preset--spacing--40) !important;
+		}
+
+		.site-brand a {
+			color: inherit;
+		}
+	}
 }

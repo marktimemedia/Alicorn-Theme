@@ -24,6 +24,14 @@ npm start
 | `npm run fix` | Fixes what the linters can fix themselves |
 | `npm run zip` | Makes `alicorn.zip`, ready to upload to a site |
 
+## Headers, footers and menus
+
+Each header, footer and mobile menu is a pattern, with a template part that uses it. Swap them in the Site Editor from the part's Design panel. A mobile menu is chosen in the Navigation block's Overlay setting; leave it alone and WordPress's own is styled to match.
+
+Menus switch to mobile at 960px. That number is in `theme.json` (`settings.viewport.tablet`) and `assets/sass/base/_breakpoints.scss`, and `npm run check` makes sure they match.
+
+Gravity Forms and WooCommerce styles only load on sites that use them.
+
 ## Releasing
 
 Set the version in `style.css` and `package.json`, run `npm run check`, then `npm run zip`.

@@ -8,7 +8,10 @@
 	"description": "Lets visitors choose light or dark, more contrast, and less motion.",
 	"textdomain": "alicorn",
 	"attributes": {
-		"showLabel": { "type": "boolean", "default": false }
+		"showLabel": { "type": "boolean", "default": false },
+		"offerAppearance": { "type": "boolean", "default": true },
+		"offerContrast": { "type": "boolean", "default": true },
+		"offerMotion": { "type": "boolean", "default": true }
 	},
 	"supports": { "html": false, "color": { "background": false }, "typography": { "fontSize": true } },
 	"viewScript": "alicorn-display-settings",

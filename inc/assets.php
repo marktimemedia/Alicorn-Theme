@@ -53,6 +53,11 @@ add_action( 'after_setup_theme', 'alicorn_editor_styles' );
 function alicorn_enqueue_editor_ui() {
 	$editor = alicorn_asset( 'editor-ui' );
 	wp_enqueue_script( 'alicorn-editor-ui', get_template_directory_uri() . '/build/editor-ui.js', $editor['dependencies'], $editor['version'], true );
+	wp_add_inline_script(
+		'alicorn-editor-ui',
+		'window.alicornEditor=' . wp_json_encode( array( 'hasDarkMode' => 'light dark' === wp_get_global_settings( array( 'custom', 'colorScheme' ) ) ) ),
+		'before'
+	);
 
 	// WordPress fits 6 swatches in a row. Each of our colors has 7 steps.
 	wp_register_style( 'alicorn-editor-ui', false, array(), $editor['version'] );

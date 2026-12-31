@@ -1,0 +1,132 @@
+@use "../base/mixins" as *;
+
+// Notices on classic and block pages.
+$notices: (
+	info: ".woocommerce-info, .wc-block-components-notice-banner.is-info",
+	success: ".woocommerce-message, .wc-block-components-notice-banner.is-success",
+	warn: ".wc-block-components-notice-banner.is-warning",
+	error: ".woocommerce-error, .wc-block-components-notice-banner.is-error",
+);
+
+@each $type, $selector in $notices {
+
+	:root :is(#{$selector}) {
+		@include message($type);
+		list-style: none;
+
+		> svg {
+			background-color: var(--wp--custom--color--#{$type});
+			fill: var(--wp--custom--color--#{$type}-background);
+		}
+
+		.wc-block-components-notice-banner__content.wc-block-components-notice-banner__content a,
+		a:not(.wp-element-button) {
+			color: inherit !important; // Beats WooCommerce's own.
+			opacity: 1;
+		}
+	}
+}
+
+// Fields on the cart and checkout blocks. Their labels float inside the field.
+:root :is(.wc-block-components-text-input, .wc-block-components-textarea, .wc-block-components-combobox, .wc-blocks-components-select, .wc-block-components-country-input) :is(input:not([type="checkbox"], [type="radio"]), textarea, select, .wc-blocks-components-select__container, .components-form-token-field__input) {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+	border-radius: var(--wp--custom--form--border--radius);
+	color: var(--wp--preset--color--foreground);
+}
+
+:root .has-error :is(input, textarea, select) {
+	border-color: var(--wp--custom--color--error);
+}
+
+// WooCommerce turns the field white while you type.
+.wc-block-components-text-input.wc-block-components-text-input.wc-block-components-text-input:is(div) input:focus {
+	background-color: var(--wp--preset--color--background);
+	color: var(--wp--preset--color--foreground);
+}
+
+// The lists and checkboxes come with a white background and pale labels.
+.wc-block-components-combobox.wc-block-components-combobox .wc-block-components-combobox-control.wc-block-components-combobox-control {
+
+	input.components-combobox-control__input.components-combobox-control__input,
+	.components-form-token-field__suggestions-list.components-form-token-field__suggestions-list {
+		background-color: var(--wp--preset--color--background);
+		border-color: var(--wp--custom--form--border--color);
+		color: var(--wp--preset--color--foreground);
+	}
+
+	.components-form-token-field__suggestion.is-selected {
+		background-color: var(--wp--custom--button--color--background);
+		color: var(--wp--custom--button--color--text);
+	}
+}
+
+.wc-block-components-checkbox.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__mark {
+	fill: currentcolor;
+}
+
+:root :is(.wc-block-components-text-input, .wc-block-components-combobox, .wc-blocks-components-select):is(div, div) :is(label, label.components-base-control__label.components-base-control__label) {
+	color: inherit;
+	opacity: 1;
+}
+
+:root .has-error.has-error.has-error:is(div) label {
+	color: var(--wp--custom--color--error);
+}
+
+// Product tabs.
+.woocommerce.woocommerce div.product .woocommerce-tabs ul.tabs {
+
+	li {
+		background-color: var(--wp--preset--color--subtle);
+		border-color: var(--wp--custom--color--card-border);
+	}
+
+	li.active {
+		background-color: var(--wp--preset--color--background);
+	}
+
+	li a {
+		color: var(--wp--preset--color--foreground);
+	}
+}
+
+// The rating stars are smaller than the 24px minimum.
+.woocommerce p.stars a {
+	height: 24px;
+	line-height: 24px;
+	width: 24px;
+
+	&::before {
+		line-height: 24px;
+		width: 24px;
+	}
+}
+
+:root .wc-block-components-validation-error,
+.woocommerce .required {
+	color: var(--wp--custom--color--error);
+}
+
+// Searchable country and state lists on classic pages.
+.select2-container .select2-selection,
+.select2-dropdown {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+	color: var(--wp--preset--color--foreground);
+}
+
+.select2-container .select2-selection .select2-selection__rendered {
+	color: inherit;
+}
+
+.select2-container .select2-results__option--highlighted[aria-selected],
+.select2-container .select2-results__option--highlighted[data-selected] {
+	background-color: var(--wp--custom--button--color--background);
+	color: var(--wp--custom--button--color--text);
+}

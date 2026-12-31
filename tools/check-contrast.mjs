@@ -260,7 +260,7 @@ for ( const mode of [ 'light', 'dark' ] ) {
 				);
 			}
 			if ( ! isBold ) {
-				for ( const name of [ 'error', 'warn', 'success' ] ) {
+				for ( const name of [ 'error', 'warn', 'success', 'info' ] ) {
 					check(
 						`${ section.title } ${ name }`,
 						role( `color--${ name }` ),
@@ -287,6 +287,27 @@ for ( const mode of [ 'light', 'dark' ] ) {
 					edge
 				);
 			}
+		}
+
+		// Messages: normal text on a tinted box, with an edge that stands out from the page.
+		for ( const name of [ 'info', 'success', 'warn', 'error' ] ) {
+			const box = role( `color--${ name }-background` );
+			check(
+				`${ name } message`,
+				preset( 'foreground' ),
+				box,
+				preset( 'background' ),
+				{},
+				text
+			);
+			check(
+				`${ name } message edge`,
+				role( `color--${ name }` ),
+				box,
+				preset( 'background' ),
+				{},
+				edge
+			);
 		}
 
 		// Parts styled in Sass.

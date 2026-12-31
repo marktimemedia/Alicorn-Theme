@@ -11,6 +11,7 @@ import { registerPlugin } from '@wordpress/plugins';
 import { store as preferencesStore } from '@wordpress/preferences';
 
 const SCOPE = 'alicorn';
+const hasDarkMode = window.alicornEditor?.hasDarkMode ?? true;
 
 // Has to match alicorn_open_submenus_on_click() in inc/navigation.php.
 addFilter(
@@ -32,7 +33,18 @@ addFilter(
 );
 
 registerBlockType( 'alicorn/display-settings', {
-	edit: function Edit( { attributes: { showLabel }, setAttributes } ) {
+	edit: function Edit( { attributes, setAttributes } ) {
+		const { showLabel } = attributes;
+		// A site that's always light or always dark has no appearance to offer.
+		const offers = [
+			hasDarkMode && [
+				'offerAppearance',
+				__( 'Light and dark', 'alicorn' ),
+			],
+			[ 'offerContrast', __( 'Contrast', 'alicorn' ) ],
+			[ 'offerMotion', __( 'Motion', 'alicorn' ) ],
+		].filter( Boolean );
+
 		return (
 			<>
 				<InspectorControls>
@@ -44,6 +56,18 @@ registerBlockType( 'alicorn/display-settings', {
 								setAttributes( { showLabel: value } )
 							}
 						/>
+					</PanelBody>
+					<PanelBody title={ __( 'Visitors can change', 'alicorn' ) }>
+						{ offers.map( ( [ name, label ] ) => (
+							<ToggleControl
+								key={ name }
+								label={ label }
+								checked={ attributes[ name ] }
+								onChange={ ( value ) =>
+									setAttributes( { [ name ]: value } )
+								}
+							/>
+						) ) }
 					</PanelBody>
 				</InspectorControls>
 				<div { ...useBlockProps( { className: 'alicorn-display' } ) }>
@@ -83,7 +107,10 @@ function AlicornPreview() {
 	const { set } = useDispatch( preferencesStore );
 	const [ dark, contrast ] = useSelect( ( select ) => {
 		const { get } = select( preferencesStore );
-		return [ !! get( SCOPE, 'dark' ), !! get( SCOPE, 'contrast' ) ];
+		return [
+			hasDarkMode && !! get( SCOPE, 'dark' ),
+			!! get( SCOPE, 'contrast' ),
+		];
 	}, [] );
 
 	// The canvas is replaced when switching templates or devices, so keep applying.
@@ -107,13 +134,15 @@ function AlicornPreview() {
 
 	return (
 		<>
-			<PluginPreviewMenuItem
-				onClick={ () => set( SCOPE, 'dark', ! dark ) }
-			>
-				{ dark
-					? __( 'Turn off dark preview', 'alicorn' )
-					: __( 'Dark preview', 'alicorn' ) }
-			</PluginPreviewMenuItem>
+			{ hasDarkMode && (
+				<PluginPreviewMenuItem
+					onClick={ () => set( SCOPE, 'dark', ! dark ) }
+				>
+					{ dark
+						? __( 'Turn off dark preview', 'alicorn' )
+						: __( 'Dark preview', 'alicorn' ) }
+				</PluginPreviewMenuItem>
+			) }
 			<PluginPreviewMenuItem
 				onClick={ () => set( SCOPE, 'contrast', ! contrast ) }
 			>

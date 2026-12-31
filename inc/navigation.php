@@ -1,6 +1,6 @@
 <?php
 /**
- * Submenus that open and close in WordPress's own mobile menu.
+ * Menus: submenus on click, the mobile menu, and the mega menu.
  *
  * @package alicorn
  */
@@ -46,14 +46,41 @@ add_filter( 'render_block_core/navigation', 'alicorn_load_mobile_menu_script' );
 
 /**
  * Submenus open on click unless a menu says otherwise. assets/js/editor/index.js does the same for the editor.
+ * Submenus also need to know their menu's style, for alicorn_open_megamenu_columns().
  *
  * @param array $metadata Block metadata.
  * @return array
  */
-function alicorn_open_submenus_on_click( $metadata ) {
-	if ( 'core/navigation' === ( $metadata['name'] ?? '' ) && isset( $metadata['attributes']['submenuVisibility'] ) ) {
+function alicorn_navigation_metadata( $metadata ) {
+	$name = $metadata['name'] ?? '';
+
+	if ( 'core/navigation' === $name && isset( $metadata['attributes']['submenuVisibility'] ) ) {
 		$metadata['attributes']['submenuVisibility']['default'] = 'click';
+		$metadata['providesContext']['className']               = 'className';
+	}
+	if ( 'core/navigation-submenu' === $name ) {
+		$metadata['usesContext'][] = 'className';
 	}
 	return $metadata;
 }
-add_filter( 'block_type_metadata', 'alicorn_open_submenus_on_click' );
+add_filter( 'block_type_metadata', 'alicorn_navigation_metadata' );
+
+/**
+ * In a mega menu, submenus inside the panel are columns: a heading with its links always showing.
+ *
+ * @param array         $context      Block context.
+ * @param array         $parsed_block Block being rendered.
+ * @param WP_Block|null $parent_block Block it's in.
+ * @return array
+ */
+function alicorn_open_megamenu_columns( $context, $parsed_block, $parent_block ) {
+	if (
+		'core/navigation-submenu' === $parsed_block['blockName']
+		&& 'core/navigation-submenu' === ( $parent_block->name ?? '' )
+		&& str_contains( $context['className'] ?? '', 'is-style-alicorn-megamenu' )
+	) {
+		$context['submenuVisibility'] = 'always';
+	}
+	return $context;
+}
+add_filter( 'render_block_context', 'alicorn_open_megamenu_columns', 10, 3 );

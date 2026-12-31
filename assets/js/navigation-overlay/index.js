@@ -1,5 +1,5 @@
 /**
- * Keyboard focus in the mobile menu.
+ * Keyboard focus in the mobile menu, and tapping beside the drawer to close it.
  *
  * WordPress notes the first and last links when the menu opens, so its focus loop is
  * wrong once a submenu changes what's visible. It also closes a submenu when focus
@@ -10,12 +10,27 @@ const FOCUSABLE =
 	'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex^="-"])';
 
 const getMenu = ( target ) => target.closest?.( MENU );
+const close = ( menu ) =>
+	menu
+		.querySelector(
+			'.wp-block-navigation-overlay-close, .wp-block-navigation__responsive-container-close'
+		)
+		?.click();
 
 document.addEventListener(
 	'keydown',
 	( event ) => {
-		const menu = event.key === 'Tab' && getMenu( event.target );
-		if ( ! menu || event.target.closest( '[popover]' ) ) {
+		const menu =
+			[ 'Escape', 'Tab' ].includes( event.key ) &&
+			getMenu( event.target );
+		if ( ! menu || menu.querySelector( ':popover-open' ) ) {
+			return;
+		}
+
+		// WordPress would close an open submenu first, and need a second press.
+		if ( event.key === 'Escape' ) {
+			event.stopPropagation();
+			close( menu );
 			return;
 		}
 
@@ -45,3 +60,12 @@ document.addEventListener(
 	},
 	true
 );
+
+document.addEventListener( 'click', ( { target } ) => {
+	if (
+		target.matches( MENU ) &&
+		target.querySelector( '.alicorn-overlay-drawer' )
+	) {
+		close( target );
+	}
+} );

@@ -85,7 +85,8 @@
 }
 
 .comment-awaiting-moderation {
-	color: var(--wp--custom--color--warn);
+	@include message(info);
+	display: block;
 }
 
 // Nothing to show until there's a comment.

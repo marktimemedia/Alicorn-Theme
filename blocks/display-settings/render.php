@@ -36,6 +36,15 @@ $alicorn_groups = array(
 if ( 'light dark' !== wp_get_global_settings( array( 'custom', 'colorScheme' ) ) ) {
 	unset( $alicorn_groups['appearance'] );
 }
+
+foreach ( array_keys( $alicorn_groups ) as $alicorn_name ) {
+	if ( ! ( $attributes[ 'offer' . ucfirst( $alicorn_name ) ] ?? true ) ) {
+		unset( $alicorn_groups[ $alicorn_name ] );
+	}
+}
+if ( ! $alicorn_groups ) {
+	return;
+}
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'alicorn-display' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped. ?> hidden>
 	<button type="button" class="alicorn-display__toggle" popovertarget="<?php echo esc_attr( $alicorn_id ); ?>">

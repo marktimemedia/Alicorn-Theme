@@ -1,6 +1,9 @@
+// Has to match settings.viewport.tablet in theme.json. tools/check-theme.mjs checks.
+$break-navigation: 960px;
+
 // WordPress's own breakpoints.
 $break-mobile: 480px;
-$break-small: 600px; // Navigation collapses below this.
+$break-small: 600px; // WordPress stops using the mobile menu here. We wait until $break-navigation.
 $break-medium: 782px; // Admin bar gets taller below this.
 
 @mixin break-mobile {
@@ -29,6 +32,19 @@ $break-medium: 782px; // Admin bar gets taller below this.
 
 @mixin break-medium-only {
 	@media (max-width: #{$break-medium - 1px}) {
+		@content;
+	}
+}
+
+// Room for the whole menu in a row.
+@mixin break-navigation {
+	@media (width > #{$break-navigation}) {
+		@content;
+	}
+}
+
+@mixin break-navigation-only {
+	@media (width <= #{$break-navigation}) {
 		@content;
 	}
 }

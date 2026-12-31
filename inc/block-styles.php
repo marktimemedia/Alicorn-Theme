@@ -11,7 +11,8 @@
 function alicorn_register_block_styles() {
 	$styles = array(
 		'core/navigation'  => array(
-			'alicorn-megamenu' => __( 'Megamenu', 'alicorn' ),
+			'alicorn-megamenu' => __( 'Mega menu', 'alicorn' ),
+			'section-menu'     => __( 'Section menu (vertical)', 'alicorn' ),
 		),
 		'core/post-author' => array(
 			'post-author-icon' => __( 'With icon', 'alicorn' ),

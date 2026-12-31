@@ -1,15 +1,4 @@
-.site-footer-container {
-	margin-top: 0;
-}
-
-.site-footer {
-	margin-top: 0 !important;
-}
-
-.site-footer__main {
-	margin-top: 0 !important;
-}
-
-.site-footer__utility {
-	margin-top: 0 !important;
+// The footer sits right below the content.
+:root :is(.site-footer-container, .site-footer) {
+	margin-block-start: 0;
 }

@@ -1,0 +1,102 @@
+@use "../base/mixins" as *;
+
+// Gravity Forms' own settings, pointed at the theme's. It prints its default colors on
+// every form, so these need !important to follow the theme and dark mode.
+.gform_wrapper.gform-theme--framework:not(.has-own-form-colors *) {
+	--gf-color-in-ctrl: var(--wp--preset--color--background) !important;
+	--gf-color-in-ctrl-contrast: var(--wp--preset--color--foreground) !important;
+	--gf-color-in-ctrl-dark: var(--wp--preset--color--foreground) !important;
+	--gf-color-in-ctrl-dark-darker: var(--wp--preset--color--foreground) !important;
+	--gf-color-in-ctrl-light: var(--wp--custom--color--card-border) !important;
+	--gf-color-in-ctrl-light-darker: var(--wp--custom--color--card-border) !important;
+	--gf-color-in-ctrl-light-lighter: var(--wp--preset--color--subtle) !important;
+	--gf-color-in-ctrl-primary: var(--wp--custom--button--color--background) !important;
+	--gf-color-in-ctrl-primary-contrast: var(--wp--custom--button--color--text) !important;
+	--gf-color-in-ctrl-primary-darker: var(--wp--custom--button--hover--color--background) !important;
+	--gf-color-out-ctrl-dark: currentcolor !important;
+	--gf-color-out-ctrl-dark-darker: currentcolor !important;
+	--gf-color-out-ctrl-light-darker: var(--wp--custom--color--card-border) !important;
+	--gf-color-primary: var(--wp--custom--button--color--background) !important;
+	--gf-color-primary-contrast: var(--wp--custom--button--color--text) !important;
+	--gf-color-primary-darker: var(--wp--custom--button--hover--color--background) !important;
+	--gf-ctrl-border-color: var(--wp--custom--form--border--color) !important;
+	--gf-ctrl-btn-color-hover-primary: var(--wp--custom--button--hover--color--text);
+	--gf-ctrl-label-color-primary: currentcolor !important;
+	--gf-ctrl-label-color-secondary: currentcolor !important;
+}
+
+.gform_wrapper.gform-theme--framework {
+	--gf-color-danger: var(--wp--custom--color--error);
+	--gf-ctrl-btn-font-size: var(--wp--custom--button--typography--font-size) !important;
+	--gf-ctrl-btn-font-weight: var(--wp--custom--button--typography--font-weight);
+	--gf-ctrl-btn-radius: var(--wp--custom--button--border--radius) !important;
+	--gf-ctrl-btn-shadow: none;
+	--gf-ctrl-btn-size: 44px !important;
+	--gf-ctrl-outline-color-focus: currentcolor;
+	--gf-ctrl-outline-style: dotted;
+	--gf-ctrl-outline-width-focus: 2px;
+	--gf-ctrl-radius: var(--wp--custom--form--border--radius) !important;
+	--gf-ctrl-shadow: none;
+	--gf-ctrl-size: 48px !important;
+	--gf-font-size-primary: var(--wp--custom--form--typography--font-size);
+	--gf-font-size-secondary: var(--wp--custom--form--label--typography--font-size);
+	--gf-font-size-tertiary: var(--wp--preset--font-size--small);
+	--gf-form-validation-bg-color: var(--wp--custom--color--error-background);
+	--gf-form-validation-border-color: var(--wp--custom--color--error);
+	--gf-form-validation-color: var(--wp--preset--color--foreground);
+	--gf-form-validation-shadow: none;
+}
+
+.gform_wrapper :is(.gfield_validation_message, .validation_message) {
+	background: none;
+	border: 0;
+	color: var(--wp--custom--color--error);
+	font-weight: 600;
+	padding: 0.25rem 0 0;
+}
+
+:root .gform_confirmation_message.gform_confirmation_message {
+	@include message(success);
+}
+
+.gform_wrapper .gform_footer input[type="submit"],
+.gform_wrapper .gform_page_footer .button {
+	min-height: 44px;
+}
+
+// The older Gravity theme writes its own reds, which are too dark for dark mode.
+.gform_wrapper.gform_wrapper.gravity-theme {
+
+	:is(.gfield_required, .gfield_error :is(label, legend, .gfield_label)) {
+		color: var(--wp--custom--color--error);
+	}
+
+	:is(.gfield_validation_message, .validation_message) {
+		background: none;
+		border: 0;
+		color: var(--wp--custom--color--error);
+		padding: 0.25rem 0;
+	}
+
+	.gfield_error [aria-invalid="true"] {
+		border-color: var(--wp--custom--color--error);
+	}
+
+	.gform_validation_errors {
+		@include message(error);
+		box-shadow: none;
+		padding-inline-start: 3rem;
+
+		:is(h2, ol, a, li) {
+			color: inherit;
+		}
+
+		.gform-icon {
+			color: var(--wp--custom--color--error);
+		}
+	}
+
+	:is(input:not([type="checkbox"], [type="radio"], [type="submit"]), select) {
+		min-height: 44px;
+	}
+}
