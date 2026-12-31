@@ -40,6 +40,15 @@ Buttons, links, cards, menus, tabs and accordions respond the same way everywher
 
 Link a button to `#copy-link` to make it copy the page's address.
 
+## Patterns and templates
+
+Patterns are in six groups in the inserter: heroes and page headers, layouts, sections, posts and news, stories, and whole pages. A whole page is made of the other patterns, so changing one changes both.
+
+- Heroes and page headers hold the page's only level 1 heading. The default page template has no title for that reason; choose "Page with title" for plain pages.
+- Posts have three layouts: the default, "full-width image" and "with sidebar".
+- Buttons link to `#contact` and `#prices`. Those sections have matching anchors, or change the links.
+- Topic tiles and case studies use Categories. Pick another taxonomy or post type in the block's settings.
+
 ## Releasing
 
 Set the version in `style.css` and `package.json`, run `npm run check`, then `npm run zip`.
