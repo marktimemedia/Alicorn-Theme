@@ -23,11 +23,6 @@ $stacked: ":is(.wp-block-navigation.is-vertical, .wp-block-navigation__responsiv
 		text-decoration: inherit;
 	}
 
-	// WordPress's current page style only covers the page itself, not the menu it's in.
-	:where(.current-menu-ancestor) > .wp-block-navigation-item__content {
-		font-weight: var(--wp--custom--navigation--current--font-weight);
-	}
-
 	:where(.current-menu-item) > .wp-block-navigation__submenu-container {
 		font-weight: var(--wp--custom--tokens--font-weight--navigation);
 		text-decoration: none;
@@ -51,6 +46,11 @@ $stacked: ":is(.wp-block-navigation.is-vertical, .wp-block-navigation__responsiv
 		background-color: transparent;
 		cursor: pointer;
 		font: inherit;
+	}
+
+	// WordPress's current page style only covers the page itself, not the menu it's in. Has to come after the font reset above.
+	:where(.current-menu-ancestor) > .wp-block-navigation-item__content {
+		font-weight: var(--wp--custom--navigation--current--font-weight);
 	}
 
 	// The arrow sits on top of the button that opens the submenu, so clicking either works.

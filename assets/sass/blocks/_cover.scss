@@ -15,7 +15,8 @@
 	--alicorn-link: currentcolor;
 	--alicorn-link-hover: currentcolor;
 
-	a:where(:not(.wp-element-button)) {
+	// Leaves alone a link color someone picked for a block in here.
+	a:where(:not(.wp-element-button, .has-link-color *)) {
 		color: var(--alicorn-link);
 
 		&:hover {

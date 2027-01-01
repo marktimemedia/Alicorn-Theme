@@ -130,3 +130,8 @@ $notices: (
 	background-color: var(--wp--custom--button--color--background);
 	color: var(--wp--custom--button--color--text);
 }
+
+// WooCommerce expects a palette color called "base" to be the page background. Ours is a gray.
+.wc-block-components-order-summary .wc-block-components-order-summary-item__quantity.wc-block-components-order-summary-item__quantity span {
+	color: var(--wp--preset--color--background);
+}
