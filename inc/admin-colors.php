@@ -62,6 +62,18 @@ function alicorn_admin_colors() {
 }
 
 /**
+ * Use Default for people whose color scheme is gone, like one from a plugin that was removed.
+ *
+ * @param string|false $scheme The saved color scheme.
+ * @return string|false
+ */
+function alicorn_missing_admin_scheme( $scheme ) {
+	global $_wp_admin_css_colors;
+	return $scheme && $_wp_admin_css_colors && ! isset( $_wp_admin_css_colors[ $scheme ] ) ? 'modern' : $scheme;
+}
+add_filter( 'get_user_option_admin_color', 'alicorn_missing_admin_scheme' );
+
+/**
  * Load the colors in the admin and on the login page.
  */
 function alicorn_enqueue_admin_colors() {
