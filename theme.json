@@ -1032,7 +1032,7 @@
 					"textDecoration": "underline",
 					"border": {
 						"color": "var(--wp--custom--color--card-border)",
-						"radius": "var(--wp--custom--tokens--border-radius--card)",
+						"radius": "0",
 						"style": "solid",
 						"width": "1px"
 					},

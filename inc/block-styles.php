@@ -19,6 +19,7 @@ function alicorn_register_block_styles() {
 		'core/navigation'  => array(
 			'alicorn-megamenu' => __( 'Mega menu', 'alicorn' ),
 			'section-menu'     => __( 'Section menu (vertical)', 'alicorn' ),
+			'top-level'        => __( 'Top level only', 'alicorn' ),
 		),
 		'core/post-author' => array(
 			'post-author-icon' => __( 'With icon', 'alicorn' ),

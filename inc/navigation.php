@@ -46,7 +46,7 @@ add_filter( 'render_block_core/navigation', 'alicorn_load_mobile_menu_script' );
 
 /**
  * Submenus open on click unless a menu says otherwise. assets/js/editor/index.js does the same for the editor.
- * Submenus also need to know their menu's style, for alicorn_open_megamenu_columns().
+ * Submenus also need to know their menu's style, for alicorn_open_submenus().
  *
  * @param array $metadata Block metadata.
  * @return array
@@ -58,7 +58,7 @@ function alicorn_navigation_metadata( $metadata ) {
 		$metadata['attributes']['submenuVisibility']['default'] = 'click';
 		$metadata['providesContext']['className']               = 'className';
 	}
-	if ( 'core/navigation-submenu' === $name ) {
+	if ( in_array( $name, array( 'core/navigation-submenu', 'core/page-list' ), true ) ) {
 		$metadata['usesContext'][] = 'className';
 	}
 	return $metadata;
@@ -66,21 +66,27 @@ function alicorn_navigation_metadata( $metadata ) {
 add_filter( 'block_type_metadata', 'alicorn_navigation_metadata' );
 
 /**
- * In a mega menu, submenus inside the panel are columns: a heading with its links always showing.
+ * Two menu styles have nothing to open, so their parent items shouldn't be buttons. In a mega
+ * menu, submenus inside the panel are columns. In a top level only menu, submenus are hidden.
  *
  * @param array         $context      Block context.
  * @param array         $parsed_block Block being rendered.
  * @param WP_Block|null $parent_block Block it's in.
  * @return array
  */
-function alicorn_open_megamenu_columns( $context, $parsed_block, $parent_block ) {
-	if (
-		'core/navigation-submenu' === $parsed_block['blockName']
+function alicorn_open_submenus( $context, $parsed_block, $parent_block ) {
+	$name  = $parsed_block['blockName'];
+	$style = $context['className'] ?? '';
+
+	$is_column    = 'core/navigation-submenu' === $name
 		&& 'core/navigation-submenu' === ( $parent_block->name ?? '' )
-		&& str_contains( $context['className'] ?? '', 'is-style-alicorn-megamenu' )
-	) {
+		&& str_contains( $style, 'is-style-alicorn-megamenu' );
+	$is_top_level = in_array( $name, array( 'core/navigation-submenu', 'core/page-list' ), true )
+		&& str_contains( $style, 'is-style-top-level' );
+
+	if ( $is_column || $is_top_level ) {
 		$context['submenuVisibility'] = 'always';
 	}
 	return $context;
 }
-add_filter( 'render_block_context', 'alicorn_open_megamenu_columns', 10, 3 );
+add_filter( 'render_block_context', 'alicorn_open_submenus', 10, 3 );

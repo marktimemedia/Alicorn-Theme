@@ -46,7 +46,7 @@
 <h2 class="wp-block-heading has-intermediate-font-size"><?php esc_html_e( 'Explore', 'alicorn' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"submenuVisibility":"always","overlayMenu":"never","ariaLabel":"<?php esc_attr_e( 'Footer', 'alicorn' ); ?>","layout":{"type":"flex","orientation":"vertical"}} /--></div>
+<!-- wp:navigation {"submenuVisibility":"always","overlayMenu":"never","className":"is-style-top-level","ariaLabel":"<?php esc_attr_e( 'Footer', 'alicorn' ); ?>","layout":{"type":"flex","orientation":"vertical"}} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"metadata":{"name":"Social"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}}} -->

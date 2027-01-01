@@ -1,5 +1,5 @@
 /**
- * Keyboard focus in the mobile menu, and tapping beside the drawer to close it.
+ * Keyboard focus in menus, and tapping beside the drawer to close it.
  *
  * WordPress notes the first and last links when the menu opens, so its focus loop is
  * wrong once a submenu changes what's visible. It also closes a submenu when focus
@@ -10,6 +10,15 @@ const FOCUSABLE =
 	'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex^="-"])';
 
 const getMenu = ( target ) => target.closest?.( MENU );
+
+// The whole dropdown a link is in, however deep.
+const getDropdown = ( target ) => {
+	let item = target.closest?.( '.wp-block-navigation .has-child' );
+	while ( item?.parentElement.closest( '.has-child' ) ) {
+		item = item.parentElement.closest( '.has-child' );
+	}
+	return item;
+};
 const close = ( menu ) =>
 	menu
 		.querySelector(
@@ -53,8 +62,8 @@ document.addEventListener(
 document.addEventListener(
 	'focusout',
 	( event ) => {
-		const menu = getMenu( event.target );
-		if ( menu?.contains( event.relatedTarget ) ) {
+		const menu = getMenu( event.target ) ?? getDropdown( event.target );
+		if ( event.relatedTarget && menu?.contains( event.relatedTarget ) ) {
 			event.stopPropagation();
 		}
 	},

@@ -15,7 +15,7 @@
 <p class="has-small-font-size">© Site name</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:navigation {"submenuVisibility":"always","overlayMenu":"never","ariaLabel":"<?php esc_attr_e( 'Footer', 'alicorn' ); ?>","layout":{"type":"flex"}} -->
+<!-- wp:navigation {"submenuVisibility":"always","overlayMenu":"never","className":"is-style-top-level","ariaLabel":"<?php esc_attr_e( 'Footer', 'alicorn' ); ?>","layout":{"type":"flex"}} -->
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Privacy', 'alicorn' ); ?>","url":"#","kind":"custom"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Accessibility', 'alicorn' ); ?>","url":"#","kind":"custom"} /-->
