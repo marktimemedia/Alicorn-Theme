@@ -1,0 +1,367 @@
+// WordPress's Default color scheme with the site's accent, set in inc/admin-colors.php. Grays
+// and the blue of info notices stay WordPress's own. Most of the admin follows
+// --wp-admin-theme-color. The rest of this file is the blues WordPress still writes out. Those
+// selectors match WordPress's, so they can go when it moves to variables (core ticket 49930).
+
+// Themes aren't meant to set --wpds-* tokens, but the editors offer no other way to change their blue.
+/* stylelint-disable plugin-wpds/no-setting-wpds-custom-properties */
+@mixin accent($important: null) {
+	--wp-admin-theme-color: var(--alicorn-admin-accent) #{$important};
+	--wp-admin-theme-color--rgb: var(--alicorn-admin-accent-rgb) #{$important};
+	--wp-admin-theme-color-darker-10: var(--alicorn-admin-hover) #{$important};
+	--wp-admin-theme-color-darker-20: var(--alicorn-admin-active) #{$important};
+	--wpds-color-background-interactive-brand-strong: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-background-interactive-brand-strong-active: var(--alicorn-admin-hover) #{$important};
+	--wpds-color-background-interactive-brand-weak-active: rgba(var(--alicorn-admin-accent-rgb), 0.1) #{$important};
+	--wpds-color-background-thumb-brand: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-background-thumb-brand-active: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-foreground-interactive-brand: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-foreground-interactive-brand-active: var(--alicorn-admin-hover) #{$important};
+	--wpds-color-stroke-focus: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-stroke-interactive-brand: var(--alicorn-admin-accent) #{$important};
+	--wpds-color-stroke-interactive-brand-active: var(--alicorn-admin-hover) #{$important};
+	--wpds-color-stroke-surface-brand: rgba(var(--alicorn-admin-accent-rgb), 0.4) #{$important};
+	--wpds-color-stroke-surface-brand-strong: var(--alicorn-admin-accent) #{$important};
+}
+
+body.admin-color-modern {
+
+	@include accent;
+
+	// The editors write WordPress's blue inline, from a fixed list in their JavaScript.
+	[data-wpds-corner-radius] {
+
+		@include accent(!important);
+	}
+
+	// The site editor's dark sidebar.
+	[data-wpds-root-provider] > [data-wpds-corner-radius] {
+		--wpds-color-foreground-interactive-brand: var(--alicorn-admin-highlight) !important;
+		--wpds-color-foreground-interactive-brand-active: var(--alicorn-admin-highlight) !important;
+		--wpds-color-stroke-focus: var(--alicorn-admin-highlight) !important;
+		--wpds-color-stroke-interactive-brand: var(--alicorn-admin-highlight) !important;
+	}
+}
+
+/* stylelint-enable plugin-wpds/no-setting-wpds-custom-properties */
+
+a,
+.view-switch a:hover::before,
+.wp-core-ui :is(.wp-ui-text-highlight, .wp-ui-text-notification),
+.wp-pointer .wp-pointer-content h3::before,
+.theme-browser .theme.add-new-theme a:is(:hover, :focus) span::after {
+	color: var(--wp-admin-theme-color);
+}
+
+a:hover,
+a:active,
+a:focus,
+.wp-core-ui input[type="reset"]:is(:hover, :active) {
+	color: var(--wp-admin-theme-color-darker-10);
+}
+
+// Solid color behind white text.
+.wp-core-ui :is(.wp-ui-highlight, .wp-ui-notification),
+.wp-pointer .wp-pointer-content h3,
+.media-item .bar,
+.media-progress-bar div,
+.attachment.details .check,
+.theme-browser .theme.active .theme-name,
+.theme-browser .theme.add-new-theme a:is(:hover, :focus)::after,
+.widgets-chooser li.widgets-chooser-selected,
+body.more-filters-opened .more-filters:is(:hover, :focus),
+#collapse-button:is(:hover, :focus),
+.folded #adminmenu li.current.menu-top,
+#adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins),
+#adminmenu a:hover,
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus-visible,
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head {
+	background-color: var(--alicorn-admin-fill);
+}
+
+.wp-pointer .wp-pointer-content h3 {
+	border-color: var(--alicorn-admin-fill);
+}
+
+.wp-pointer:is(.wp-pointer-top, .wp-pointer-undefined) :is(.wp-pointer-arrow, .wp-pointer-arrow-inner) {
+	border-bottom-color: var(--alicorn-admin-fill);
+}
+
+// Links on the dark menu and toolbar.
+#adminmenu .wp-submenu a:is(:hover, :focus),
+#adminmenu .wp-has-current-submenu .wp-submenu a:is(:hover, :focus),
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a:is(:hover, :focus),
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a:is(:hover, :focus),
+#adminmenu .wp-submenu li.current a:is(:hover, :focus),
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a:is(:hover, :focus),
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a:is(:hover, :focus) {
+	color: var(--alicorn-admin-highlight);
+}
+
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojs .ab-top-menu > li.menupop:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.menupop.hover > .ab-item,
+#wpadminbar > #wp-toolbar li:hover span.ab-label,
+#wpadminbar > #wp-toolbar li.hover span.ab-label,
+#wpadminbar > #wp-toolbar :focus span.ab-label,
+#wpadminbar:not(.mobile) li:hover .ab-icon,
+#wpadminbar:not(.mobile) li:hover .ab-item::before,
+#wpadminbar:not(.mobile) li:hover .ab-item::after,
+#wpadminbar .quicklinks .menupop ul li a:hover,
+#wpadminbar .quicklinks .menupop ul li a:focus,
+#wpadminbar .quicklinks .menupop ul li a:hover strong,
+#wpadminbar .quicklinks .menupop ul li a:focus strong,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a,
+#wpadminbar .quicklinks .menupop.hover ul li a:hover,
+#wpadminbar .quicklinks .menupop.hover ul li a:focus,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:focus,
+#wpadminbar li:hover .ab-icon,
+#wpadminbar li:hover .ab-item::before,
+#wpadminbar li a:focus .ab-icon,
+#wpadminbar li .ab-item:focus::before,
+#wpadminbar li .ab-item:focus .ab-icon,
+#wpadminbar li.hover .ab-icon,
+#wpadminbar li.hover .ab-item::before,
+#wpadminbar li #adminbarsearch.adminbar-focused .ab-icon,
+#wpadminbar.mobile .quicklinks .ab-item:focus::before,
+#wpadminbar.mobile .quicklinks .ab-item:hover::before,
+#wpadminbar.mobile .quicklinks a:hover .ab-icon,
+#wpadminbar .quicklinks li a:hover .blavatar,
+#wpadminbar .quicklinks li a:focus .blavatar,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a .blavatar,
+#wpadminbar .menupop .menupop > .ab-item:hover::before,
+#wpadminbar.mobile .quicklinks .hover .ab-icon,
+#wpadminbar.mobile .quicklinks .hover .ab-item::before,
+#wpadminbar #wp-admin-bar-user-info a:hover .howdy,
+#wpadminbar #wp-admin-bar-user-info a:focus .howdy,
+#wpadminbar #wp-admin-bar-user-info a:hover .display-name,
+#wpadminbar #wp-admin-bar-user-info a:focus .display-name,
+#wpadminbar #wp-admin-bar-user-info a:hover .username,
+#wpadminbar #wp-admin-bar-user-info a:focus .username {
+	color: var(--alicorn-admin-highlight);
+}
+
+#wpadminbar a:focus,
+#wpadminbar .ab-item[tabindex="0"]:focus {
+	outline-color: var(--alicorn-admin-highlight);
+}
+
+// Selected files in the media library.
+.details.attachment {
+	box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 7px var(--wp-admin-theme-color);
+}
+
+.attachment.details .check {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--wp-admin-theme-color);
+}
+
+.media-selection .attachment.selection.details .thumbnail {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-theme-color);
+}
+
+// Toolbar notice, and the menu button on phones.
+#wpadminbar #wp-admin-bar-recovery-mode,
+.wp-responsive-open div#wp-responsive-toggle a {
+	background-color: var(--alicorn-admin-fill);
+}
+
+#wpadminbar:not(.mobile) .ab-top-menu > #wp-admin-bar-recovery-mode:hover {
+	background-color: var(--alicorn-admin-hover);
+}
+
+.nav-menus-php .item-edit:focus::before,
+.wp-core-ui .customize-screen-options-toggle:focus::before,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:focus::before,
+.wp-core-ui.wp-customizer button:focus .toggle-indicator::before,
+.wp-core-ui .menu-item-bar .item-delete:focus::before,
+.wp-core-ui #available-menu-items .item-add:focus::before,
+.wp-core-ui #customize-save-button-wrapper .save:focus,
+.wp-core-ui #publish-settings:focus,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:hover .collapse-sidebar-arrow,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:focus .collapse-sidebar-arrow {
+	box-shadow: 0 0 2px 2px var(--wp-admin-theme-color);
+}
+
+// Customizer.
+.wp-core-ui #customize-controls .control-section:hover > .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:hover,
+.wp-core-ui #customize-controls .control-section.open .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:focus,
+.wp-core-ui .customize-controls-close:focus,
+.wp-core-ui .customize-controls-close:hover,
+.wp-core-ui .customize-controls-preview-toggle:focus,
+.wp-core-ui .customize-controls-preview-toggle:hover,
+.wp-core-ui .customize-panel-back:hover,
+.wp-core-ui .customize-panel-back:focus,
+.wp-core-ui .customize-section-back:hover,
+.wp-core-ui .customize-section-back:focus,
+.wp-core-ui .customize-screen-options-toggle:hover,
+.wp-core-ui .customize-screen-options-toggle:active,
+.wp-core-ui .customize-screen-options-toggle:focus,
+.wp-core-ui .active-menu-screen-options .customize-screen-options-toggle,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:hover,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:active,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:focus,
+.wp-core-ui #customize-controls .customize-info.open .customize-help-toggle,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:focus,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:hover,
+.wp-core-ui .control-panel-themes .customize-themes-section-title:focus,
+.wp-core-ui .control-panel-themes .customize-themes-section-title:hover,
+.wp-core-ui .control-panel-themes .customize-themes-section-title.selected,
+.wp-core-ui #customize-theme-controls .control-section:hover > .accordion-section-title::after,
+.wp-core-ui #customize-theme-controls .control-section .accordion-section-title:hover::after,
+.wp-core-ui #customize-theme-controls .control-section.open .accordion-section-title::after,
+.wp-core-ui #customize-theme-controls .control-section .accordion-section-title:focus::after,
+.wp-core-ui #customize-outer-theme-controls .control-section:hover > .accordion-section-title::after,
+.wp-core-ui #customize-outer-theme-controls .control-section .accordion-section-title:hover::after,
+.wp-core-ui #customize-outer-theme-controls .control-section.open .accordion-section-title::after,
+.wp-core-ui #customize-outer-theme-controls .control-section .accordion-section-title:focus::after,
+.wp-core-ui .wp-full-overlay-footer .devices button:hover::before,
+.wp-core-ui .wp-full-overlay-footer .devices button:focus::before,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:hover,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:focus,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .close:focus,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .close:hover,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .right:focus:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .right:hover:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .left:focus:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .left:hover:not(.disabled) {
+	color: var(--wp-admin-theme-color);
+}
+
+.wp-core-ui #customize-controls .control-section:hover > .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:hover,
+.wp-core-ui #customize-controls .control-section.open .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:focus,
+.wp-core-ui .customize-panel-back:hover,
+.wp-core-ui .customize-panel-back:focus,
+.wp-core-ui .customize-section-back:hover,
+.wp-core-ui .customize-section-back:focus,
+.wp-core-ui .control-panel-themes .customize-themes-section-title:focus,
+.wp-core-ui .control-panel-themes .customize-themes-section-title:hover {
+	border-left-color: var(--wp-admin-theme-color);
+}
+
+.wp-core-ui .customize-controls-close:focus,
+.wp-core-ui .customize-controls-close:hover,
+.wp-core-ui .customize-controls-preview-toggle:focus,
+.wp-core-ui .customize-controls-preview-toggle:hover {
+	border-top-color: var(--wp-admin-theme-color);
+}
+
+.wp-core-ui .wp-full-overlay-footer .devices button:focus,
+.wp-core-ui .wp-full-overlay-footer .devices button.active:hover,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .close:focus,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .close:hover,
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .right:focus:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .right:hover:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .left:focus:not(.disabled),
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .left:hover:not(.disabled) {
+	border-bottom-color: var(--wp-admin-theme-color);
+}
+
+.wp-core-ui .customize-control .attachment-media-view .button-add-media:focus {
+	border-color: var(--wp-admin-theme-color);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+}
+
+.wp-core-ui .control-panel-themes .theme-section .customize-themes-section-title.selected::after {
+	background: var(--wp-admin-theme-color);
+}
+
+// Blues in other admin stylesheets that the color schemes skip. Some load later, so these
+// need the scheme's class to win.
+.admin-color-modern {
+
+	.bulk-selection .bulk-select-button,
+	.no-js.nav-menus-php .item-edit,
+	.wrap .add-new-h2,
+	.wp-link-preview a,
+	.wp-auth-check-close:is(:hover, :focus) {
+		border-color: currentcolor;
+		color: var(--wp-admin-theme-color);
+	}
+
+	label.bulk-select-button:is(:hover, :active, :focus-within),
+	input.bulk-select-switcher:focus + .bulk-select-button-label,
+	.wrap .add-new-h2:hover,
+	.page-title-action:focus,
+	a.post-format-icon:hover::before,
+	a:focus :is(.media-icon img, .plugin-icon, .gravatar),
+	[role="treeitem"] :is(a:focus, .folder-label.focus),
+	.ui-dialog-titlebar-close:is(:hover, :focus),
+	.mce-menubar .mce-menubtn:focus {
+		color: var(--wp-admin-theme-color-darker-10);
+	}
+
+	.theme-browser .theme .theme-installed,
+	.ac_results .ac_over,
+	.ac_over .ac_match,
+	a.post-com-count-approved:is(:hover, :focus) .comment-count-approved,
+	.mce-menu .mce-menu-item:is(:hover, :focus, .mce-selected, .mce-active.mce-menu-item-normal, .mce-active.mce-menu-item-preview),
+	.mce-btn.mce-primary:not(.mce-disabled) {
+		background: var(--wp-admin-theme-color);
+	}
+
+	.mce-btn.mce-primary:not(.mce-disabled) {
+		border-color: var(--wp-admin-theme-color-darker-10);
+		box-shadow: none;
+		text-shadow: none;
+
+		&:is(:hover, :focus) {
+			background: var(--wp-admin-theme-color-darker-10);
+		}
+	}
+
+	a.post-com-count-approved:is(:hover, :focus)::after {
+		border-top-color: var(--wp-admin-theme-color);
+	}
+
+	.ac_results,
+	.ui-autocomplete,
+	.theme-overlay .screenshot.selected,
+	.drag-drop.drag-over #drag-drop-area,
+	.customize-control-header .header-view.selected::after {
+		border-color: var(--wp-admin-theme-color);
+	}
+
+	.ui-button:focus,
+	.wp-color-result:focus,
+	.mce-window .mce-btn:focus,
+	.media-widget-control .attachment-media-view .button-add-media:focus,
+	.background-position-control input[type="radio"]:focus ~ .button {
+		border-color: var(--wp-admin-theme-color);
+		box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+	}
+
+	.health-check-offscreen-nav .health-check-tab.active {
+		box-shadow: inset 3px 0 var(--wp-admin-theme-color);
+	}
+
+	.check-column .label-covers-full-cell:hover + input:not(:disabled) {
+		box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+	}
+
+	#adminmenu .wp-submenu a:focus-visible,
+	#wpadminbar .ab-top-menu > li.hover > .ab-item,
+	#wpadminbar .quicklinks .menupop.hover ul li div[tabindex]:is(:hover, :focus),
+	#wpadminbar .quicklinks .menupop .ab-sub-secondary > li > a:hover,
+	#wpadminbar .quicklinks .menupop .ab-sub-secondary > li .ab-item:focus a {
+		color: var(--alicorn-admin-highlight);
+	}
+
+	#adminmenu li.menu-top > a:focus-visible {
+		color: #fff;
+	}
+
+	#wpadminbar .screen-reader-shortcut {
+		color: var(--wp-admin-theme-color);
+	}
+}

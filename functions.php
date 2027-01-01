@@ -5,6 +5,6 @@
  * @package alicorn
  */
 
-foreach ( array( 'setup', 'assets', 'color-modes', 'motion', 'fonts', 'visitor-settings', 'navigation', 'block-bindings', 'block-patterns', 'block-styles', 'plugins' ) as $alicorn_file ) {
+foreach ( array( 'setup', 'assets', 'color-modes', 'admin-colors', 'motion', 'fonts', 'visitor-settings', 'navigation', 'block-bindings', 'block-patterns', 'block-styles', 'plugins' ) as $alicorn_file ) {
 	require_once __DIR__ . "/inc/$alicorn_file.php";
 }
