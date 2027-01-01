@@ -28,8 +28,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"60%"} -->
-<div class="wp-block-column" style="flex-basis:60%"><!-- wp:group {"metadata":{"name":"Steps"},"className":"alicorn-steps","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alicorn-steps"><!-- wp:group {"metadata":{"name":"Step"},"style":{"spacing":{"padding":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:group {"metadata":{"name":"Steps"},"className":"alicorn-steps has-reveal-children-up","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alicorn-steps has-reveal-children-up"><!-- wp:group {"metadata":{"name":"Step"},"style":{"spacing":{"padding":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"level": 3, "fontSize": "medium"} -->
 <h3 class="wp-block-heading has-medium-font-size"><?php esc_html_e( 'Listen', 'alicorn' ); ?></h3>
 <!-- /wp:heading -->

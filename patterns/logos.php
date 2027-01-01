@@ -14,8 +14,8 @@
 <p class="has-text-align-center"><?php esc_html_e( 'Trusted by teams like these', 'alicorn' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"name":"Logos"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":5,"minimumColumnWidth":"9rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","style":{}} -->
+<!-- wp:group {"metadata":{"name":"Logos"},"align":"wide","className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":5,"minimumColumnWidth":"9rem"}} -->
+<div class="wp-block-group alignwide has-reveal-children-up"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","style":{}} -->
 <figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder-logo.webp' ) ); ?>" alt="<?php esc_html_e( 'Company name', 'alicorn' ); ?>"/></figure>
 <!-- /wp:image -->
 

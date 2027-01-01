@@ -16,8 +16,8 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Numbers"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"Number"},"className":"is-style-card","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"Numbers"},"align":"wide","className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
+<div class="wp-block-group alignwide has-reveal-children-up"><!-- wp:group {"metadata":{"name":"Number"},"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"className":"alicorn-number","textColor":"primary-dark","fontSize":"xx-large"} -->
 <p class="alicorn-number has-primary-dark-color has-text-color has-xx-large-font-size"><?php esc_html_e( '1,250', 'alicorn' ); ?></p>
 <!-- /wp:paragraph -->

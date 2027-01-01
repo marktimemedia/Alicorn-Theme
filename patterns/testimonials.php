@@ -16,8 +16,8 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Quotes"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"Testimonial"},"className":"is-style-card","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"Quotes"},"align":"wide","className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group alignwide has-reveal-children-up"><!-- wp:group {"metadata":{"name":"Testimonial"},"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card"><!-- wp:paragraph {"textColor":"primary-dark"} -->
 <p class="has-primary-dark-color has-text-color"><?php echo wp_kses_post( __( '<span aria-hidden="true">★★★★★</span><span class="screen-reader-text">5 out of 5 stars</span>', 'alicorn' ) ); ?></p>
 <!-- /wp:paragraph -->

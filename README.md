@@ -34,7 +34,7 @@ Gravity Forms and WooCommerce styles only load on sites that use them.
 
 ## Motion
 
-Buttons, links, cards, menus, tabs and accordions respond the same way everywhere, using the timings in `settings.custom.motion`. Sections don't animate in until someone picks an entrance in the block's Animation panel. The editor stays still unless previews are on in its preview menu.
+Buttons, links, cards, menus, tabs and accordions respond the same way everywhere, using the timings in `settings.custom.motion`. In patterns, grids and lists come in one item at a time. Other sections stay still. Change, add or remove an entrance in the block's Animation panel. The editor stays still unless previews are on in its preview menu.
 
 `settings.custom.motion.show` sets the limit for the whole site: `all`, `small` (no entrances or page transitions) or `none`. Visitors who ask for reduced motion always get the still version.
 

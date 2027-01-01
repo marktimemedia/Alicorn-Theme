@@ -17,7 +17,7 @@
 <!-- /wp:group -->
 
 <!-- wp:terms-query {"termQuery":{"perPage":6,"taxonomy":"category","order":"desc","orderBy":"count","include":[],"hideEmpty":true,"showNested":false,"inherit":false},"align":"wide","className":"alicorn-topics"} -->
-<div class="wp-block-terms-query alignwide alicorn-topics"><!-- wp:term-template {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-terms-query alignwide alicorn-topics"><!-- wp:term-template {"className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 <!-- wp:term-name {"level":3,"isLink":true,"fontSize":"medium"} /-->
 <!-- /wp:term-template --></div>
 <!-- /wp:terms-query --></div>

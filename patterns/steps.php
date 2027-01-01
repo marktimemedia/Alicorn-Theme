@@ -16,8 +16,8 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Steps"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"Step"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"Steps"},"align":"wide","className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
+<div class="wp-block-group alignwide has-reveal-children-up"><!-- wp:group {"metadata":{"name":"Step"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"alicorn-number","textColor":"primary-dark","fontSize":"display"} -->
 <p class="alicorn-number has-primary-dark-color has-text-color has-display-font-size"><?php esc_html_e( '1', 'alicorn' ); ?></p>
 <!-- /wp:paragraph -->

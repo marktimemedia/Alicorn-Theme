@@ -20,8 +20,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Cards"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"Card"},"className":"is-style-card","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"Cards"},"align":"wide","className":"has-reveal-children-up","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group alignwide has-reveal-children-up"><!-- wp:group {"metadata":{"name":"Card"},"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card"><!-- wp:icon {"icon":"core/pencil","style":{"dimensions":{"width":"2.5rem"}},"textColor":"primary-dark"} /-->
 
 <!-- wp:heading {"level":3,"fontSize":"medium"} -->
