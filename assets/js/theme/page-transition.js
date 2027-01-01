@@ -12,10 +12,19 @@ window.addEventListener( 'pageswap', ( event ) => {
 	].find( ( figure ) => figure.querySelector( 'a' )?.href === url );
 
 	if ( image ) {
+		// On a post, the post's own image has the name already, and only one can.
+		const own = document.querySelectorAll(
+			'.content-header :is(.wp-block-post-featured-image, .wp-block-cover__image-background)'
+		);
+		own.forEach( ( element ) => {
+			element.style.viewTransitionName = 'none';
+		} );
 		image.style.viewTransitionName = 'alicorn-image';
 		// The page can be kept and shown again with the back button.
 		event.viewTransition.finished.finally( () => {
-			image.style.viewTransitionName = '';
+			[ image, ...own ].forEach( ( element ) => {
+				element.style.viewTransitionName = '';
+			} );
 		} );
 	}
 } );

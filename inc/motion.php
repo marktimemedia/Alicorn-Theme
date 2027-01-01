@@ -21,11 +21,14 @@ function alicorn_motion_level() {
  * device asks for less motion. Videos embedded from other sites can't be paused from here.
  *
  * @param string $content Rendered cover.
+ * @param array  $block   The cover block.
  * @return string
  */
-function alicorn_add_pause_button( $content ) {
-	$end = strrpos( $content, '</div>' );
-	if ( ! $end || ! preg_match( '/<video[^>]*wp-block-cover__video-background/', $content ) ) {
+function alicorn_add_pause_button( $content, $block ) {
+	// A cover inside this one adds its own button.
+	$is_video = 'video' === ( $block['attrs']['backgroundType'] ?? '' );
+	$end      = strrpos( $content, '</div>' );
+	if ( ! $is_video || ! $end || ! str_contains( $content, '<video' ) ) {
 		return $content;
 	}
 
@@ -38,7 +41,7 @@ function alicorn_add_pause_button( $content ) {
 	);
 	return substr_replace( $content, $button, $end, 0 );
 }
-add_filter( 'render_block_core/cover', 'alicorn_add_pause_button', 20 );
+add_filter( 'render_block_core/cover', 'alicorn_add_pause_button', 20, 2 );
 
 /**
  * A button linked to #copy-link copies the page's address.
@@ -51,7 +54,7 @@ function alicorn_copy_link_button( $content ) {
 	while ( $tags->next_tag( 'a' ) ) {
 		if ( '#copy-link' === $tags->get_attribute( 'href' ) ) {
 			// Without the script it's an ordinary link to this page.
-			$tags->set_attribute( 'href', (string) get_permalink() );
+			$tags->set_attribute( 'href', is_singular() ? (string) get_permalink( get_queried_object_id() ) : '' );
 			$tags->set_attribute( 'data-copied', __( 'Link copied', 'alicorn' ) );
 			$tags->set_attribute( 'data-failed', __( 'Couldn’t copy. Use the address bar.', 'alicorn' ) );
 		}

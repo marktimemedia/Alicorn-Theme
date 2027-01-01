@@ -28,15 +28,9 @@ if (
 			rootMargin: `100000px 0px ${ bottom } 0px`,
 		} );
 
-	const arriving = observe( ( entries ) => {
+	const reveal = ( elements ) => {
 		const seen = new Map();
-		entries.forEach( ( { isIntersecting, target } ) => {
-			if (
-				! isIntersecting ||
-				! target.classList.contains( 'will-reveal' )
-			) {
-				return;
-			}
+		elements.forEach( ( target ) => {
 			const { isParent, replays, counts } = details.get( target );
 			// Blocks that arrive together take turns.
 			const index = isParent ? ( seen.get( target.parentNode ) ?? 0 ) : 0;
@@ -53,7 +47,41 @@ if (
 				arriving.unobserve( target );
 			}
 		} );
-	}, '-10%' );
+	};
+
+	const arriving = observe(
+		( entries ) =>
+			reveal(
+				entries
+					.filter(
+						( { isIntersecting, target } ) =>
+							isIntersecting &&
+							target.classList.contains( 'will-reveal' )
+					)
+					.map( ( { target } ) => target )
+			),
+		'-10%'
+	);
+
+	// At the end of the page there's no scrolling left to bring the last blocks up.
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (
+				window.innerHeight + window.scrollY >=
+				root.scrollHeight - 2
+			) {
+				reveal(
+					targets
+						.map( ( { element } ) => element )
+						.filter( ( element ) =>
+							element.classList.contains( 'will-reveal' )
+						)
+				);
+			}
+		},
+		{ passive: true }
+	);
 
 	// Only blocks set to replay, and only once they're fully off the bottom of the screen.
 	const leaving = observe(
