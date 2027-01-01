@@ -93,3 +93,8 @@
 .content-comments:not(:has(.wp-block-comments-title, .wp-block-comment-template)) {
 	display: none;
 }
+
+// Comments are closed.
+.content-comments-form:not(:has(*)) {
+	display: none;
+}

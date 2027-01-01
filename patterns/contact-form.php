@@ -20,8 +20,14 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"58%"} -->
-<div class="wp-block-column" style="flex-basis:58%"><!-- wp:html -->
-<form class="alicorn-form" method="post">
+<div class="wp-block-column" style="flex-basis:58%"><!-- wp:group {"className":"is-style-note","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-note"><!-- wp:paragraph -->
+<p><?php esc_html_e( 'This form is a sample and doesn’t send anything. Replace it, and this note, with a form from your form plugin.', 'alicorn' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<form class="alicorn-form">
 	<div class="alicorn-form__field">
 		<label for="contact-name"><?php esc_html_e( 'Your name', 'alicorn' ); ?></label>
 		<input id="contact-name" name="contact-name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
@@ -49,7 +55,7 @@
 		<input id="contact-news" name="contact-news" type="checkbox">
 		<label for="contact-news"><?php esc_html_e( 'Send me the occasional newsletter', 'alicorn' ); ?></label>
 	</div>
-	<div><button type="submit" class="wp-element-button"><?php esc_html_e( 'Send message', 'alicorn' ); ?></button></div>
+	<div><button type="button" class="wp-element-button"><?php esc_html_e( 'Send message', 'alicorn' ); ?></button></div>
 </form>
 <!-- /wp:html --></div>
 <!-- /wp:column --></div>
