@@ -8,3 +8,9 @@ img {
 :where(figure) {
 	margin: 0 0 var(--wp--custom--gap--vertical);
 }
+
+// Classic content has fixed widths.
+iframe,
+.wp-caption {
+	max-width: 100%;
+}

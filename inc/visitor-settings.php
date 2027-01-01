@@ -9,12 +9,14 @@
  * Apply saved choices before the page paints, so dark pages don't flash white.
  */
 function alicorn_print_visitor_settings() {
-	$level = alicorn_motion_level();
+	$level  = alicorn_motion_level();
+	$scheme = wp_get_global_settings( array( 'custom', 'colorScheme' ) );
 	wp_print_inline_script_tag(
 		"(function(r){var s={};try{s=JSON.parse(localStorage.getItem('alicorn-display'))||{}}catch(e){}"
 		. "var q=matchMedia('(prefers-reduced-motion: reduce)'),d=r.dataset;"
 		. 'window.alicornDisplay=function(n){if(n)s=n;'
-		. 's.appearance?d.appearance=s.appearance:delete d.appearance;'
+		// A saved choice doesn't apply on a site that's always light or always dark.
+		. ( 'light dark' === $scheme ? 's.appearance?d.appearance=s.appearance:delete d.appearance;' : '' )
 		. 's.contrast?d.contrast=s.contrast:delete d.contrast;'
 		. ( 'none' === $level ? "d.motion='reduced';" : "d.motion=s.motion||(q.matches?'reduced':'full');" )
 		. ( 'all' === $level ? '' : "d.entrances='off';" )

@@ -197,18 +197,26 @@ function alicorn_enqueue_color_modes() {
 	$pairs  = alicorn_color_pairs();
 	$colors = alicorn_color_declarations( $pairs );
 	$more   = alicorn_color_declarations( alicorn_more_contrast( $pairs ) );
+	$scheme = wp_get_global_settings( array( 'custom', 'colorScheme' ) );
 
 	if ( is_admin() ) {
 		// Until someone previews dark mode, the editor uses WordPress's own colors,
 		// so palette changes in the Site Editor show at once.
 		$css = ":root:root[data-appearance=dark]{color-scheme:dark;$colors}"
 			. ":root:root[data-contrast=more]{{$more}}";
+		if ( 'dark' === $scheme ) {
+			$css = ":root:root{color-scheme:dark;$colors}$css";
+		}
 	} else {
 		$css = ":root:root{color-scheme:var(--wp--custom--color-scheme);$colors}"
 			. ':root:root[data-appearance=light]{color-scheme:light}'
 			. ':root:root[data-appearance=dark]{color-scheme:dark}'
 			. ":root:root[data-contrast=more]{{$more}}"
 			. "@media (prefers-contrast:more){:root:root:not([data-contrast]){{$more}}}";
+	}
+
+	if ( 'dark' === $scheme ) {
+		$css .= ':root{--alicorn-picked-scheme:dark}';
 	}
 
 	wp_register_style( 'alicorn-colors', false, array(), wp_get_theme()->get( 'Version' ) );

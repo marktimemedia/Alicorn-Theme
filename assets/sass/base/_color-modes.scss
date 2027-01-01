@@ -32,3 +32,13 @@ a:not(.wp-element-button) {
 		}
 	}
 }
+
+// A custom color someone picked can't change for dark mode, so nothing on it changes either.
+// --alicorn-picked-scheme is the mode it was picked in, from inc/color-modes.php.
+.has-background:is([style*="background-color:"], [style*="background:"]) {
+	color-scheme: var(--alicorn-picked-scheme, light);
+}
+
+:where(.has-background:is([style*="background-color:"], [style*="background:"]):not(.has-text-color, .wp-element-button, .is-style-section-bold *, .wp-block-cover *)) {
+	color: var(--wp--preset--color--foreground);
+}

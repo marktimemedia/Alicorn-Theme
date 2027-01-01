@@ -46,6 +46,12 @@
 			}
 		}
 
+		// Other links and buttons stay above the heading's, so they can be clicked.
+		:is(a, button, input, select, textarea, summary):not(:is(h2, h3, h4) a) {
+			position: relative;
+			z-index: 1;
+		}
+
 		&:hover :is(h2, h3, h4) a {
 			text-decoration-color: currentcolor;
 		}
@@ -71,7 +77,27 @@
 	}
 }
 
-// Buttons on a bold section flip to light ones.
+// What bold sections and covers change for the buttons on them.
+$flipped: (
+	button--border--color,
+	button--color--background,
+	button--color--text,
+	button--hover--border--color,
+	button--hover--color--background,
+	button--hover--color--text,
+	button--active--color--background,
+	button--active--color--text,
+	button--outline--border--color,
+	button--outline--color--text
+);
+
+:root {
+	@each $name in $flipped {
+		--alicorn-page--#{$name}: var(--wp--custom--#{$name});
+	}
+}
+
+// Buttons and links on a bold section flip to light ones.
 .is-style-section-bold {
 	--wp--custom--button--border--color: var(--wp--custom--color--interactive-reverse);
 	--wp--custom--button--color--background: var(--wp--custom--color--interactive-reverse);
@@ -84,13 +110,33 @@
 	--wp--custom--button--outline--border--color: var(--wp--preset--color--background);
 	--wp--custom--button--outline--color--text: var(--wp--preset--color--background);
 
+	--alicorn-link: var(--wp--preset--color--background);
+	--alicorn-link-hover: var(--wp--preset--color--primary-lighter);
+
 	a:where(:not(.wp-element-button)) {
-		color: inherit;
+		color: var(--alicorn-link);
 
 		&:hover {
-			color: var(--wp--preset--color--primary-lighter);
+			color: var(--alicorn-link-hover);
 		}
 	}
+}
+
+// Light boxes flip back, so they look the same wherever they are.
+.is-style-card,
+.is-style-note,
+.is-style-section-panel,
+.is-style-section-brand-panel {
+	--alicorn-link: var(--wp--custom--color--interactive-text);
+	--alicorn-link-hover: var(--wp--custom--color--interactive-text-hover);
+
+	@each $name in $flipped {
+		--wp--custom--#{$name}: var(--alicorn-page--#{$name});
+	}
+}
+
+:where(.is-style-section-bold, .wp-block-cover) :is(.is-style-card, .is-style-note, .is-style-section-panel, .is-style-section-brand-panel) :is(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
 }
 
 // Sticky blocks sit below the header when it's showing.

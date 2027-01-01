@@ -67,6 +67,13 @@ for ( const [ , slug, body ] of read(
 	);
 }
 
+// The ones light boxes set back to the page's own.
+const group = read( 'assets/sass/blocks/_group.scss' );
+const flipped = group
+	.match( /\$flipped: \(([^)]+)\)/ )[ 1 ]
+	.split( ',' )
+	.map( ( name ) => `--wp--custom--${ name.trim() }` );
+
 const parse = ( color ) => {
 	if ( /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test( color ) ) {
 		const [ r, g, b, a = 255 ] = color
@@ -285,6 +292,36 @@ for ( const mode of [ 'light', 'dark' ] ) {
 					background,
 					scope,
 					edge
+				);
+			}
+		}
+
+		// Light boxes on a bold section, where text, links and buttons have to flip back.
+		const bold = sections.find( ( { slug } ) => slug === 'section-bold' );
+		for ( const box of sections.filter(
+			( section ) => section.slug && section !== bold
+		) ) {
+			const scope = Object.fromEntries(
+				Object.entries( sectionVariables[ bold.slug ] ).filter(
+					( [ name ] ) => ! flipped.includes( name )
+				)
+			);
+			const { background, text: color } = box.styles.color;
+			for ( const [ name, style ] of [
+				[ 'text', { color: { text: color } } ],
+				[ 'link', styles.elements.link ],
+				[ 'button', styles.elements.button ],
+				[
+					'outline button',
+					styles.blocks[ 'core/button' ].variations.outline,
+				],
+			] ) {
+				checkStyles(
+					`${ box.title } in Bold, ${ name }`,
+					style,
+					{ background, text: color },
+					background,
+					scope
 				);
 			}
 		}

@@ -5,12 +5,36 @@
 	color: var(--wp--preset--color--background);
 }
 
-// A photo stays the same in dark mode, so the text and buttons on it do too.
+:where(.wp-block-cover.is-light:not(.has-text-color)) {
+	color: var(--wp--preset--color--foreground);
+}
+
+// Links and outline buttons match the text, whatever the cover's color is.
+.wp-block-cover {
+	--wp--custom--button--outline--color--text: currentcolor;
+	--alicorn-link: currentcolor;
+	--alicorn-link-hover: currentcolor;
+
+	a:where(:not(.wp-element-button)) {
+		color: var(--alicorn-link);
+
+		&:hover {
+			color: var(--alicorn-link-hover);
+		}
+	}
+}
+
+// A custom color stays the same in dark mode, so what's on it does too. Photos are in base/_color-modes.scss.
+.alicorn-hero,
+.is-style-cover-photo,
+.wp-block-cover:has(> .wp-block-cover__background:not([class*="-background-color"], [class*="-gradient-background"])) {
+	color-scheme: light;
+}
+
 .alicorn-hero,
 .is-style-cover-photo {
 	--wp--custom--button--outline--border--color: var(--wp--preset--color--background);
 	--wp--custom--button--outline--color--text: var(--wp--preset--color--background);
-	color-scheme: light;
 }
 
 // A gradient fades out, so it gets a flat layer too. Long titles stay readable on pale photos.
