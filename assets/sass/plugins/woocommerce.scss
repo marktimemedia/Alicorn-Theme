@@ -135,3 +135,75 @@ $notices: (
 .wc-block-components-order-summary .wc-block-components-order-summary-item__quantity.wc-block-components-order-summary-item__quantity span {
 	color: var(--wp--preset--color--background);
 }
+
+// Product grids: buttons line up along the bottom of each row.
+.wc-block-product-template:is(.wc-block-product-template__responsive, .is-flex-container) > .wc-block-product,
+.woocommerce ul.products > li.product {
+	display: flex;
+	flex-direction: column;
+}
+
+.wc-block-product > .wc-block-components-product-button,
+.woocommerce ul.products > li.product > .button {
+	margin-block-start: auto;
+}
+
+// Classic lists, like related products, are floats, which can't share a height.
+.woocommerce ul.products {
+	display: flex;
+	flex-wrap: wrap;
+
+	&::before,
+	&::after {
+		display: none;
+	}
+
+	> li.product > .button {
+		align-self: flex-start;
+	}
+
+	// WooCommerce goes to two columns here.
+	@media (max-width: 768px) {
+		justify-content: space-between;
+	}
+}
+
+// Product images zoom inside their frame, like post images.
+.wc-block-product .wc-block-components-product-image a {
+	border-radius: inherit;
+	display: block;
+	overflow: hidden;
+}
+
+.wc-block-product .wc-block-components-product-image img {
+
+	@include motion-ok {
+		transition: scale var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+	}
+}
+
+.wc-block-product:has(:is(.wc-block-components-product-image, .wp-block-post-title) a:hover) .wc-block-components-product-image img {
+
+	@include motion-ok {
+		scale: 1.04;
+	}
+}
+
+// Classic images have no frame, so the picture zooms inside its own box. Browsers that can't do that leave it still.
+.woocommerce ul.products > li.product .woocommerce-loop-product__link {
+
+	img {
+
+		@include motion-ok {
+			object-view-box: inset(0);
+			transition: object-view-box var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+		}
+	}
+
+	&:hover img {
+
+		@include motion-ok {
+			object-view-box: inset(2%);
+		}
+	}
+}

@@ -30,3 +30,8 @@
 :root .content-body {
 	margin-block-start: 0;
 }
+
+// Pages that end in text need room above the footer. Full-width sections bring their own.
+.alicorn-page-text:not(:has(> .alignfull:last-child)) {
+	padding-block-end: var(--wp--preset--spacing--60);
+}

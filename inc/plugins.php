@@ -37,3 +37,20 @@ function alicorn_mark_forms_with_own_colors( $content, $block ) {
 	return $content;
 }
 add_filter( 'render_block_gravityforms/form', 'alicorn_mark_forms_with_own_colors', 10, 2 );
+
+/**
+ * Products come up one after another as they scroll into view.
+ *
+ * @param string $content Product list.
+ * @return string
+ */
+function alicorn_reveal_products( $content ) {
+	$html = new WP_HTML_Tag_Processor( $content );
+
+	if ( $html->next_tag( 'ul' ) ) {
+		$html->add_class( 'has-reveal-children-up' );
+	}
+	return $html->get_updated_html();
+}
+add_filter( 'render_block_woocommerce/product-template', 'alicorn_reveal_products' );
+add_filter( 'woocommerce_product_loop_start', 'alicorn_reveal_products' );

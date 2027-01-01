@@ -62,3 +62,28 @@ function alicorn_copy_link_button( $content ) {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/button', 'alicorn_copy_link_button' );
+
+/**
+ * Put an image's rounded corners on its frame too, so they stay round when it zooms.
+ *
+ * @param string $content Rendered featured image.
+ * @return string
+ */
+function alicorn_round_image_frame( $content ) {
+	$html = new WP_HTML_Tag_Processor( $content );
+
+	if ( ! $html->next_tag( 'figure' ) ) {
+		return $content;
+	}
+	$html->set_bookmark( 'frame' );
+
+	if ( ! $html->next_tag( 'img' ) || ! preg_match_all( '/border(?:-[a-z]+)*-radius:[^;]+/', (string) $html->get_attribute( 'style' ), $corners ) ) {
+		return $content;
+	}
+	$html->seek( 'frame' );
+	$style = rtrim( (string) $html->get_attribute( 'style' ), '; ' );
+	$html->set_attribute( 'style', ( $style ? "$style;" : '' ) . implode( ';', $corners[0] ) );
+
+	return $html->get_updated_html();
+}
+add_filter( 'render_block_core/post-featured-image', 'alicorn_round_image_frame' );
