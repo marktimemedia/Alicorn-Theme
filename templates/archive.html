@@ -1,1 +1,19 @@
-<!-- wp:pattern {"slug":"alicorn/template-archive-page-cards"} /-->
+<!-- wp:group {"metadata":{"name":"Wrapper"},"className":"wrapper","layout":{"type":"default"}} -->
+<div class="wp-block-group wrapper"><!-- wp:template-part {"slug":"header","tagName":"header","className":"header-sticky"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Body"},"className":"content-body","layout":{"type":"default"}} -->
+<main class="wp-block-group content-body"><!-- wp:group {"metadata":{"name":"Page header"},"className":"content-header","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group content-header" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:breadcrumbs {"align":"wide"} /-->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false,"align":"wide"} /-->
+
+<!-- wp:term-description {"align":"wide"} /-->
+
+<!-- wp:pattern {"slug":"alicorn/topic-links"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"alicorn/archive-cards"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer-container"} /--></div>
+<!-- /wp:group -->

@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Outline Reverse",
+	"slug": "button-outline-reverse",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var(--wp--custom--color--interactive-reverse)"
+		},
+		"border": {
+			"color": "var(--wp--custom--color--interactive-reverse)"
+		},
+		":hover": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse)",
+				"text": "var(--wp--custom--color--interactive-text)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse)"
+			}
+		},
+		":focus-visible": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse)",
+				"text": "var(--wp--custom--color--interactive-text)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse)"
+			}
+		},
+		":active": {
+			"color": {
+				"background": "var(--wp--custom--color--interactive-reverse-active)",
+				"text": "var(--wp--custom--color--interactive-text-hover)"
+			},
+			"border": {
+				"color": "var(--wp--custom--color--interactive-reverse-active)"
+			}
+		}
+	}
+}

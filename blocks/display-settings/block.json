@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alicorn/display-settings",
+	"title": "Display settings",
+	"category": "theme",
+	"icon": "admin-appearance",
+	"description": "Lets visitors choose light or dark, more contrast, and less motion.",
+	"textdomain": "alicorn",
+	"attributes": {
+		"showLabel": { "type": "boolean", "default": false },
+		"offerAppearance": { "type": "boolean", "default": true },
+		"offerContrast": { "type": "boolean", "default": true },
+		"offerMotion": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "color": { "background": false }, "typography": { "fontSize": true } },
+	"viewScript": "alicorn-display-settings",
+	"render": "file:./render.php"
+}

@@ -1,72 +1,62 @@
-# About Alicorn Theme
+# Alicorn
 
-The purpose of Alicorn Theme is to provide a "ponyfill" that allows for 100% "configuration expression" of design.  Any aspect of configurable design that Gutenberg does not yet take into account is expressed in theme.json 'custom' properties.
+A WordPress block theme. Needs WordPress 7.2 and PHP 8.3.
 
-Based on the Blockbase theme [https://blockbasetheme.com/blog/](https://blockbasetheme.com/blog/)
+Design settings live in `theme.json`. Sass in `assets/sass` covers what `theme.json` can't do yet.
 
-## Building
+## Working on it
 
-Alicorn Theme uses SCSS to compile the CSS used to ponyfill Gutenberg.  Building Alicorn Theme isn't necessary to use it - either as a theme or as a parent theme - but making changes does require the .scss file to be recompiled.
-The easiest way to do so is to use `node` to install and run the necessary dependencies via `npm install`.
-Then after making changes to the *.scss files run `npm run build` to compile.
-You can use `npm start` and it will be in 'watch mode' recompiling the .scss files any time any changes are made.
+You need Node 22.22 or newer, and Composer.
 
-## Creating a Alicorn Theme child theme the easy way
-
-Install Alicorn Theme
-Use the Customizer and/or Full Site Editor to tweak the design to your liking.
-Install the Create Blockbase Theme plugin
-Use it to export a new child theme of Alicorn Theme.
-
-## Creating a Alicorn Theme child theme manually
-
-Alicorn Theme can be used as a [parent theme](https://developer.wordpress.org/themes/advanced-topics/child-themes/#what-is-a-parent-theme). The best way to use it this way is to create a child theme with Alicorn Theme as a parent.
-
-To begin you will need a copy of Alicorn Theme, which you can get by cloning this repo.
-
-Next you need to create a child theme. A Alicorn Theme child theme needs to contain the following files:
-- `style.css`
-- `theme.json`
-- Block templates and block template parts
-
-These files should be in a new directory at the same level as Alicorn Theme, using the child theme's name.
-
-The `style.css` file contains the name of the theme and other details. To make Alicorn Theme the parent theme it is important to set the "Template" property to `alicorn`.
-
-```
-/*
-Theme Name: {newtheme}
-Theme URI:
-Author:
-Author URI:
-Description:
-Requires at least: 5.7
-Tested up to: 5.8
-Requires PHP: 5.7
-Version: 0.0.1
-License: GNU General Public License v2 or later
-License URI:
-Template: alicorn
-Text Domain: {newtheme}
-Tags:
-*/
+```bash
+npm install
+composer install
+npm start
 ```
 
-Block Templates and Block template parts are used to display the content on your site. You can simply copy these directories from the Alicorn Theme theme to get started. You can modify them in the Template Editor and then use the code view to copy the updated template back into your theme.
+`build/` isn't in Git, so run `npm run build` after switching branches.
 
-The `theme.json` file defines the look and feel of your theme; colors, fonts, spacing, etc are all set in this file. Alicorn Theme also defines many custom properties in theme.json which are used to plug the gaps in block themes. Override any values (including the custom values) found in Alicorn Theme's theme.json in the child theme's theme.json.
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the CSS and JavaScript |
+| `npm run check` | Everything GitHub checks: build, linting, theme names, color contrast |
+| `npm run check:contrast` | Checks text contrast in light, dark and more contrast. Run it after changing colors |
+| `npm run fix` | Fixes what the linters can fix themselves |
+| `npm run zip` | Makes `alicorn.zip`, ready to upload to a site |
 
-- It is only necessary to define those properties you wish to change, which keeps your code [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
-- As more features are added to block themes, Alicorn Theme will be updated to support them. By using the Alicorn Theme as a parent, the child theme will inherit all these changes.
+## Headers, footers and menus
 
-Simple themes will be able to define everything they need using only a `theme.json` file, but for more complex themes, an additional CSS file can be useful. Alicorn Theme uses node to compile SCSS files.  You may want your child theme to take advantage of the same utilities, but child themes do not need to be built with any build tools.
+Each header, footer and mobile menu is a pattern, with a template part that uses it. Swap them in the Site Editor from the part's Design panel. A mobile menu is chosen in the Navigation block's Overlay setting; leave it alone and WordPress's own is styled to match.
 
-## `functions.php` and `theme.css`
+Menus switch to mobile at 960px. That number is in `theme.json` (`settings.viewport.tablet`) and `assets/sass/base/_breakpoints.scss`, and `npm run check` makes sure they match.
 
-Alicorn Theme will load a theme.css file for each of its children. This file lives at childtheme/assets/theme.css. You may wish to add a functions.php file to add block styles or patterns to your theme, but it's not necessary.
+Gravity Forms and WooCommerce styles only load on sites that use them.
 
-Together these files should give you a strong foundation for an Alicorn Theme child theme.
+## Motion
 
-## Keeping up to date
+Buttons, links, cards, menus, tabs and accordions respond the same way everywhere, using the timings in `settings.custom.motion`. In patterns, grids and lists come in one item at a time. Other sections stay still. Change, add or remove an entrance in the block's Animation panel. The editor stays still unless previews are on in its preview menu.
 
-Alicorn Theme child themes are in a strong position to keep in step with Full Site Editing changes, while being usable in production now. However they do come with a maintenance burden. As Full Site Editing matures, Alicorn Theme will continue to change with it; Alicorn Theme child themes will need to be kept up to date with these developments so that they can take advantage of the new features.
+`settings.custom.motion.show` sets the limit for the whole site: `all`, `small` (no entrances or page transitions) or `none`. Visitors who ask for reduced motion always get the still version.
+
+Link a button to `#copy-link` to make it copy the page's address.
+
+## Patterns and templates
+
+Patterns are in six groups in the inserter: heroes and page headers, layouts, sections, posts and news, stories, and whole pages. A whole page is made of the other patterns, so changing one changes both.
+
+- Heroes and page headers hold the page's only level 1 heading. The default page template has no title for that reason; choose "Page with title" for plain pages.
+- Posts have three layouts: the default has the title on the featured image and sticky details on the right. The other two have one column. The summary beside a post is its excerpt, and only shows if you write one.
+- Buttons link to `#contact` and `#prices`. Those sections have matching anchors, or change the links.
+- Topic tiles and case studies use Categories. Pick another taxonomy or post type in the block's settings.
+
+## Releasing
+
+Set the version in `style.css` and `package.json`, run `npm run check`, then `npm run zip`.
+
+## Child themes
+
+Set `Template: alicorn` in the child's `style.css`, and put only the values you want to change in its `theme.json`.
+
+## Credit
+
+Alicorn started from [Blockbase](https://github.com/Automattic/themes/tree/trunk/blockbase) by Automattic. Both are GPLv2 or later.

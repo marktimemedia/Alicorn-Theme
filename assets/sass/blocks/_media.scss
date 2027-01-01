@@ -1,30 +1,50 @@
-// Gallery
-.wp-block-gallery {
-	.blocks-gallery-image,
-	.blocks-gallery-item {
-		figcaption {
-			font-size: var(--wp--custom--gallery--caption--font-size); // See https://github.com/WordPress/gutenberg/issues/34643.
-		}
-	}
-}
-
-// Image
 .wp-block-image {
-	/*
-	From what I can tell the below are styles regularly used by themes
-	to fix the image block.  I believe these should go into the block's
-	default styles.  It's difficult to say how this will land, however
-	based on discussion found in (many) related issues here:
-	https://github.com/WordPress/gutenberg/issues/28923
-	https://github.com/WordPress/gutenberg/issues/29506
-	*/
 	text-align: center;
 }
 
-// Video
-.wp-block-video {
-	figcaption { // https://github.com/WordPress/gutenberg/issues/34642
-		margin: var(--wp--custom--video--caption--margin);
-		text-align: var(--wp--custom--video--caption--text-align);
+.wp-block-video figcaption {
+	text-align: center;
+}
+
+.wp-block-media-text {
+
+	.wp-block-media-text__media :is(img, video) {
+		border-radius: var(--wp--custom--tokens--border-radius--card);
+	}
+
+	// Stacked, the text needs room above it and none at the sides.
+	@media (max-width: 600px) {
+
+		&.is-stacked-on-mobile:not(.alignfull) > .wp-block-media-text__content {
+			padding: var(--wp--preset--spacing--20) 0 0;
+		}
+	}
+
+	// The outer edge of the text lines up with everything else on the page.
+	&:not(.alignfull, .has-background, .has-media-on-the-right) > .wp-block-media-text__content {
+		padding-inline-end: 0;
+	}
+
+	&.has-media-on-the-right:not(.alignfull, .has-background) > .wp-block-media-text__content {
+		padding-inline-start: 0;
+	}
+
+	// Edge to edge, the image fills its half.
+	&.alignfull .wp-block-media-text__media :is(img, video) {
+		border-radius: 0;
+	}
+}
+
+// A row of images or cards you can swipe or scroll sideways.
+.is-style-swipe {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding-block-end: var(--wp--preset--spacing--20);
+	scroll-snap-type: x proximity;
+
+	> * {
+		flex: 0 0 min(80%, 26rem);
+		margin-block: 0;
+		scroll-snap-align: start;
 	}
 }

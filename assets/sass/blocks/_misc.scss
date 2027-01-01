@@ -1,9 +1,16 @@
-.wp-block-html {
-	iframe {
-		position:relative;
-	}
+.wp-block-spacer {
+	margin: 0 !important; // Beats the block gap.
 }
 
-.wp-block-spacer {
-	margin: 0!important;
+// WordPress gives calendars a gray that's too dark for dark mode.
+.wp-block-calendar :is(table, caption, th, td) {
+	color: inherit;
+}
+
+// Small tags still need room to tap.
+.wp-block-post-terms a,
+.wp-block-tag-cloud a {
+	display: inline-block;
+	min-height: 24px;
+	min-width: 24px;
 }

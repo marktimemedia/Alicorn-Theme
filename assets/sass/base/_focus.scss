@@ -1,0 +1,37 @@
+@use "mixins" as *;
+
+// One focus style everywhere. currentcolor always contrasts with what's behind it.
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px dotted currentcolor;
+	outline-offset: 3px;
+}
+
+.wp-element-button:focus-visible,
+.wp-block-button__link:focus-visible {
+	outline: 2px dotted currentcolor;
+	outline-offset: -0.45em;
+}
+
+// The ring is there at once, then settles into place.
+@keyframes alicorn-focus {
+
+	from {
+		outline-offset: 8px;
+	}
+}
+
+:where(a, button, input, select, textarea, summary):where(:not(.is-revealed)):focus-visible {
+
+	@include motion-ok {
+		animation: alicorn-focus var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing);
+	}
+}
+
+// Windows High Contrast drops backgrounds, so buttons need an edge.
+@media (forced-colors: active) {
+
+	.wp-element-button,
+	.wp-block-button__link {
+		border: 2px solid ButtonText;
+	}
+}

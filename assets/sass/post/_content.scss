@@ -1,5 +1,7 @@
 // Needed until https://github.com/WordPress/gutenberg/issues/35267 is resolved.
-.entry-content, .wp-block-post-content { // Only apply these rules in the post content.
+.entry-content,
+.wp-block-post-content {
+	// Only apply these rules in the post content.
 	clear: both;
 	overflow: visible;
 
@@ -11,23 +13,68 @@
 		margin-block-end: var(--wp--custom--gap--baseline);
 	}
 
-	& > h1, & > h2 {
+	// Running text: paragraphs sit clearly apart, and a heading sits closer to its own section.
+	p + p,
+	p + p.wp-block.wp-block-paragraph,
+	p + :is(ul, ol),
+	:is(ul, ol) + p,
+	:is(ul, ol) + p.wp-block.wp-block-paragraph {
+		margin-block-start: var(--wp--custom--gap--paragraph);
+	}
+
+	> * + :is(h2, h3, h4, h5, h6) {
+		margin-block-start: var(--wp--custom--gap--heading);
+	}
+
+	> :is(h2, h3, h4, h5, h6) + :is(p, ul, ol) {
+		margin-block-start: var(--wp--custom--gap--baseline);
+	}
+
+	// The same inside groups and columns, when a heading follows text. Skipped if the editor set its own block spacing.
+	:is(.is-layout-flow, .is-layout-constrained):not([class*="wp-container-"]) > :is(p, ul, ol, table, blockquote):not(.has-small-font-size, .has-x-small-font-size, .is-style-eyebrow, .alicorn-number) + :is(h2, h3, h4, h5, h6) {
+		margin-block-start: var(--wp--custom--gap--heading);
+	}
+
+	// Large intro text needs a little more room under a large heading.
+	:is(h1, h2) + .has-emphasis-font-size {
+		margin-block-start: var(--wp--preset--spacing--20);
+	}
+
+	> .wp-block-quote {
+		margin-block: var(--wp--custom--gap--vertical);
+	}
+
+	> h1,
+	> h2 {
+
 		&:first-child {
 			margin-block-start: var(--wp--preset--spacing--40);
 		}
 	}
 
-	& > h3, & > h4, & > h5, & > h6 {
+	> h3,
+	> h4,
+	> h5,
+	> h6 {
+
 		&:first-child {
 			margin-block-start: var(--wp--custom--gap--vertical);
 		}
-		
 	}
 
 	[class*="wp-block"] {
 		// alignment inside another block
-		h1, h2, h3, h4, h5, h6, ol, ul, p {
-			&:first-of-type {
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		ol,
+		ul,
+		p {
+
+			&:first-child {
 				margin-block-start: 0;
 			}
 		}

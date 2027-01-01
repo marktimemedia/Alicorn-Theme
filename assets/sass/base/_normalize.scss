@@ -1,59 +1,15 @@
 *,
-*:before,
-*:after {
-    box-sizing: border-box;
-    word-wrap: break-word;
-}
-
-@-ms-viewport {
-    width: device-width;
-}
-
-@-o-viewport {
-    width: device-width;
-}
-
-@viewport {
-    width: device-width;
-}
-
-html, body, :root {
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    min-height: auto !important;
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
 html {
-	-webkit-overflow-scrolling: touch;
-	-webkit-text-size-adjust: 100%;
-	-ms-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
-
 
 body {
-	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	text-rendering: optimizeLegibility;
-}
-
-em, strong {
-	border: 0;
-	font-family: inherit;
-	font-size: 100%;
-	line-height: 1;
-	margin: 0;
-	padding: 0;
-}
-
-
-article, aside, details, figcaption, figure, footer, header, hgroup, nav, section {
-    display: block;
-    margin: 0;
-}
-
-audio[controls], canvas, video {
-    display: inline-block;
-    *display: inline;
-    *zoom: 1;
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
 }

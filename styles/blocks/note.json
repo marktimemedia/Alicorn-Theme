@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Note",
+	"slug": "note",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--color--info-background)",
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"border": {
+			"left": {
+				"color": "var(--wp--custom--color--info)",
+				"style": "solid",
+				"width": "4px"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|20",
+				"right": "var:preset|spacing|30",
+				"bottom": "var:preset|spacing|20",
+				"left": "var:preset|spacing|30"
+			}
+		}
+	}
+}

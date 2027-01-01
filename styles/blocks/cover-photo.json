@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Light text on a photo",
+	"slug": "cover-photo",
+	"blockTypes": [
+		"core/cover"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--preset--color--background)"
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--background)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--background)"
+				}
+			}
+		}
+	}
+}

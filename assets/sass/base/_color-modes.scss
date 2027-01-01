@@ -1,0 +1,44 @@
+@use "mixins" as *;
+
+// These keep their light mode colors on a dark page. Text on a photo or a bold color must not flip.
+.wp-block-cover:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background),
+.is-style-section-bold,
+.has-primary-gradient-background,
+.has-primary-secondary-tertiary-gradient-background,
+.has-primary-fade-gradient-background,
+.has-dark-fade-gradient-background,
+.keep-colors {
+	color-scheme: light;
+}
+
+// More contrast: links always underlined, nothing see-through.
+a:not(.wp-element-button) {
+
+	@include more-contrast {
+		text-decoration-line: underline;
+	}
+}
+
+.wp-block-cover .wp-block-cover__background {
+
+	@include more-contrast {
+		opacity: 0.85;
+	}
+
+	&.has-background-gradient {
+
+		@include more-contrast {
+			opacity: 1;
+		}
+	}
+}
+
+// A custom color someone picked can't change for dark mode, so nothing on it changes either.
+// --alicorn-picked-scheme is the mode it was picked in, from inc/color-modes.php.
+.has-background:is([style*="background-color:"], [style*="background:"]) {
+	color-scheme: var(--alicorn-picked-scheme, light);
+}
+
+:where(.has-background:is([style*="background-color:"], [style*="background:"]):not(.has-text-color, .wp-element-button, .is-style-section-bold *, .wp-block-cover *)) {
+	color: var(--wp--preset--color--foreground);
+}

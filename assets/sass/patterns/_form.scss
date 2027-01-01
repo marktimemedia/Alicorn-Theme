@@ -1,0 +1,68 @@
+.alicorn-form {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+
+	input:not([type="checkbox"]),
+	select,
+	textarea {
+		display: block;
+		background-color: var(--wp--preset--color--background);
+		border: var(--wp--custom--form--border--width) var(--wp--custom--form--border--style) var(--wp--custom--form--border--color);
+		border-radius: var(--wp--custom--form--border--radius);
+		color: var(--wp--preset--color--foreground);
+		font-size: var(--wp--custom--form--typography--font-size);
+		line-height: var(--wp--custom--form--typography--line-height);
+		min-height: 44px;
+		padding: var(--wp--custom--form--padding);
+		transition: border-color var(--wp--custom--motion--duration--fast) linear;
+		width: 100%;
+
+		&:focus-visible {
+			border-color: var(--wp--custom--color--interactive);
+		}
+
+		&:user-invalid {
+			border-color: var(--wp--custom--color--error);
+			border-width: 2px;
+		}
+	}
+
+	.alicorn-form__field:focus-within label {
+		color: var(--wp--custom--color--interactive-text);
+	}
+
+	label {
+		transition: color var(--wp--custom--motion--duration--fast) linear;
+		display: block;
+		font-weight: 600;
+		margin: 0 0 0.25rem;
+	}
+}
+
+.alicorn-form__hint {
+	font-size: var(--wp--preset--font-size--small);
+	margin: 0.25rem 0 0;
+}
+
+// Shown once someone has left the field with a mistake in it.
+.alicorn-form__error {
+	color: var(--wp--custom--color--error);
+	display: none;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	margin: 0.25rem 0 0;
+
+	.alicorn-form__field:has(:user-invalid) & {
+		display: block;
+	}
+}
+
+.alicorn-form__check {
+	align-items: center;
+	display: flex;
+	gap: 0.5rem;
+
+	label {
+		margin: 0;
+	}
+}

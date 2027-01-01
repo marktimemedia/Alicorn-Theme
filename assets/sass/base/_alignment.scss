@@ -1,10 +1,12 @@
+@use "breakpoints" as *;
+
 @include break-mobile {
 	// limit size of any element that is aligned left/right
 	.wp-block[data-align="left"], // This is for the editor
 	.wp-block[data-align="right"], // This is for the editor
 	.wp-site-blocks .alignleft,
 	.wp-site-blocks .alignright {
-		max-width: var(--wp--custom--alignment--aligned-max-width);
+		max-width: 50%;
 	}
 }
 

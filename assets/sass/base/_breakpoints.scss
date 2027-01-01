@@ -1,35 +1,50 @@
-@import '../../../node_modules/@wordpress/base-styles/breakpoints';
-@import '../../../node_modules/@wordpress/base-styles/mixins';
+// Has to match settings.viewport.tablet in theme.json. tools/check-theme.mjs checks.
+$break-navigation: 960px;
 
-// Included Breakpoints For Reference
-// -----
-// $break-huge: 1440px;
-// $break-wide: 1280px;
-// $break-xlarge: 1080px;
-// $break-large: 960px;	// admin sidebar auto folds
-// $break-medium: 782px;	// adminbar goes big
-// $break-small: 600px; // navigation collapses
-// $break-mobile: 480px;
-// $break-zoomed-in: 280px;
+// WordPress's own breakpoints.
+$break-mobile: 480px;
+$break-small: 600px; // WordPress stops using the mobile menu here. We wait until $break-navigation.
+$break-medium: 782px; // Admin bar gets taller below this.
 
-// To add min-width breakpoints
-// -----
-// @include break-X() {
-// 	@media (min-width: #{($break-X)}) {
-// 		@content;
-// 	}
-// }
-
-$break-content: var(--wp--custom--layout--content-size);
-
-@mixin break-small-only() {
-	@media (max-width: #{ ($break-small - 1) }) {
+@mixin break-mobile {
+	@media (min-width: #{$break-mobile}) {
 		@content;
 	}
 }
 
-@mixin break-medium-only() {
-	@media (max-width: #{ ($break-medium - 1) }) {
+@mixin break-small {
+	@media (min-width: #{$break-small}) {
+		@content;
+	}
+}
+
+@mixin break-medium {
+	@media (min-width: #{$break-medium}) {
+		@content;
+	}
+}
+
+@mixin break-small-only {
+	@media (max-width: #{$break-small - 1px}) {
+		@content;
+	}
+}
+
+@mixin break-medium-only {
+	@media (max-width: #{$break-medium - 1px}) {
+		@content;
+	}
+}
+
+// Room for the whole menu in a row.
+@mixin break-navigation {
+	@media (width > #{$break-navigation}) {
+		@content;
+	}
+}
+
+@mixin break-navigation-only {
+	@media (width <= #{$break-navigation}) {
 		@content;
 	}
 }

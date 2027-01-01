@@ -1,704 +1,715 @@
-/** Navigation **/
-// See https://github.com/WordPress/gutenberg/issues/39052
+@use "../base/mixins" as *;
+@use "../base/breakpoints" as *;
+
+// Menus shown as a list: vertical ones, and WordPress's own mobile menu.
+$stacked: ":is(.wp-block-navigation.is-vertical, .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay))";
+
+// ---- Every menu. Hover, current page and type are also in theme.json, so Global Styles can change them.
 .wp-block-navigation {
-	gap: 0;
 
-	.wp-block-navigation-container, .wp-block-page-list {
-		gap: 0;
-		&:where(:not(.has-text-color)) {
-			.wp-block-navigation-item {
-				color: var(--wp--preset--color--foreground);
-			}
+	.wp-block-navigation-item__content {
+		padding: var(--wp--custom--navigation--item--padding-block) var(--wp--custom--navigation--item--padding-inline);
+	}
+
+	.wp-block-navigation-item__label {
+		display: inline-block;
+		overflow-wrap: anywhere;
+		padding: var(--wp--custom--navigation--link--padding-block) var(--wp--custom--navigation--link--padding-inline);
+	}
+
+	// Underlines set on an item in Global Styles don't reach the label by themselves.
+	:where(.wp-block-navigation-item) > .wp-block-navigation-item__content,
+	.wp-block-navigation-item__label {
+		text-decoration: inherit;
+	}
+
+	:where(.current-menu-item) > .wp-block-navigation__submenu-container {
+		font-weight: var(--wp--custom--tokens--font-weight--navigation);
+		text-decoration: none;
+	}
+
+	.wp-block-navigation-item__description {
+		font-size: var(--wp--preset--font-size--x-small);
+		font-weight: 400;
+	}
+
+	.wp-block-navigation__submenu-icon svg {
+		stroke: currentcolor;
+
+		@include motion-ok {
+			transition: transform var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
 		}
 	}
 
-	// all navigation items on the whole page
-	.wp-block-navigation-item {
-		padding: 0;
-		
-		.wp-block-navigation-item__content {
-			padding: var(--wp--custom--navigation--item--padding-block) var(--wp--custom--navigation--item--padding-inline);
-			position: relative;
-			text-decoration: none;
-			z-index: 1;
-
-			.wp-block-navigation-item__label {
-				color: currentColor;
-				display: inline-block;
-				padding: var(--wp--custom--navigation--link--padding-block) var(--wp--custom--navigation--link--padding-inline);
-				text-decoration: inherit;
-			}
-		}
-
-		&:hover, &:focus {
-			
-			& > .wp-block-navigation-item__content {
-				text-decoration: underline;
-			}
-		}
-		
-		// all current menu items and current menu ancestors
-		// placement of ancestor class is inconsistent based on type of menu
-		&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-			& > .wp-block-navigation-item__content {
-				font-weight: 600;
-				text-decoration: var(--wp--custom--navigation--current--text-decoration);
-			}
-		}
-
-		.wp-block-navigation__submenu-icon {
-			background-color: transparent;
-			margin-right: 0 !important;
-	
-			svg {
-				stroke: currentColor;
-			}
-		}
-
+	// Browsers give plain buttons their own background and font.
+	.wp-block-navigation-submenu__toggle {
+		background-color: transparent;
+		cursor: pointer;
+		font: inherit;
 	}
 
-	// Main Menu
-	.site-header__main & {
-		.wp-block-navigation-item {
-			.wp-block-navigation-item__content {
-				font-weight: var(--wp--custom--tokens--font-weight--navigation);
-				text-decoration: var(--wp--custom--navigation--item--text-decoration);
+	// WordPress's current page style only covers the page itself, not the menu it's in. Has to come after the font reset above.
+	:where(.current-menu-ancestor) > .wp-block-navigation-item__content {
+		font-weight: var(--wp--custom--navigation--current--font-weight);
+	}
 
-				.wp-block-navigation-item__label {
-					border-bottom: var(--wp--custom--navigation--hover--border--width) var(--wp--custom--navigation--hover--border--style) transparent;	
-				}
-			}
+	// The arrow sits on top of the button that opens the submenu, so clicking either works.
+	.open-on-click > .wp-block-navigation-submenu__toggle.wp-block-navigation-submenu__toggle {
+		padding-block: var(--wp--custom--navigation--item--padding-block);
+		padding-inline: var(--wp--custom--navigation--item--padding-inline) 1.75rem;
 
-			&:hover, &:focus {
-				
-				& > .wp-block-navigation-item__content {
-					text-decoration: var(--wp--custom--navigation--hover--text-decoration);
-
-					.wp-block-navigation-item__label {
-						border-color: var(--wp--custom--navigation--hover--border--color);
-					}
-				}
-			}
-			
-			// all current menu items and current menu ancestors
-			// placement of ancestor class is inconsistent based on type of menu
-			&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-				& > .wp-block-navigation-item__content {
-					background-color: var(--wp--custom--navigation--current--color--background);
-
-					.wp-block-navigation-item__label {
-						border-color: var(--wp--custom--navigation--current--border--color);
-						font-weight: 700;
-					}
-				}
-			}
+		+ .wp-block-navigation__submenu-icon {
+			margin-inline-start: -1.5rem;
+			pointer-events: none;
 		}
 	}
 
-	// has a submenu, is not vertical
-	&:where(:not(.is-vertical)) {
-		.wp-block-navigation-item.has-child {
-			transition: all 0.3s;
-			color: currentColor;
-
-			// any nested menu items within the submenu
-			.wp-block-navigation-item {
-				width: 100%;
-				
-				.wp-block-navigation-item__content {		
-
-					.wp-block-navigation-item__label {
-						border-bottom-width: 0;
-					}
-				}
-
-			}
-
-			// toggle behavior
-			.wp-block-navigation__submenu-icon svg {
-				transform: rotateZ(-90deg);
-				transition: all 0.5s;
-			}
-
-			&:hover > .wp-block-navigation-submenu__toggle svg {
-				transform: rotateZ(0deg);
-			}
-			// the first is for on-hover where the svg is contained, the second is for on-click where the svg is adjacent
-			.wp-block-navigation-submenu__toggle[aria-expanded=true] .wp-block-navigation__submenu-icon svg, 
-			.wp-block-navigation-submenu__toggle[aria-expanded=true] + .wp-block-navigation__submenu-icon svg {
-				transform: rotateZ(0deg);
-				color: currentColor;
-			}
-
-			// only on desktop, set the colors of the submenu container if none are selected
-			@include break-small() {
-				.wp-block-navigation__submenu-container {
-					left: 0;
-
-					&:not(.has-background) {
-						.wp-block-navigation-item {
-							background-color: var(--wp--custom--navigation--submenu--color--background);
-						}
-					}
-			
-					&:not(.has-text-color) {
-						.wp-block-navigation-item {
-							color: var(--wp--custom--navigation--submenu--color--text);
-						}
-					}
-				}
-				
-				// align the last one right if we think it is on the right
-				*:where(.is-content-justification-right, .is-content-justification-space-between) & {
-					&:last-of-type {
-						.wp-block-navigation__submenu-container {
-							left: auto;
-							right: -.25em; // it doesn't actually align, this might have to do with negative margins
-						}
-					}
-				}
-			}
-
-			// will open on hover or click (basic link)
-			&.open-on-hover-click {
-
-				// only on desktop
-				@include break-small() {
-
-					&:hover, &:focus {
-						background-color: var(--wp--custom--navigation--submenu--color--background);
-
-						& > .wp-block-navigation-item__content {
-							color: var(--wp--custom--navigation--submenu--color--text);
-						}
-			
-						.wp-block-navigation__submenu-icon svg {
-							stroke: var(--wp--custom--navigation--submenu--color--text);
-						}
-					}	
-
-					// nested within the submenu
-					.open-on-hover-click {
-			
-						&:hover, &:focus {
-		
-							& > .wp-block-navigation-item__content {
-								color: currentColor;
-							}
-				
-							.wp-block-navigation__submenu-icon svg {
-								stroke: currentColor;
-							}
-						}	
-					}
-				}
-			}
-		
-			// See https://github.com/WordPress/gutenberg/issues/34648
-			.wp-block-navigation__submenu-container {
-				border: var(--wp--custom--navigation--submenu--border--width) var(--wp--custom--navigation--submenu--border--style) var(--wp--custom--navigation--submenu--border--color);
-				width: auto;
-
-				.wp-block-navigation-item {
-					display: block;
-					position: relative;
-
-					&:hover, &:focus {
-						& > .wp-block-navigation-item__content {
-							text-decoration: var(--wp--custom--navigation--submenu--text-decoration);
-						}
-					}
-				}
-
-				.wp-block-navigation-item__content {
-					display: inline-block;	
-					width: 100%;
-				}
-
-				// parent of a nested submenu container
-				.wp-block-navigation-item.has-child {
-
-					& > .wp-block-navigation-item__content {
-						
-						// to account for the arrow next to the button
-						width: calc(100% - 14px);
-
-						.wp-block-navigation-item__label {
-							// do not include a border on nested submenus
-							border: 0;
-						}
-					}				
-				}
-
-				// nested submenu
-				.wp-block-navigation__submenu-container {
-					background-color: inherit; // keep the background color from the main submenu
-					border: 0; // do not inherit the borders from the main submenu
-					position: relative;
-					right: auto !important;
-					left: 0;
-
-					.wp-block-navigation-item__content {
-						color: currentColor;
-					}
-
-					@include break-small {
-						.wp-block-navigation-item {
-							background-color: rgba(0,0,0,.2) !important;
-						}
-					}
-				}
-			}
-		}
+	// Nothing to open.
+	.open-always > .wp-block-navigation__submenu-icon.wp-block-navigation__submenu-icon {
+		display: none;
 	}
 
-	// only large screens
-	@include break-small() {
+	// A parent that's also a link has its own arrow button. Big enough to tap.
+	button.wp-block-navigation__submenu-icon {
+		display: grid;
+		height: 1.75rem;
+		margin-inline-start: 0;
+		min-width: 1.75rem;
+		place-items: center;
 
-		.has-child:hover > .wp-block-navigation-submenu__toggle svg {
-			transform: rotateZ(0deg);
-		}
-	}
-
-
-	// responsive menu (collapses to icon on mobile)
-	&.is-responsive {
-
-		ul.wp-block-social-links {
+		svg {
+			height: 0.75rem;
 			margin: 0;
-			gap: var(--wp--custom--gap--baseline);
+			width: 0.75rem;
 		}
 	}
+}
 
-	// responsive menu container
-	.wp-block-navigation__responsive-container {
-			
-		.wp-block-navigation__responsive-container-content {
+// ---- Row or mobile menu? WordPress swaps at 600px, where most menus still wrap.
+@include break-navigation-only {
 
-			& .has-child { // Needed for specificity to beat the navigation block CSS
+	.wp-block-navigation {
 
-				.wp-block-navigation__submenu-container {			
-					padding: 0 !important; // override WP defaults
-					width: 100%;
-
-					@include break-small-only() {
-						min-width: 0 !important;
-					}
-				}
-			}
+		.wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+			display: none;
 		}
 
-		ul.wp-block-social-links {
-			justify-content: flex-start;
-		}
-
-		// only when menu is in use
-		&.is-menu-open {
-			// default backgrounds, text colors, and settings
-			&:not(.has-background) {
-				background-color: var(--wp--preset--color--background);
-				color: var(--wp--preset--color--foreground);
-				padding-inline-start: var(--wp--custom--gap--horizontal);
-				padding-inline-end: var(--wp--custom--gap--horizontal);
-			}
-			&:not(.has-text-color) {
-				.wp-block-navigation-item__content {
-					color: var(--wp--preset--color--foreground);
-				}
-			}
-		}
-
-		@include break-small-only() {
+		.wp-block-navigation__responsive-container-open:not(.always-shown) {
 			display: flex;
-			font-size: var(--wp--preset--font-size--emphasis);
-			left: 100%;
-			overflow-x: hidden;
-			transition: left 0s;
+		}
+	}
+}
 
-			.wp-block-navigation {
-				font-size: var(--wp--preset--font-size--emphasis);
-				gap: 0;
-			}	
+// Without JavaScript the menu button can't work, so show the menu itself.
+@media (scripting: none) {
 
-			.wp-block-navigation__submenu-icon {
-				display: none;
-			}
-			&.is-menu-open {
-				width: 100%;
-				left: 0%;
-				right: 0;
-				transition: all 0s;
-				transition: left 0.3s;
+	.wp-block-navigation {
 
-				.wp-block-navigation {
-					gap: 0;
-				}
-
-				.wp-block-navigation__submenu-container {
-					background: transparent;
-				}
-				
-				// Keep the menu toggle behavior on mobile
-				.wp-block-navigation__responsive-container-content {
-					.has-child {
-						.wp-block-navigation__submenu-container {
-							height: 0;
-							overflow: hidden;
-						}
-
-						&.open-on-click {
-							& > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
-								height: auto;
-							}
-						}
-
-						&.open-on-hover-click {
-
-							& > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container, &:hover > .wp-block-navigation__submenu-container, &:focus > .wp-block-navigation__submenu-container  {
-								height: auto;
-							}
-
-						}
-					}
-
-					.wp-block-navigation__submenu-icon {
-						display: inline-block;
-					}
-
-				}
-			}
-
-			.wp-block-navigation__container, .wp-block-page-list {	
-				min-width: none;
-				width: 100%;	
-			}
-
-			.wp-block-navigation-item {
-				border-top: 1px solid var(--wp--preset--color--translucent) !important;
-				padding: 0 !important; // overriding the defaults we just set above for USWDS use case
-				width: 100%;
-
-				& > .wp-block-navigation-item__content {
-					width: 100%;
-
-					.wp-block-navigation-item__label {
-						border-bottom: 0;
-						border-left-color: transparent;
-						border-left-width: 3px !important;
-						border-left-style: solid !important;
-						padding-inline-start: var(--wp--custom--navigation--item--padding-inline) !important;
-					}
-
-					&:hover, &:focus {
-						// override WordPress default styles
-						background-color: rgba(0,0,0,.1);	
-					}
-
-				}
-
-				&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-					& > .wp-block-navigation-item__content{
-						.wp-block-navigation-item__label {
-							border-left-color: var(--wp--custom--navigation--current--border--color);
-						}
-					}
-
-					&:not(.has-text-color) {
-						& > .wp-block-navigation-item__content{
-							color: var(--wp--custom--navigation--current--border--color);
-						}
-					}					
-				}
-
-				&:hover, &:focus {
-					// override WordPress default styles
-					background: transparent;	
-				}
-
-				// nested menu items
-				.wp-block-navigation-item {
-					
-					& > .wp-block-navigation-item__content{
-
-						.wp-block-navigation-item__label {
-							padding-inline-start: calc(2.5 * var(--wp--custom--navigation--item--padding-inline)) !important;
-							border-left: 0 !important;
-						}
-					}	
-
-					.wp-block-navigation-item {
-						& > .wp-block-navigation-item__content{
-							
-							.wp-block-navigation-item__label {
-								padding-inline-start: calc(3 * var(--wp--custom--navigation--item--padding-inline)) !important;
-							}
-						}	
-					}
-
-				}
-			}
-
-			.wp-block-navigation__submenu-icon {
-				position: absolute;
-				right: 0;
-				top: .75em;
-			}
+		.wp-block-navigation__responsive-container.wp-block-navigation__responsive-container.wp-block-navigation__responsive-container {
+			display: block;
+			position: static;
 		}
 
-	}
+		.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open,
+		.wp-block-navigation__responsive-container-close,
+		.wp-block-navigation__overlay-container {
+			display: none;
+		}
 
-	.wp-block-buttons {
-		color: var(--wp--custom--button--outline--text--color);
-		.wp-block-button, .wp-block-button__link {
-			@include break-small-only() {
-				width: 100%;
+		.has-child:is(:hover, :focus-within) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			display: flex;
+			height: auto;
+			min-width: 200px;
+			opacity: 1;
+			overflow: visible;
+			visibility: visible;
+			width: auto;
+		}
+	}
+}
+
+// ---- Main menu, while it's a row
+.site-header .wp-block-navigation {
+	font-weight: var(--wp--custom--tokens--font-weight--navigation);
+
+	@include break-navigation {
+
+		// Top level items sit in the container, or in a Page List inside it.
+		.wp-block-navigation__responsive-container:not(.is-menu-open) {
+
+			:is(.wp-block-navigation__container, .wp-block-navigation__container > .wp-block-page-list):not(.wp-block-navigation__submenu-container) {
+
+				> .wp-block-navigation-item > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+					border-block-end: var(--wp--custom--navigation--hover--border--width) var(--wp--custom--navigation--hover--border--style) transparent;
+				}
+
+				> .wp-block-navigation-item:hover > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+					border-block-end-color: var(--wp--custom--navigation--hover--border--color);
+				}
+
+				> :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+					border-block-end: var(--wp--custom--navigation--current--border--width) var(--wp--custom--navigation--current--border--style) var(--wp--custom--navigation--current--border--color);
+				}
+
+				// One marker that slides between items. Browsers without anchor positioning keep the underlines above.
+				@supports (anchor-scope: --alicorn-menu) {
+
+					&:has(> .wp-block-navigation-item) {
+						anchor-scope: --alicorn-menu;
+
+						&:not(.is-style-alicorn-megamenu) {
+							position: relative;
+						}
+
+						> .wp-block-navigation-item > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+							border-block-end-color: transparent;
+						}
+
+						&::after {
+							background-color: var(--wp--custom--navigation--hover--border--color);
+							bottom: anchor(--alicorn-menu bottom, 0);
+							content: "";
+							height: var(--wp--custom--navigation--hover--border--width);
+							left: anchor(--alicorn-menu left, 50%);
+							pointer-events: none;
+							position: absolute;
+							width: anchor-size(--alicorn-menu width, 0);
+
+							@include motion-ok {
+								transition:
+									left var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+									width var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+							}
+						}
+
+						> :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content .wp-block-navigation-item__label,
+						> .wp-block-navigation-item:is(:hover, :focus-within) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+							anchor-name: --alicorn-menu;
+						}
+					}
+
+					&:has(> .wp-block-navigation-item:is(:hover, :focus-within)) > .wp-block-navigation-item:not(:hover, :focus-within) > .wp-block-navigation-item__content .wp-block-navigation-item__label {
+						anchor-name: none;
+					}
+				}
 			}
 		}
 	}
+}
 
-	// vertical navigation in general
-	&.is-vertical {
-		.wp-block-navigation__container {
-			width: 100%;
-			gap: 0;
+// ---- Submenus that drop down. A menu with no mobile menu has no responsive container, so these look for an open one instead.
+.wp-block-navigation:not(.is-vertical) .has-child:not(.open-always, .is-menu-open *) > .wp-block-navigation__submenu-container {
+	background-color: var(--wp--custom--navigation--submenu--color--background);
+	border: var(--wp--custom--navigation--submenu--border--width) var(--wp--custom--navigation--submenu--border--style) var(--wp--custom--navigation--submenu--border--color);
+	border-radius: var(--wp--custom--navigation--submenu--border--radius);
+	box-shadow: var(--wp--preset--shadow--raised);
+	color: var(--wp--custom--navigation--submenu--color--text);
+	margin-block-start: 0.5rem; // Clear of the line under the menu item.
+
+	// Keeps hover menus open while the mouse crosses that space.
+	&::before {
+		content: "";
+		height: 0.5rem;
+		inset: auto 0 100%;
+		position: absolute;
+	}
+
+	.wp-block-navigation-item__content {
+		padding: 0.5em 1em;
+	}
+
+	@include motion-ok {
+		transition:
+			opacity var(--wp--custom--motion--duration--fast) linear,
+			translate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+		translate: 0 -6px;
+	}
+}
+
+// ---- Submenus inside a submenu open downward, in the same panel. WordPress opens them to the side.
+.wp-block-navigation:not(.is-vertical) .has-child .has-child:not(.open-always, .is-menu-open *) {
+	flex-wrap: wrap;
+
+	> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		background: linear-gradient(var(--wp--preset--color--translucent-subtle) 0 0); // Items would inherit a color and double it.
+		border: 0;
+		box-shadow: none;
+		contain: inline-size; // Long links wrap instead of widening the panel.
+		flex-basis: 100%;
+		height: auto;
+		margin: 0;
+		min-width: 0;
+		opacity: 1;
+		overflow: hidden;
+		position: static;
+		translate: none;
+		visibility: inherit;
+		width: 100%;
+
+		&::before {
+			content: none;
 		}
+
+		> .wp-block-navigation-item > .wp-block-navigation-item__content {
+			padding-inline-start: 2em;
+		}
+
+		.wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+			padding-inline-start: 3em;
+		}
+	}
+
+	> .wp-block-navigation__submenu-icon.wp-block-navigation__submenu-icon {
+		background-color: transparent;
+		margin-inline-end: calc(1.5rem - 0.6em); // Ends where the button does.
+		position: relative;
+		z-index: 1;
+	}
+
+	> .wp-block-navigation__submenu-icon svg {
+		transform: none;
+	}
+
+	> [aria-expanded="true"] + .wp-block-navigation__submenu-icon svg,
+	> .wp-block-navigation__submenu-icon[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+
+	// Without JavaScript they stay open.
+	@media (scripting: enabled) {
+
+		&:not(:has(> [aria-expanded="true"]), .is-selected, .has-child-selected):not(:not(.open-on-click):hover) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			display: none;
+			height: 0;
+		}
+	}
+
+	@include motion-ok {
+		interpolate-size: allow-keywords;
+
+		> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			transition:
+				height var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+				display var(--wp--custom--motion--duration--medium) allow-discrete;
+
+			@starting-style {
+				height: 0;
+			}
+		}
+	}
+}
+
+// Highlight the row. WordPress's own background rule would hide this if it were any weaker.
+.wp-block-navigation:not(.is-vertical) .has-child:not(.open-always, .is-menu-open *) .wp-block-navigation__submenu-container .wp-block-navigation-item {
+
+	&:not(.has-child):hover,
+	&.has-child > .wp-block-navigation-item__content:hover {
+		background-color: var(--wp--custom--navigation--hover--color--background);
+	}
+
+	&.has-child > .wp-block-navigation-item__content:hover,
+	&.has-child > .wp-block-navigation-item__content:hover + .wp-block-navigation__submenu-icon {
+		color: var(--wp--custom--navigation--hover--color--text);
+	}
+}
+
+// No specificity, so a hover color from Global Styles wins.
+:where(.wp-block-navigation:not(.is-vertical) .wp-block-navigation__submenu-container:not(.is-menu-open *) .wp-block-navigation-item:not(.has-child):hover) {
+	color: var(--wp--custom--navigation--hover--color--text);
+	text-decoration: var(--wp--custom--navigation--submenu--text-decoration);
+}
+
+.wp-block-navigation:not(.is-vertical) {
+
+	@include motion-ok {
+
+		.has-child:not(.open-on-click):hover > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container,
+		[aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			translate: none;
+		}
+	}
+}
+
+// ---- The menu button and close button
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close,
+.wp-block-navigation-overlay-close {
+	align-items: center;
+	border-radius: var(--wp--custom--tokens--border-radius--button);
+	justify-content: center;
+	min-height: 44px;
+	min-width: 44px;
+
+	@include motion-ok {
+
+		svg {
+			transition: rotate var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing);
+		}
+
+		&:is(.wp-block-navigation__responsive-container-close, .wp-block-navigation-overlay-close):hover svg {
+			rotate: 90deg;
+		}
+	}
+}
+
+// ---- Menus shown as a list. Submenus follow the menu's own setting: open on click, or always open.
+#{$stacked} {
+
+	.wp-block-navigation__container,
+	.wp-block-page-list {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 0;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item.wp-block-navigation-item {
+		align-items: center;
+		display: flex;
+		flex-flow: row wrap;
+		gap: 0;
+		justify-content: space-between;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item.wp-block-navigation-item > .wp-block-navigation-item__content {
+		flex: 1;
+		min-height: var(--wp--custom--navigation--list--item-height);
+		padding: 0.25em 0;
+		text-align: start;
+	}
+
+	.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		background: transparent;
+		border: 0;
+		color: inherit;
+		display: none;
+		flex-basis: 100%;
+		font-size: var(--wp--preset--font-size--small);
+		gap: 0;
+		height: auto;
+		min-width: 0;
+		opacity: 1;
+		overflow: hidden;
+		padding: 0 0 0.5rem 1rem;
+		position: static;
+		visibility: visible;
+		width: 100%;
+	}
+
+	.open-always > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		display: flex;
+	}
+
+	// display: none keeps closed links out of the tab order.
+	[aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		display: flex;
+	}
+
+	// The arrow is a full-size target. Clicking the word works too.
+	.has-child:where(:not(.open-always)) > .wp-block-navigation__submenu-icon {
+		display: grid;
+		height: 44px;
+		margin: 0;
+		min-width: 44px;
+		place-items: center;
+
+		svg {
+			transform: none;
+		}
+	}
+
+	.open-on-click > .wp-block-navigation-submenu__toggle.wp-block-navigation-submenu__toggle {
+		padding: 0.25em 44px 0.25em 0;
+
+		+ .wp-block-navigation__submenu-icon {
+			margin-inline-start: -44px;
+		}
+	}
+
+	[aria-expanded="true"] + .wp-block-navigation__submenu-icon svg,
+	.wp-block-navigation__submenu-icon[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+
+	// Submenus open and close at their real height.
+	@include motion-ok {
+		interpolate-size: allow-keywords;
+
+		.has-child:not(.open-always) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			height: 0;
+			transition:
+				height var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+				display var(--wp--custom--motion--duration--medium) allow-discrete;
+		}
+
+		.has-child > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+			height: auto;
+
+			@starting-style {
+				height: 0;
+			}
+		}
+	}
+}
+
+// ---- Top level only: no submenus or arrows. inc/navigation.php keeps the parents as links.
+.wp-block-navigation.wp-block-navigation.is-style-top-level .wp-block-navigation-item.has-child {
+
+	> .wp-block-navigation__submenu-icon,
+	> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		display: none;
+	}
+}
+
+// ---- Section menu: a vertical menu with lines, and a side marker on the current page
+.wp-block-navigation.is-style-section-menu.is-vertical {
+
+	.wp-block-navigation-item.wp-block-navigation-item {
+		border-block-start: 1px solid var(--wp--custom--color--card-border);
 
 		.wp-block-navigation-item {
 			border: 0;
-			padding: 0 !important; // overriding the defaults we just set above for USWDS use case
-			width: 100%;
+		}
 
-			&:not(.has-text-color) {
-				& > .wp-block-navigation-item__content{
-					color: var(--wp--preset--color--foreground);
+		> .wp-block-navigation-item__content {
+			border-inline-start: 3px solid transparent;
+			padding-inline-start: var(--wp--custom--navigation--item--padding-inline);
 
-					&:hover, &:focus {
-						color: var(--wp--custom--color--interactive);
-					}
+			&:hover {
+				background-color: var(--wp--preset--color--translucent-subtle);
+			}
+		}
+
+		&.current-menu-item > .wp-block-navigation-item__content {
+			border-inline-start-color: var(--wp--custom--navigation--current--border--color);
+		}
+	}
+}
+
+// ---- Mobile menu, WordPress's own or a custom one
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--preset--color--background);
+	color: var(--wp--preset--color--foreground);
+	overscroll-behavior: contain;
+	padding-inline: var(--wp--custom--gap--horizontal);
+
+	&.disable-default-overlay {
+		padding-inline: 0;
+	}
+}
+
+// .alicorn-overlay is here by itself so mobile menus look the same in the editor.
+:is(.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open, .alicorn-overlay) {
+	--wp--custom--navigation--list--item-height: 44px;
+
+	font-size: var(--wp--preset--font-size--intermediate);
+
+	.wp-block-navigation {
+		font-size: inherit;
+		width: 100%;
+	}
+
+	.wp-block-navigation-item {
+		border-block-end: 1px solid var(--wp--custom--color--card-border);
+
+		.wp-block-navigation-item {
+			border: 0;
+		}
+	}
+
+	.wp-block-navigation-item__content {
+		align-items: center;
+		display: flex;
+
+		&:hover {
+			color: var(--wp--custom--color--interactive-text);
+		}
+	}
+
+	:is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
+		color: var(--wp--custom--color--interactive-text);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+
+	@include motion-ok {
+
+		// Links follow each other in.
+		.wp-block-navigation__container > .wp-block-navigation-item {
+			--alicorn-from: translateY(1rem);
+
+			animation: alicorn-reveal var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing) backwards;
+
+			@for $i from 2 through 8 {
+
+				&:nth-child(#{$i}) {
+					animation-delay: calc(#{$i - 1} * 45ms);
 				}
 			}
+		}
+	}
+}
 
-			& > .wp-block-navigation-item__content {
-				border-bottom: 0;
-				padding: var(--wp--preset--spacing--05) 0;
-				text-decoration: none;
-				width: 100%;
+// The close button turns into place where the menu button was.
+@keyframes alicorn-turn {
 
-				.wp-block-navigation-item__label {
-					border-bottom: 0;
+	from {
+		opacity: 0;
+		rotate: -90deg;
+	}
+}
+
+.is-menu-open :is(.wp-block-navigation__responsive-container-close, .wp-block-navigation-overlay-close) svg {
+
+	@include motion-ok {
+		animation: alicorn-turn var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing) backwards;
+	}
+}
+
+.alicorn-overlay {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	min-height: 100dvh;
+	padding-inline: var(--wp--custom--gap--horizontal);
+
+	> * {
+		margin: 0;
+	}
+
+	// Everything here gets tapped, so give it room.
+	.wp-block-site-title a,
+	.wp-block-button__link,
+	p > a {
+		align-items: center;
+		display: inline-flex;
+		min-height: 44px;
+	}
+
+	.wp-block-site-title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.wp-block-social-link-anchor {
+		padding: 10px;
+	}
+
+	.wp-block-social-links {
+		gap: 0;
+		margin-inline-start: -10px;
+	}
+
+	.wp-block-navigation-overlay-close {
+		margin-inline-start: auto;
+	}
+}
+
+// Drawer: the page stays visible beside it.
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open:has(.alicorn-overlay-drawer) {
+	background-color: rgb(0 0 0 / 55%);
+
+	.wp-block-navigation__responsive-close {
+		margin-inline: auto 0;
+		max-width: none;
+		width: min(24rem, 88vw);
+	}
+
+	.alicorn-overlay-drawer {
+		background-color: var(--wp--preset--color--background);
+		box-shadow: var(--wp--preset--shadow--raised);
+		padding-inline: var(--wp--preset--spacing--20);
+	}
+
+	@include motion-ok {
+
+		.wp-block-navigation__responsive-close {
+			--alicorn-from: translateX(100%);
+
+			animation: alicorn-reveal var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing) backwards;
+		}
+	}
+}
+
+// WordPress moves its own mobile menu below the admin bar, but not custom ones.
+.admin-bar .disable-default-overlay.is-menu-open {
+
+	.wp-block-navigation__responsive-dialog {
+		margin-top: var(--wp-admin--admin-bar--height);
+	}
+
+	.alicorn-overlay {
+		min-height: calc(100dvh - var(--wp-admin--admin-bar--height));
+	}
+}
+
+// ---- Mega menu: one wide panel. Each submenu in it is a column with a heading.
+// inc/navigation.php keeps those columns always open.
+.wp-block-navigation.is-style-alicorn-megamenu {
+
+	@include break-navigation {
+
+		&,
+		.wp-block-navigation__responsive-container:not(.is-menu-open),
+		.wp-block-navigation__responsive-container:not(.is-menu-open) :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog, .wp-block-navigation__container),
+		.wp-block-navigation__container > .wp-block-navigation-item.has-child {
+			position: static;
+		}
+
+		.wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .has-child {
+
+			// Repeated class: has to beat WordPress's rules for open submenus.
+			> [aria-expanded="true"] ~ .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+				display: grid;
+				gap: var(--wp--preset--spacing--20);
+				grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+				inset-inline: var(--wp--style--root--padding-left, 0) var(--wp--style--root--padding-right, 0);
+				margin: 0;
+				top: 100%;
+				padding: var(--wp--preset--spacing--30);
+				width: auto;
+			}
+
+			.open-always {
+				align-items: stretch;
+				flex-flow: column nowrap;
+				gap: 0;
+				justify-content: start;
+
+				> .wp-block-navigation-item__content {
+					border-block-end: 1px solid var(--wp--custom--navigation--submenu--border--color);
+					flex: none;
+					font-weight: 700;
+					margin-block-end: 0.5rem;
+				}
+
+				> .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+					flex: none;
+					flex-direction: column;
+					gap: 0;
 					padding: 0;
-				}
-
-				&:hover, &:focus {
-					text-decoration: underline;
-				}	
-			}
-
-			&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-
-				&:not(.has-text-color) {
-					& > .wp-block-navigation-item__content{
-						color: var(--wp--preset--color--foreground);
-					}
-				}					
-			}
-
-			&:hover, &:focus {
-				background-color: transparent;
-				color: var(--wp--preset--color--foreground);	
-			}
-
-			// li item which has a submenu
-			&.wp-block-navigation-submenu {
-				border: 0;
-				background-color: transparent;
-				color: var(--wp--custom--color--primary-dark);	
-			}
-
-			// always show submenus
-			&.has-child {
-				display: block;
-				.wp-block-navigation__submenu-container {
-					background-color: transparent;
-					border: 0 !important;
-					height: auto !important;
-					left: auto !important;
-					opacity: 1 !important;
-					position: relative !important;
-					top: auto !important;
-					visibility: visible !important;
+					position: static;
 					width: 100%;
 
 					.wp-block-navigation-item__content {
-						padding: var(--wp--preset--spacing--05) 0;
+						display: block;
+						padding: 0.5em 1em;
+						width: 100%;
 					}
 				}
 			}
 
-			.wp-block-navigation__submenu-icon {
-				display: none !important;
+			:is(.wp-block-navigation-item__label, .wp-block-navigation-item__description) {
+				display: block;
+				padding: 0;
 			}
-			
 		}
 	}
 }
 
-// Vertical Navigation that is not in the footer
-div:not(.site-footer__nav) > .wp-block-navigation.is-vertical {
-
-	.wp-block-navigation-item {
-		border-top: 1px solid var(--wp--preset--color--translucent) !important;
-
-		&:not(.has-text-color) {
-			& > .wp-block-navigation-item__content{
-				color: var(--wp--preset--color--foreground);
-
-				&:hover, &:focus {
-					color: var(--wp--custom--color--interactive);
-				}
-			}
-		}
-
-		& > .wp-block-navigation-item__content {
-			padding-block: var(--wp--preset--spacing--05);
-			text-decoration: none;
-
-			.wp-block-navigation-item__label {
-				border-left-color: transparent;
-				border-left-width: 3px !important;
-				border-left-style: solid !important;
-				padding-inline-start: var(--wp--custom--navigation--item--padding-inline);
-			}
-
-			&:hover, &:focus {
-				background-color: rgba(0,0,0,.05);
-				text-decoration: none;
-			}
-		}
-
-		&.current-menu-item, &.current-menu-ancestor, &:has(> .current-menu-ancestor) {
-			& > .wp-block-navigation-item__content{
-
-				.wp-block-navigation-item__label {
-					border-left-color: var(--wp--custom--navigation--current--border--color);
-				}
-			}
-
-			&:not(.has-text-color) {
-				& > .wp-block-navigation-item__content{
-					color: var(--wp--custom--navigation--current--border--color);
-				}
-			}					
-		}
-
-		&:hover, &:focus {
-			color: var(--wp--custom--color--interactive);	
-		}
-
-		// li item which has a submenu
-		&.wp-block-navigation-submenu {
-			color: var(--wp--preset--color--foreground);	
-		}
-		
-		// nested menu items
-		.wp-block-navigation-item {
-			border: 0;
-			
-			& > .wp-block-navigation-item__content{
-				
-				
-				.wp-block-navigation-item__label {
-					border-left: 0 !important;
-					padding-inline-start: calc(1.5 * var(--wp--custom--navigation--item--padding-inline)) !important;
-				}
-			}	
-
-			.wp-block-navigation-item {
-				& > .wp-block-navigation-item__content{
-					.wp-block-navigation-item__label {
-						padding-inline-start: calc(2 * var(--wp--custom--navigation--item--padding-inline)) !important;
-					}
-				}	
-			}
-
-		}
-	}
-}
-
-/** Custom Megamenu Style **/
-.wp-block-navigation {
-	
-	&.is-style-alicorn-megamenu {
-		
-		@include break-small() {
-			// allows megamenu to be full width
-			position: static;
-			.wp-block-navigation__responsive-container, .wp-block-navigation__responsive-dialog {
-				position: static;
-			}
-			.wp-block-navigation__container {
-				position: static;
-				// first level menu items
-				& > .wp-block-navigation-item.has-child {
-					position: static;
-					& > .wp-block-navigation__submenu-container {
-						// full width menu with columns
-						position: absolute;
-						left: 0;
-						right: 0;		
-						display: flex;
-						flex-direction: row;
-
-						// first children of the submenu
-						& > .wp-block-navigation-item {
-							padding-block: var(--wp--preset--spacing--10);
-							padding-inline: var(--wp--custom--navigation--item--padding-inline);
-							flex-basis: 200px;
-							flex-grow: 1;
-
-							&:hover, &:focus {
-								& > .wp-block-navigation-item__label {
-									text-decoration: underline !important;
-								}
-							}
-
-							&.open-on-click {
-								// this menu item doesn't do anything in this configuration, so let's convert it to a heading
-								& > .wp-block-navigation-submenu__toggle {
-									
-									border-bottom-width: 1px;
-									border-bottom-style: solid;
-									border-bottom-color: currentColor;
-									color: inherit;
-									margin-block-end: var(--wp--preset--spacing--05);
-									pointer-events: none;
-
-									span {
-
-									}
-								}
-							}
-
-							& > .wp-block-navigation__submenu-icon {
-								display: none;
-							}
-
-							// imediate submenus are showing
-							& > .wp-block-navigation__submenu-container {
-								display: block;
-								height: auto;
-								opacity: 1;
-								visibility: visible;
-								top: 0;
-
-								& > .wp-block-navigation-item {
-									background-color: transparent !important;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+// The panel is as wide as the header.
+.site-header:has(.is-style-alicorn-megamenu) {
+	position: relative;
 }

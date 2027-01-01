@@ -1,9 +1,14 @@
+@use "../base/breakpoints" as *;
+@use "../base/mixins" as *;
+
 .alicorn-query {
+
     .wp-block-post-template:where(:not(.is-layout-grid)) {
        
        .wp-block-post-featured-image {
           margin: 0;
        }
+
        .alicorn-query__group {
           display: flex;
           flex-direction: column;
@@ -15,9 +20,11 @@
        }
        // $break-small
        @media only screen and (min-width: 600px ) {
+
           .wp-block-post-featured-image {
              max-width: 50%;
           }
+
           .alicorn-query__group {
              flex-direction: row;
           }
@@ -27,6 +34,7 @@
  }
 
  .wp-block-group.alicorn-card {
+   background-color: var(--wp--preset--color--background);
    border: var(--wp--custom--tokens--border-width--card) solid var(--wp--custom--color--card-border);
    border-radius: var(--wp--custom--tokens--border-radius--card);
    overflow: hidden;
@@ -41,8 +49,37 @@
    }
  }
 
+// The image zooms when its link or the title is hovered.
+.wp-block-post-template .wp-block-post-featured-image {
+	overflow: hidden;
+
+	img {
+
+		@include motion-ok {
+			transition: scale var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+		}
+	}
+}
+
+.wp-block-post:has(:is(.wp-block-post-featured-image, .wp-block-post-title) a:hover) .wp-block-post-featured-image img {
+
+	@include motion-ok {
+		scale: 1.04;
+	}
+}
+
  .wp-block-group.alicorn-list {
+
    .wp-block-post-featured-image {
       border-radius: var(--wp--custom--tokens--border-radius--card);
+
+      // The same width for every post, whatever size its image is.
+      @media (min-width: 600px) {
+         flex: 0 0 30%;
+      }
+   }
+
+   .wp-block-post-featured-image img {
+      width: 100%;
    }
  }

@@ -1,34 +1,39 @@
 // Base
 // - Reset the browser
-@import "base/style";
+@use "base";
 
 // Elements
 // - Styles for basic HTML elemants
-@import "elements/style";
+@use "elements";
 
 // Blocks
 // - These styles replace key Block styles for fonts, colors, and
 //   spacing with CSS-variables overrides
-@import "blocks/button";
-@import "blocks/calendar";
-@import "blocks/cover";
-@import "blocks/details";
-@import "blocks/file";
-@import "blocks/list";
-@import "blocks/media";
-@import "blocks/misc";
-@import "blocks/navigation";
-@import "blocks/pagination";
-@import "blocks/query";
-@import "blocks/quote";
-@import "blocks/search";
-@import "blocks/separator";
-@import "blocks/site-tagline";
-@import "blocks/table";
+@use "blocks/accordion";
+@use "blocks/button";
+@use "blocks/cover";
+@use "blocks/details";
+@use "blocks/display-settings";
+@use "blocks/group";
+@use "blocks/list";
+@use "blocks/media";
+@use "blocks/misc";
+@use "blocks/navigation";
+@use "blocks/pagination";
+@use "blocks/query";
+@use "blocks/quote";
+@use "blocks/search";
+@use "blocks/separator";
+@use "blocks/table";
+@use "blocks/tabs";
 
 // Post Elements & Templates
-@import "post/comments";
-@import "post/content";
-@import "post/meta";
-@import "post/archive";
-@import "templates/templates";
+@use "post/comments";
+@use "post/content";
+@use "post/meta";
+
+// Patterns
+@use "patterns/form";
+@use "patterns/hero";
+@use "patterns/layouts";
+@use "patterns/steps";

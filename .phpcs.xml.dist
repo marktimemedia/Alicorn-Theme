@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<ruleset name="Alicorn">
+	<description>WordPress coding standards, and nothing PHP 8.3 can't run.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<arg name="basepath" value="."/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+	<!-- Pattern headers are data for WordPress, not documentation. -->
+	<rule ref="Squiz.Commenting.FileComment">
+		<exclude-pattern>*/patterns/*</exclude-pattern>
+	</rule>
+	<config name="minimum_wp_version" value="7.2"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="alicorn"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="alicorn"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="8.3-"/>
+</ruleset>

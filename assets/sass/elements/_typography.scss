@@ -1,46 +1,18 @@
-// Default link styles
-a:where(:not(.wp-block-button__link, .button, .wp-element-button)) {
-    color: var(--wp--custom--color--interactive-text);
-	text-underline-offset: .1em;
-    text-decoration-thickness: 0.05em !important;
-
-	&:hover,
-	&:active,
-	&:focus {
-		color: var(--wp--custom--color--interactive-text-hover)
-	}
-}
-
+// Link colors and underlines are in theme.json.
 a {
-	cursor: pointer;
-	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
-	
-	&:hover,
-	&:active,
-	&:focus {
-		transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
-	}
+	text-decoration-thickness: from-font;
+	text-underline-offset: 0.1em;
+	transition:
+		color var(--wp--custom--motion--duration--fast) linear,
+		text-decoration-thickness var(--wp--custom--motion--duration--fast) linear;
 }
 
-// Select the focus states of all non-wpadmin and screen reader links
-a:where(:not(.ab-item):not(.screen-reader-shortcut)) {
+// Links in text get a thicker underline on hover.
+:where(p, li, dd, figcaption, td) > a:where(:not([class])) {
+	text-decoration-thickness: 0.06em;
 
-	// match focus outline
-	&:active,
-	&:focus {
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
-	}
-}
-
-//Links that appear in the main content area
-.block-editor-block-list__layout a, // Needed for the post area
-.wp-block-post-content a {
-	text-decoration-line: var(--wp--custom--paragraph--link--typography--text-decoration);
-
-	&:hover,
-	&:focus {
-		text-decoration: var(--wp--custom--paragraph--link--hover--typography--text-decoration);
+	&:hover {
+		text-decoration-thickness: 0.14em;
 	}
 }
 
@@ -62,9 +34,11 @@ ul, ol {
 dl {
 	margin-top: var(--wp--custom--gap--vertical);
 	margin-bottom: var(--wp--custom--gap--vertical);
+
 	dt {
-		font-weight: bold;
+		font-weight: 700;
 	}
+
 	dd {
 		margin-left: 0;
 		margin-bottom: var(--wp--custom--gap--vertical);
@@ -73,17 +47,11 @@ dl {
 
 pre {
 	overflow: auto;
-    line-height: var(--wp--custom--code--typography--line-height);
 }
 
-code {
-	display: inline-block;
-	line-height: inherit;
-}
-
-code, pre {
-    font-family: var(--wp--custom--code--typography--font-family);
-    font-weight: var(--wp--custom--code--typography--font-weight); 
+:where(code, pre) {
+	font-family: var(--wp--custom--code--typography--font-family);
+	font-weight: var(--wp--custom--code--typography--font-weight);
 }
 
 hr {
@@ -95,17 +63,38 @@ hr {
 
  // larger than paragraph, smaller than ~24px should be treated like pullquote/lead typography
  .has-emphasis-font-size, .has-intermediate-font-size {
-	line-height: var(--theme--intro--line-height);
+	line-height: var(--wp--custom--tokens--line-height--intro);
  }
 
  // larger than ~24px should be treated like heading typography
- .has-medium-font-size, .has-large-font-size, .has-x-large-font-size, .has-xx-large-font-size, .has-display-font-size {
-	line-height: var(--theme--heading--line-height);
+// Headings have their own, so a smaller size doesn't loosen them.
+ .has-medium-font-size:not(h1, h2), .has-large-font-size:not(h1, h2) {
+	line-height: var(--wp--custom--subheading--typography--line-height);
  }
+
+ .has-x-large-font-size, .has-xx-large-font-size {
+	letter-spacing: var(--wp--custom--tokens--letter-spacing--heading);
+	line-height: var(--wp--custom--heading--typography--line-height);
+ }
+
+ .has-display-font-size {
+	letter-spacing: var(--wp--custom--tokens--letter-spacing--display);
+	line-height: var(--wp--custom--tokens--line-height--display);
+ }
+
+// Even line lengths in headings and intros, no stray last word in paragraphs.
+p, li, dd, figcaption {
+	text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6, .has-emphasis-font-size, blockquote p {
+	text-wrap: balance;
+}
 
  // if text-decoration:none is applied in editor, links should observe this but have underlines on hover/focus
  [style*="text-decoration:none"], .has-text-decoration-none {
-	& > a {
+
+	> a {
 		text-decoration-line:none !important;
 
 		&:hover, &:focus {
@@ -113,4 +102,26 @@ hr {
 			text-decoration-line: var(--wp--custom--paragraph--link--hover--typography--text-decoration) !important;
 		}
 	}
+}
+
+// Stands in while Montserrat loads, stretched to the same width so lines don't rewrap.
+// theme.json can't describe a font that's already on the device.
+@font-face {
+	ascent-override: 86%;
+	descent-override: 22%;
+	font-family: "Montserrat Fallback";
+	font-weight: 100 500;
+	line-gap-override: 0%;
+	size-adjust: 112.6%;
+	src: local("Arial"), local("Roboto");
+}
+
+@font-face {
+	ascent-override: 88%;
+	descent-override: 23%;
+	font-family: "Montserrat Fallback";
+	font-weight: 600 900;
+	line-gap-override: 0%;
+	size-adjust: 110.4%;
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
 }

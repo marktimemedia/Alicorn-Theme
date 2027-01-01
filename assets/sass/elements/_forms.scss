@@ -1,113 +1,52 @@
-/** Inputs & Forms **/
-input.wp-block-search__input,
-input[type="text"],
-input[type="email"],
-input[type="url"],
-input[type="password"],
-input[type="search"],
-input[type="number"],
-input[type="tel"],
-input[type="range"],
-input[type="date"],
-input[type="month"],
-input[type="week"],
-input[type="time"],
-input[type="datetime"],
-input[type="datetime-local"],
-input[type="color"],
-textarea {
+// Text fields, selects and labels are in theme.json. These types aren't covered there.
+:where(input:is([type="date"], [type="month"], [type="week"], [type="time"], [type="datetime"], [type="datetime-local"], [type="color"])) {
 	background: var(--wp--custom--form--color--background);
 	border: var(--wp--custom--form--border--width) var(--wp--custom--form--border--style) var(--wp--custom--form--border--color);
 	border-radius: var(--wp--custom--form--border--radius);
-	box-shadow: var(--wp--custom--form--color--box-shadow);
 	color: var(--wp--custom--form--color--text);
-	font-family: inherit;
+	font: inherit;
+	line-height: var(--wp--custom--form--typography--line-height);
 	padding: var(--wp--custom--form--padding);
-
-	&:focus {
-		border-color: var(--wp--custom--form--color--border);
-		color: var(--wp--custom--form--color--text);
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
-	}
 }
-
-input[type="checkbox"] {
-	-webkit-appearance: none;
-    -moz-appearance: none;
-    -o-appearance: none;
-    appearance: none;
-	border: var(--wp--custom--form--border--width) var(--wp--custom--form--border--style) var(--wp--custom--form--border--color);
-	border-radius: var(--wp--custom--form--border--radius);
-	content: var(--wp--custom--form--checkbox--unchecked--content);
-	height: var(--wp--custom--form--checkbox--sizing--height);
-	width: var(--wp--custom--form--checkbox--sizing--width);
-	background: var(--wp--custom--form--color--background);
-	&:checked {
-		content: var(--wp--custom--form--checkbox--checked--content);
-		font-size: var(--wp--custom--form--checkbox--checked--font-size);
-		left: var(--wp--custom--form--checkbox--checked--position--left);
-		top: var(--wp--custom--form--checkbox--checked--position--top);
-	}
-}
-
 
 input[type="checkbox"],
-input[type="submit"],
-button {
-	transition: all 0.3s;
-	&:focus {
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
-	}
-
-	&::placeholder {
-		color: var(--wp--custom--form--color--text);
-		opacity: 0.66;
-	}
+input[type="radio"] {
+	accent-color: var(--wp--custom--color--interactive);
+	height: 1.25em;
+	vertical-align: middle;
+	width: 1.25em;
 }
 
-input::file-selector-button {
-	background-color: var(--wp--custom--button--color--background) !important;
-	color: var(--wp--custom--button--color--text) !important;
-  }
+::placeholder {
+	color: inherit;
+	opacity: 0.7;
+}
 
-select {
-	font-family: inherit;
-	font-size: 100%;
+:where(input[type="file"]) {
+	font: inherit;
+}
+
+:where(input)::file-selector-button {
+	background-color: var(--wp--custom--button--color--background);
+	border: 0;
+	border-radius: var(--wp--custom--button--border--radius);
+	color: var(--wp--custom--button--color--text);
+	font: inherit;
+	margin-inline-end: 0.75em;
+	padding: 0.5em 1em;
+}
+
+:where(input, select, textarea) {
+	transition: border-color var(--wp--custom--motion--duration--fast) linear;
 }
 
 textarea {
+	vertical-align: top;
 	width: 100%;
 }
 
-label {
-	font-size: var(--wp--custom--form--label--typography--font-size);
-	font-weight: var(--wp--custom--form--label--typography--font-weight);
-	letter-spacing: var(--wp--custom--form--label--typography--letter-spacing);
-	text-transform: var(--wp--custom--form--label--typography--text-transform);
-	margin-top:  var(--wp--custom--form--label--spacing--margin--top);
-	margin-bottom:  var(--wp--custom--form--label--spacing--margin--bottom);
-}
-
-// Vertically align checkbox + label relationship
-input[type=checkbox] + label {
+:is(input[type="checkbox"], input[type="radio"]) + label {
 	display: inline;
-	margin-left: 0.5em;
-	line-height: 1em;
+	line-height: 1;
+	margin-inline-start: 0.5em;
 }
-
-/**
- * Buttons
- */
- button:where(:not([role='presentation']):not(.components-button):not([class*="navigation"]):not([class*="customize"])),
- input[type="submit"] {
-	 @include button-main-styles;
-	 @include button-hover-styles;
- }
- 
- a.button {
-	text-decoration: none;
-	@include button-main-styles;
-	@include button-hover-styles;
- }

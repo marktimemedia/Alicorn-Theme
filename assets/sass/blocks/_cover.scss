@@ -1,15 +1,114 @@
+@use "../base/mixins" as *;
+
 // Cover
 :where(.wp-block-cover-image:not(.has-text-color)), :where(.wp-block-cover:not(.has-text-color)) {
-	color: var(--wp--custom--color--background);
+	color: var(--wp--preset--color--background);
+}
+
+:where(.wp-block-cover.is-light:not(.has-text-color)) {
+	color: var(--wp--preset--color--foreground);
+}
+
+// Links and outline buttons match the text, whatever the cover's color is.
+.wp-block-cover {
+	--wp--custom--button--outline--color--text: currentcolor;
+	--alicorn-link: currentcolor;
+	--alicorn-link-hover: currentcolor;
+
+	// Leaves alone a link color someone picked for a block in here.
+	a:where(:not(.wp-element-button, .has-link-color *)) {
+		color: var(--alicorn-link);
+
+		&:hover {
+			color: var(--alicorn-link-hover);
+		}
+	}
+}
+
+// A custom color stays the same in dark mode, so what's on it does too. Photos are in base/_color-modes.scss.
+.alicorn-hero,
+.is-style-cover-photo,
+.wp-block-cover:has(> .wp-block-cover__background:not([class*="-background-color"], [class*="-gradient-background"])) {
+	color-scheme: light;
+}
+
+.alicorn-hero,
+.is-style-cover-photo {
+	--wp--custom--button--outline--border--color: var(--wp--preset--color--background);
+	--wp--custom--button--outline--color--text: var(--wp--preset--color--background);
+}
+
+// A gradient fades out, so it gets a flat layer too. Long titles stay readable on pale photos.
+.is-style-cover-photo > .has-background-gradient::before {
+	background-color: #000;
+	content: "";
+	inset: 0;
+	opacity: 0.45;
+	position: absolute;
+
+	@include more-contrast {
+		opacity: 0.8;
+	}
+}
+
+// Without a photo it's a plain band.
+.is-style-cover-photo:not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background, > .components-placeholder)) {
+	background-color: var(--wp--preset--color--primary-darkest);
+	min-height: 0 !important; // The block's height is inline.
+
+	> .wp-block-cover__background {
+		display: none;
+	}
 }
 
 // Cover Hero Patterns
 .alicorn-hero {
 	padding-block: var(--wp--custom--gap--vertical);
+
 	.alicorn-hero__callout {
 		background-color: var(--wp--custom--color--banner-background);
 		border-radius: var(--wp--custom--tokens--border-radius--banner);
 		color: var(--wp--custom--color--banner-text);
+
+		:is(h1, h2, h3) {
+			color: inherit;
+		}
+		font-family: var(--wp--custom--tokens--font-family--callout);
+		font-weight: var(--wp--custom--tokens--font-weight--callout);
 		padding: var(--wp--custom--tokens--block-spacing--banner) var(--wp--custom--tokens--inline-spacing--banner);
+	}
+}
+
+// Pause button on background videos. inc/motion.php adds it.
+.wp-block-cover .alicorn-pause {
+	align-items: center;
+	background-color: rgb(0 0 0 / 75%);
+	border: 2px solid #fff;
+	border-radius: 50%;
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	height: 44px;
+	inset-block-end: var(--wp--preset--spacing--20);
+	inset-inline-end: var(--wp--preset--spacing--20);
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	width: 44px;
+	z-index: 2;
+
+	&[hidden] {
+		display: none;
+	}
+
+	svg {
+		fill: currentcolor;
+		height: 1.25rem;
+		width: 1.25rem;
+	}
+
+	&:not(.is-paused) .alicorn-pause__play,
+	&.is-paused .alicorn-pause__pause {
+		display: none;
 	}
 }

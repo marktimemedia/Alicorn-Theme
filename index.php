@@ -1,2 +1,6 @@
 <?php
-	# This page intentionally left blank
+/**
+ * Silence is golden.
+ *
+ * @package alicorn
+ */

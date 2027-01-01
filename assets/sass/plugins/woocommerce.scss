@@ -1,0 +1,209 @@
+@use "../base/mixins" as *;
+
+// Notices on classic and block pages.
+$notices: (
+	info: ".woocommerce-info, .wc-block-components-notice-banner.is-info",
+	success: ".woocommerce-message, .wc-block-components-notice-banner.is-success",
+	warn: ".wc-block-components-notice-banner.is-warning",
+	error: ".woocommerce-error, .wc-block-components-notice-banner.is-error",
+);
+
+@each $type, $selector in $notices {
+
+	:root :is(#{$selector}) {
+		@include message($type);
+		list-style: none;
+
+		> svg {
+			background-color: var(--wp--custom--color--#{$type});
+			fill: var(--wp--custom--color--#{$type}-background);
+		}
+
+		.wc-block-components-notice-banner__content.wc-block-components-notice-banner__content a,
+		a:not(.wp-element-button) {
+			color: inherit !important; // Beats WooCommerce's own.
+			opacity: 1;
+		}
+	}
+}
+
+// Fields on the cart and checkout blocks. Their labels float inside the field.
+:root :is(.wc-block-components-text-input, .wc-block-components-textarea, .wc-block-components-combobox, .wc-blocks-components-select, .wc-block-components-country-input) :is(input:not([type="checkbox"], [type="radio"]), textarea, select, .wc-blocks-components-select__container, .components-form-token-field__input) {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+	border-radius: var(--wp--custom--form--border--radius);
+	color: var(--wp--preset--color--foreground);
+}
+
+:root .has-error :is(input, textarea, select) {
+	border-color: var(--wp--custom--color--error);
+}
+
+// WooCommerce turns the field white while you type.
+.wc-block-components-text-input.wc-block-components-text-input.wc-block-components-text-input:is(div) input:focus {
+	background-color: var(--wp--preset--color--background);
+	color: var(--wp--preset--color--foreground);
+}
+
+// The lists and checkboxes come with a white background and pale labels.
+.wc-block-components-combobox.wc-block-components-combobox .wc-block-components-combobox-control.wc-block-components-combobox-control {
+
+	input.components-combobox-control__input.components-combobox-control__input,
+	.components-form-token-field__suggestions-list.components-form-token-field__suggestions-list {
+		background-color: var(--wp--preset--color--background);
+		border-color: var(--wp--custom--form--border--color);
+		color: var(--wp--preset--color--foreground);
+	}
+
+	.components-form-token-field__suggestion.is-selected {
+		background-color: var(--wp--custom--button--color--background);
+		color: var(--wp--custom--button--color--text);
+	}
+}
+
+.wc-block-components-checkbox.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"] {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__mark {
+	fill: currentcolor;
+}
+
+:root :is(.wc-block-components-text-input, .wc-block-components-combobox, .wc-blocks-components-select):is(div, div) :is(label, label.components-base-control__label.components-base-control__label) {
+	color: inherit;
+	opacity: 1;
+}
+
+:root .has-error.has-error.has-error:is(div) label {
+	color: var(--wp--custom--color--error);
+}
+
+// Product tabs.
+.woocommerce.woocommerce div.product .woocommerce-tabs ul.tabs {
+
+	li {
+		background-color: var(--wp--preset--color--subtle);
+		border-color: var(--wp--custom--color--card-border);
+	}
+
+	li.active {
+		background-color: var(--wp--preset--color--background);
+	}
+
+	li a {
+		color: var(--wp--preset--color--foreground);
+	}
+}
+
+// The rating stars are smaller than the 24px minimum.
+.woocommerce p.stars a {
+	height: 24px;
+	line-height: 24px;
+	width: 24px;
+
+	&::before {
+		line-height: 24px;
+		width: 24px;
+	}
+}
+
+:root .wc-block-components-validation-error,
+.woocommerce .required {
+	color: var(--wp--custom--color--error);
+}
+
+// Searchable country and state lists on classic pages.
+.select2-container .select2-selection,
+.select2-dropdown {
+	background-color: var(--wp--preset--color--background);
+	border-color: var(--wp--custom--form--border--color);
+	color: var(--wp--preset--color--foreground);
+}
+
+.select2-container .select2-selection .select2-selection__rendered {
+	color: inherit;
+}
+
+.select2-container .select2-results__option--highlighted[aria-selected],
+.select2-container .select2-results__option--highlighted[data-selected] {
+	background-color: var(--wp--custom--button--color--background);
+	color: var(--wp--custom--button--color--text);
+}
+
+// WooCommerce expects a palette color called "base" to be the page background. Ours is a gray.
+.wc-block-components-order-summary .wc-block-components-order-summary-item__quantity.wc-block-components-order-summary-item__quantity span {
+	color: var(--wp--preset--color--background);
+}
+
+// Product grids: buttons line up along the bottom of each row.
+.wc-block-product-template:is(.wc-block-product-template__responsive, .is-flex-container) > .wc-block-product,
+.woocommerce ul.products > li.product {
+	display: flex;
+	flex-direction: column;
+}
+
+.wc-block-product > .wc-block-components-product-button,
+.woocommerce ul.products > li.product > .button {
+	margin-block-start: auto;
+}
+
+// Classic lists, like related products, are floats, which can't share a height.
+.woocommerce ul.products {
+	display: flex;
+	flex-wrap: wrap;
+
+	&::before,
+	&::after {
+		display: none;
+	}
+
+	> li.product > .button {
+		align-self: flex-start;
+	}
+
+	// WooCommerce goes to two columns here.
+	@media (max-width: 768px) {
+		justify-content: space-between;
+	}
+}
+
+// Product images zoom inside their frame, like post images.
+.wc-block-product .wc-block-components-product-image a {
+	border-radius: inherit;
+	display: block;
+	overflow: hidden;
+}
+
+.wc-block-product .wc-block-components-product-image img {
+
+	@include motion-ok {
+		transition: scale var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+	}
+}
+
+.wc-block-product:has(:is(.wc-block-components-product-image, .wp-block-post-title) a:hover) .wc-block-components-product-image img {
+
+	@include motion-ok {
+		scale: 1.04;
+	}
+}
+
+// Classic images have no frame, so the picture zooms inside its own box. Browsers that can't do that leave it still.
+.woocommerce ul.products > li.product .woocommerce-loop-product__link {
+
+	img {
+
+		@include motion-ok {
+			object-view-box: inset(0);
+			transition: object-view-box var(--wp--custom--motion--duration--slow) var(--wp--custom--motion--easing);
+		}
+	}
+
+	&:hover img {
+
+		@include motion-ok {
+			object-view-box: inset(2%);
+		}
+	}
+}

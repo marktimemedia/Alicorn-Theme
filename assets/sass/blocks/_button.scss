@@ -1,80 +1,81 @@
-@import '../base/mixins';
+@use "../base/mixins" as *;
 
-// Buttons
- .wp-block-button {
-	.wp-block-button__link {
-		@include button-hover-styles;
-		@include button-padding-border-styles;
-		text-decoration: none;
-    	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
+// Colors, borders and states are in theme.json and styles/blocks/, so Global Styles can change them.
+.wp-element-button,
+.wp-block-button__link {
+	@include color-transition;
+	cursor: pointer;
+
+	// Buttons with their own colors have no hover color to switch to.
+	&:where(.has-background, .has-text-color) {
+
+		&:hover {
+			filter: saturate(0.5);
+		}
+
+		&:active {
+			filter: saturate(0.3);
+		}
 	}
-	&.is-style-outline {
-		.wp-block-button__link {
-			--wp--custom--button--color--text: var(--wp--custom--button--outline--color--text);
-			--wp--custom--button--color--background: transparent;
-			--wp--custom--button--border--color: var(--wp--custom--button--outline--border--color);
-			--wp--custom--button--hover--color--background: var(--wp--preset--color--background);
-			--wp--custom--button--hover--color--text: var(--wp--preset--color--foreground);
-			--wp--custom--button--hover--border--color: var(--wp--preset--color--foreground);
-			@include button-main-styles;
-			@include button-hover-styles;
-		}
-		
-		&.has-text-color {
-			border-color: currentColor;
-		}
-		&:not(.has-text-color) {
-			color: var(--wp--custom--button--outline--color--text);
 
-			&:hover, &:focus {
-				color: var(--wp--custom--color--interactive-hover);
-				--wp--custom--button--border--color: var(--wp--custom--color--interactive-hover);
+	// With only a text color chosen, keep the background the same so the text stays readable.
+	&.has-text-color:not(.has-background):is(:hover, :focus-visible, :active) {
+		background-color: var(--wp--custom--button--color--background);
+
+		.is-style-outline > & {
+			background-color: transparent;
+			border-color: currentcolor;
+		}
+	}
+
+	// Lift on hover, press on click.
+	@include motion-ok {
+
+		&:hover {
+			translate: 0 -2px;
+		}
+
+		&:active {
+			scale: 0.98;
+			translate: 0 1px;
+		}
+	}
+}
+
+// Links and buttons from plugins and custom HTML, which WordPress's button styles don't reach.
+:is(a.button, button.button, button:not([class], [role="tab"]), input[type="submit"]):where(:not(.wp-element-button)),
+p.wp-block-post-excerpt__more-text .wp-block-post-excerpt__more-link {
+	@include button;
+}
+
+// Arrow link: the arrow nudges forward on hover.
+.is-style-button-arrow .wp-block-button__link {
+	padding-inline: 0;
+
+	&::after {
+		content: "\2192" / "";
+		display: inline-block;
+		margin-inline-start: 0.5em;
+
+		[dir="rtl"] & {
+			content: "\2190" / "";
+		}
+
+		@include motion-ok {
+			transition: translate var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing);
+		}
+	}
+
+	&:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+
+		@include motion-ok {
+			translate: none;
+
+			&::after {
+				translate: calc(0.25em * var(--alicorn-side)) 0;
 			}
-			&:active {
-				color: var(--wp--custom--button--active--color--background);
-				--wp--custom--button--color--background: transparent;
-				--wp--custom--button--border--color: var(--wp--custom--button--active--color--background);
-			}
 		}
 	}
-}
-
-.wp-block-buttons {
-	gap: var(--wp--preset--spacing--10);
-	.wp-block-button:last-child {
-		margin-bottom: 0;
-	}
-}
-
-// other specific items that should behave as a button
-.wp-block-navigation__responsive-container-open, p.wp-block-post-excerpt__more-text .wp-block-post-excerpt__more-link {
-	@include button-main-styles;
-	@include button-hover-styles;
-	@include button-padding-border-styles;
-	text-decoration: none;
-	transition: var(--wp--custom--animation--transition-type) var(--wp--custom--animation--transition-duration);
-}
-
-// Button Customn Styles
-.is-style-button-secondary, button.secondary, .button.secondary {
-	//change the color variables
-	--wp--custom--button--color--background: var(--wp--preset--color--secondary);
-	--wp--custom--button--border--color: var(--wp--preset--color--secondary);
-	--wp--custom--button--hover--color--background: var(--wp--preset--color--secondary-dark);
-	--wp--custom--button--hover--border--color: var(--wp--preset--color--secondary-dark);
-	--wp--custom--button--active--color--background: var(--wp--preset--color--secondary-shade);
-	--wp--custom--button--active--border--color: var(--wp--preset--color--secondary-shade);
-}
-
-.is-style-button-reverse, button.reverse, .button.reverse {
-	//change the color variables
-	--wp--custom--button--color--text: var(--wp--preset--color--primary-dark);
-	--wp--custom--button--color--background: var(--wp--preset--color--white);
-	--wp--custom--button--border--color: var(--wp--preset--color--white);
-	--wp--custom--button--hover--color--text: var(--wp--preset--color--primary-dark);
-	--wp--custom--button--hover--color--background: var(--wp--preset--color--primary-subtle);
-	--wp--custom--button--hover--border--color: var(--wp--preset--color--primary-subtle);
-	--wp--custom--button--active--color--text: var(--wp--preset--color--primary-shade);
-	--wp--custom--button--active--color--background: var(--wp--preset--color--primary-subtle);
-	--wp--custom--button--active--border--color: var(--wp--preset--color--primary-subtle);
 }

@@ -1,22 +1,41 @@
-// Hide an element accesibly instead of using display: none;
-// Source: https://github.com/WordPress/gutenberg/blob/3da717b8d0ac7d7821fc6d0475695ccf3ae2829f/packages/block-editor/src/components/responsive-block-control/style.scss#L1
-@mixin hide-accesibly {
-	border: 0;
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	height: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute;
-	width: 1px;
-	word-wrap: normal !important;
+// Movement only runs while <html> says it can. inc/visitor-settings.php sets that before the page paints.
+@mixin motion-ok {
+
+	:root[data-motion="full"] & {
+		@content;
+	}
+}
+
+// The same, on <html> itself.
+@mixin motion-ok-root {
+
+	&[data-motion="full"] {
+		@content;
+	}
+}
+
+// Entrances and scroll effects, which a site can turn off with settings.custom.motion.show.
+@mixin entrance-ok {
+
+	:root[data-motion="full"]:not([data-entrances="off"]) & {
+		@content;
+	}
+}
+
+@mixin color-transition {
+	transition:
+		background-color var(--wp--custom--motion--duration--fast) linear,
+		border-color var(--wp--custom--motion--duration--fast) linear,
+		color var(--wp--custom--motion--duration--fast) linear,
+		translate var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing),
+		scale var(--wp--custom--motion--duration--fast) var(--wp--custom--motion--easing);
 }
 
 @mixin post-meta-icon {
 	display: flex;
 	flex-wrap: wrap;
-	&:before {
+
+	&::before {
 		align-self: center;
 		content: '';
 		display: inline-block;
@@ -27,121 +46,66 @@
 		-webkit-mask-size: contain;
 		mask-repeat: no-repeat;
 		-webkit-mask-repeat: no-repeat;
-		background-color: currentColor;
+		background-color: currentcolor;
 	}
 }
 
-@mixin post-meta-with-separator( $content ) {
-	&.wp-block-group {
-		gap: 0;
-	}
-
-	> * {
-		&:not(:first-child):before {
-			color: var(--wp--preset--color--background);
-			content: $content;
-			margin-left: var(--wp--custom--gap--baseline);
-			margin-right: var(--wp--custom--gap--baseline);
-		}
-	}
-}
-
-// NOTE: These remain for the styling of buttons that are NOT blocks and is used elsewhere.  This can be removed when those no longer exist.
-// See https://github.com/WordPress/gutenberg/issues/29167
-@mixin button-main-styles {
-	@include button-padding-border-styles;
-	@include button-typography-styles;
-	@include button-color-styles;
-}
-
-@mixin button-color-styles {
-	opacity: 1;
-	color: var(--wp--custom--button--color--text);
+// For buttons WordPress's own button styles don't reach. The same settings, so they always match.
+@mixin button {
+	@include color-transition;
 	background-color: var(--wp--custom--button--color--background);
-	border-color: var(--wp--custom--button--border--color);
-	background-clip: border-box;
-	svg {
-		fill: currentColor;
-	}
-}
-
-//standard Button padding.  Account for desired padding size and the size of the border width (so that the total height of
-//standard and outline buttons are equal.
-@mixin button-padding-border-styles {
+	border: var(--wp--custom--button--border--width) var(--wp--custom--button--border--style) var(--wp--custom--button--border--color);
 	border-radius: var(--wp--custom--button--border--radius);
-	border-style: var(--wp--custom--button--border--style);
-	border-width: var(--wp--custom--button--border--width);
-	padding-top: var(--wp--custom--button--spacing--border-padding--top);
-	padding-bottom: var(--wp--custom--button--spacing--border-padding--bottom);
-	padding-left: var(--wp--custom--button--spacing--border-padding--left);
-	padding-right: var(--wp--custom--button--spacing--border-padding--right);
-}
-
-@mixin button-typography-styles {
-	font-weight: var(--wp--custom--button--typography--font-weight);
+	color: var(--wp--custom--button--color--text);
+	cursor: pointer;
+	display: inline-block;
 	font-family: inherit;
 	font-size: var(--wp--custom--button--typography--font-size);
+	font-weight: var(--wp--custom--button--typography--font-weight);
 	line-height: var(--wp--custom--button--typography--line-height);
-	text-decoration: none; // Needed because link styles inside .entry-content add a text decoration
+	padding: var(--wp--custom--button--spacing--border-padding--top) var(--wp--custom--button--spacing--border-padding--right) var(--wp--custom--button--spacing--border-padding--bottom) var(--wp--custom--button--spacing--border-padding--left);
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--wp--custom--button--hover--color--background);
+		border-color: var(--wp--custom--button--hover--border--color);
+		color: var(--wp--custom--button--hover--color--text);
+	}
+
+	&:focus-visible {
+		outline-offset: var(--wp--custom--button--focus--outline--offset);
+	}
+
+	&:active {
+		background-color: var(--wp--custom--button--active--color--background);
+		border-color: var(--wp--custom--button--active--border--color);
+		color: var(--wp--custom--button--active--color--text);
+	}
 }
 
+// A message about something that happened: info, success, warn or error.
+// The words carry the meaning. The color only backs it up.
+@mixin message($type) {
+	background-color: var(--wp--custom--color--#{$type}-background);
+	border: 1px solid var(--wp--custom--color--#{$type});
+	border-inline-start-width: 4px;
+	border-radius: var(--wp--custom--tokens--border-radius--input);
+	color: var(--wp--preset--color--foreground);
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
+}
 
-// NOTE: These remain for the hover styling of blocks.  This can be removed when the button block has configurable hover states.
-// The mechanism below ONLY CHANGES CSS VARIABLES that are already applied to properties (above)
-// See https://github.com/WordPress/gutenberg/issues/4543
-@mixin button-hover-styles {
-	//The following changes should ONLY be changed if the user has NOT set a custom color
-	&:where(:not(.has-background):not(.has-text-color)) {
-		&:hover,
-		&:focus,
-		&.has-focus {
-			//change the color variables to the hover equivalent
-			--wp--custom--button--color--text: var(--wp--custom--button--hover--color--text);
-			--wp--custom--button--color--background: var(--wp--custom--button--hover--color--background);
-			--wp--custom--button--border--color: var(--wp--custom--button--hover--border--color);
-			@include button-color-styles;
-		}
-		&:active {
-			--wp--custom--button--color--text: var(--wp--custom--button--active--color--text);
-			--wp--custom--button--color--background: var(--wp--custom--button--active--color--background);
-			--wp--custom--button--border--color: var(--wp--custom--button--active--border--color);
-		}
+// More contrast, from the device or from Display settings.
+@mixin more-contrast {
+
+	:root[data-contrast="more"] & {
+		@content;
 	}
 
-	&:where(:not(.has-text-color)) {
-		&:hover,
-		&:focus,
-		&.has-focus {
-			//change the color variables to the hover equivalent
-			--wp--custom--button--color--text: var(--wp--custom--button--hover--color--text);
-			color: var(--wp--custom--button--color--text);
-		}
-		&:active {
-			--wp--custom--button--color--text: var(--wp--custom--button--active--color--text);
-			color: var(--wp--custom--button--color--text);
-		}
-	}
-	// there are no hover states for custom color buttons right now, let's give it a filter to indicate change
-	&.has-background, &.has-text-color {
-		&:hover {
-			filter: saturate(0.5);
-		}
-		&:focus,
-		&.has-focus {
-			filter: saturate(1);
-		}
-		&:active {
-			filter: saturate(0.3);
-		}
-	}
+	@media (prefers-contrast: more) {
 
-	&:hover, &:focus, &:active {
-		cursor: pointer;
-		text-decoration: none;
-	}
-
-	&:focus {
-		outline: .25rem solid var(--wp--custom--color--focus);
-		outline-offset: 0;
+		:root:not([data-contrast]) & {
+			@content;
+		}
 	}
 }

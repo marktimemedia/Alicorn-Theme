@@ -1,0 +1,55 @@
+@use "../base/mixins" as *;
+
+// Type, spacing and lines are in theme.json.
+.wp-block-accordion-heading__toggle {
+
+	&:hover {
+		color: var(--wp--custom--color--interactive-text-hover);
+	}
+}
+
+.wp-block-accordion-heading__toggle-icon {
+	color: var(--wp--custom--color--interactive-text);
+	flex-shrink: 0;
+	font-size: 1.5em;
+	font-weight: 400;
+}
+
+// Panels open and close at their real height. Only while someone is using them: WordPress
+// closes them when the page loads, and that shouldn't show.
+.wp-block-accordion:is(:hover, :focus-within) .wp-block-accordion-panel {
+
+	@include motion-ok {
+		interpolate-size: allow-keywords;
+		overflow: clip;
+		transition:
+			height var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+			padding var(--wp--custom--motion--duration--medium) var(--wp--custom--motion--easing),
+			content-visibility var(--wp--custom--motion--duration--medium) allow-discrete;
+	}
+}
+
+.wp-block-accordion-panel[hidden] {
+	height: 0;
+}
+
+// WordPress sends every panel open, then closes them once its script runs, which makes the
+// page jump. Hold closed ones shut until then. If the script never comes, they open.
+@media (scripting: enabled) {
+
+	.wp-block-accordion-item:not(.is-open) > .wp-block-accordion-panel[data-wp-bind--hidden]:not([hidden]) {
+		animation: alicorn-hold-shut 4s;
+	}
+}
+
+@keyframes alicorn-hold-shut {
+
+	from,
+	to {
+		border-width: 0;
+		height: 0;
+		margin-block: 0;
+		overflow: clip;
+		padding-block: 0;
+	}
+}

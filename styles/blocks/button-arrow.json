@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Arrow link",
+	"slug": "button-arrow",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var(--wp--custom--button--outline--color--text)"
+		},
+		"border": {
+			"color": "transparent"
+		},
+		":hover": {
+			"color": {
+				"background": "transparent",
+				"text": "var(--wp--custom--button--outline--color--text)"
+			},
+			"border": {
+				"color": "transparent"
+			}
+		},
+		":focus-visible": {
+			"color": {
+				"background": "transparent",
+				"text": "var(--wp--custom--button--outline--color--text)"
+			},
+			"border": {
+				"color": "transparent"
+			}
+		},
+		":active": {
+			"color": {
+				"background": "transparent",
+				"text": "var(--wp--custom--button--outline--color--text)"
+			},
+			"border": {
+				"color": "transparent"
+			}
+		}
+	}
+}
